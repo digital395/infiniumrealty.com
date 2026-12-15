@@ -115,13 +115,13 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={item.title ?? label}
-      className="fixed inset-0 z-[100] flex flex-col bg-brand-navy text-white"
+      className="bg-brand-navy fixed inset-0 z-[100] flex flex-col text-white"
     >
       <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-4">
-          <span className="hidden h-px w-10 bg-brand-gold sm:block" />
+          <span className="bg-brand-gold hidden h-px w-10 sm:block" />
           <div>
-            <p className="font-mono text-[8px] tracking-[0.3em] text-brand-gold">
+            <p className="text-brand-gold font-mono text-[8px] tracking-[0.3em]">
               {label.toUpperCase()}
             </p>
             {item.title && <p className="mt-1 text-xs tracking-wide text-white/80">{item.title}</p>}
@@ -130,7 +130,7 @@ function Lightbox({
 
         <button
           onClick={onClose}
-          className="flex h-8 items-center gap-2 border border-white/20 px-3 font-mono text-[8px] tracking-[0.2em] transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy"
+          className="hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy flex h-8 items-center gap-2 border border-white/20 px-3 font-mono text-[8px] tracking-[0.2em] transition"
         >
           CLOSE <span>×</span>
         </button>
@@ -152,14 +152,14 @@ function Lightbox({
             <button
               onClick={() => step(-1)}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-navy/80 transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:left-6"
+              className="bg-brand-navy/80 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy absolute top-1/2 left-3 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 transition sm:left-6"
             >
               <Arrow dir="l" />
             </button>
             <button
               onClick={() => step(1)}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-navy/80 transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:right-6"
+              className="bg-brand-navy/80 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 transition sm:right-6"
             >
               <Arrow dir="r" />
             </button>
@@ -168,7 +168,7 @@ function Lightbox({
       </div>
 
       <div className="flex items-center justify-center gap-3 border-t border-white/10 py-2.5">
-        <span className="font-mono text-[8px] tracking-[0.25em] text-brand-gold">
+        <span className="text-brand-gold font-mono text-[8px] tracking-[0.25em]">
           {pad(index + 1)}
         </span>
         <span className="h-px w-6 bg-white/20" />
@@ -289,12 +289,12 @@ export default function ProjectGallery({
         if (e.key === 'ArrowRight') step(1);
         if (e.key === 'ArrowLeft') step(-1);
       }}
-      className="relative overflow-hidden bg-[#ffffff] py-16 text-brand-navy outline-none sm:py-24"
+      className="text-brand-navy relative overflow-hidden bg-[#ffffff] py-16 outline-none sm:py-24"
     >
       {/* backdrop arcs */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-48 top-1/3 h-[620px] w-[620px] rounded-full border border-brand-gold/20" />
-        <div className="absolute -left-24 top-[38%] h-[380px] w-[380px] rounded-full border border-brand-navy/[0.06]" />
+        <div className="border-brand-gold/20 absolute top-1/3 -left-48 h-[620px] w-[620px] rounded-full border" />
+        <div className="border-brand-navy/[0.06] absolute top-[38%] -left-24 h-[380px] w-[380px] rounded-full border" />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -302,18 +302,18 @@ export default function ProjectGallery({
         <div className="grid gap-6 lg:grid-cols-[1fr_0.6fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-9 bg-brand-gold" />
-              <p className="font-mono text-[8px] tracking-[0.3em] text-brand-gold">{eyebrow}</p>
+              <span className="bg-brand-gold h-px w-9" />
+              <p className="text-brand-gold font-mono text-[8px] tracking-[0.3em]">{eyebrow}</p>
             </div>
-            <h2 className="max-w-[650px] whitespace-pre-line text-4xl font-normal leading-[0.98] tracking-[-0.025em] sm:text-5xl lg:text-[62px]">
+            <h2 className="max-w-[650px] text-4xl leading-[0.98] font-normal tracking-[-0.025em] whitespace-pre-line sm:text-5xl lg:text-[62px]">
               {title}
             </h2>
           </div>
 
           {description && (
             <div className="lg:max-w-[330px] lg:justify-self-end">
-              <div className="mb-3 h-px w-10 bg-brand-gold" />
-              <p className="text-xs leading-[1.7] text-text-secondary">{description}</p>
+              <div className="bg-brand-gold mb-3 h-px w-10" />
+              <p className="text-text-secondary text-xs leading-[1.7]">{description}</p>
             </div>
           )}
         </div>
@@ -321,14 +321,14 @@ export default function ProjectGallery({
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,330px)_1fr] lg:gap-14">
           {/* ------------------------ index ------------------------ */}
           <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-            <p className="mb-3 hidden font-mono text-[8px] tracking-[0.3em] text-brand-navy/40 lg:block">
+            <p className="text-brand-navy/40 mb-3 hidden font-mono text-[8px] tracking-[0.3em] lg:block">
               INDEX
             </p>
 
             <div
               role="tablist"
               aria-label="Gallery categories"
-              className="flex gap-6 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block lg:gap-0 lg:overflow-visible lg:pb-0"
+              className="flex [scrollbar-width:none] gap-6 overflow-x-auto pb-2 lg:block lg:gap-0 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
             >
               {tabs.map((t, i) => {
                 const active = i === ti;
@@ -339,7 +339,7 @@ export default function ProjectGallery({
                     role="tab"
                     aria-selected={active}
                     onClick={() => selectTab(i)}
-                    className="group flex shrink-0 items-baseline gap-3 py-2 text-left lg:w-full lg:gap-4 lg:border-b lg:border-brand-navy/10 lg:py-4"
+                    className="group lg:border-brand-navy/10 flex shrink-0 items-baseline gap-3 py-2 text-left lg:w-full lg:gap-4 lg:border-b lg:py-4"
                   >
                     <span
                       className={`font-mono text-[8px] tracking-[0.15em] ${
@@ -350,13 +350,13 @@ export default function ProjectGallery({
                     </span>
 
                     <span
-                      className={`hidden h-px bg-brand-gold transition-all duration-500 lg:block ${
+                      className={`bg-brand-gold hidden h-px transition-all duration-500 lg:block ${
                         active ? 'w-8' : 'w-0'
                       }`}
                     />
 
                     <span
-                      className={`whitespace-nowrap text-2xl leading-none tracking-[-0.01em] transition-all duration-500 sm:text-3xl lg:whitespace-normal lg:text-[34px] ${
+                      className={`text-2xl leading-none tracking-[-0.01em] whitespace-nowrap transition-all duration-500 sm:text-3xl lg:text-[34px] lg:whitespace-normal ${
                         active
                           ? 'text-brand-navy'
                           : 'text-brand-navy/25 group-hover:text-brand-navy/60 lg:group-hover:translate-x-1.5'
@@ -380,11 +380,11 @@ export default function ProjectGallery({
             {/* month timeline */}
             {tab.isProgress && (
               <div className="mt-6">
-                <p className="mb-3 font-mono text-[8px] tracking-[0.3em] text-brand-navy/40">
+                <p className="text-brand-navy/40 mb-3 font-mono text-[8px] tracking-[0.3em]">
                   SITE PROGRESS · BY MONTH
                 </p>
 
-                <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:max-h-[300px] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:border-l lg:border-brand-navy/15 lg:pb-0 lg:pl-5">
+                <div className="lg:border-brand-navy/15 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-2 lg:max-h-[300px] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:border-l lg:pb-0 lg:pl-5 [&::-webkit-scrollbar]:hidden">
                   {progress.map((m, i) => {
                     const year = m.label.split(' ').pop();
                     const firstOfYear = year !== progress[i - 1]?.label.split(' ').pop();
@@ -393,7 +393,7 @@ export default function ProjectGallery({
                     return (
                       <div key={m.id} className="flex shrink-0 items-center gap-2 lg:block">
                         {firstOfYear && (
-                          <p className="mb-1 mt-3 hidden font-mono text-[8px] tracking-[0.3em] text-brand-gold first:mt-0 lg:block">
+                          <p className="text-brand-gold mt-3 mb-1 hidden font-mono text-[8px] tracking-[0.3em] first:mt-0 lg:block">
                             {year}
                           </p>
                         )}
@@ -401,18 +401,16 @@ export default function ProjectGallery({
                         <button
                           onClick={() => selectMonth(i)}
                           aria-current={active}
-                          className={`relative flex items-center gap-3 whitespace-nowrap border px-3 py-1.5 text-xs transition-colors lg:w-full lg:border-0 lg:px-0 lg:py-1.5 ${
+                          className={`relative flex items-center gap-3 border px-3 py-1.5 text-xs whitespace-nowrap transition-colors lg:w-full lg:border-0 lg:px-0 lg:py-1.5 ${
                             active
-                              ? 'border-brand-gold bg-brand-gold text-brand-navy lg:bg-transparent lg:text-brand-navy'
+                              ? 'border-brand-gold bg-brand-gold text-brand-navy lg:text-brand-navy lg:bg-transparent'
                               : 'border-brand-navy/15 text-brand-navy/55 hover:border-brand-gold/60 hover:text-brand-navy lg:text-brand-navy/45'
                           }`}
                         >
                           <span
                             aria-hidden
                             className={`absolute -left-[24px] hidden h-[7px] w-[7px] rounded-full transition-all lg:block ${
-                              active
-                                ? 'scale-125 bg-brand-gold'
-                                : 'bg-brand-navy/20'
+                              active ? 'bg-brand-gold scale-125' : 'bg-brand-navy/20'
                             }`}
                           />
                           <span className="lg:hidden">{m.label}</span>
@@ -437,7 +435,7 @@ export default function ProjectGallery({
               {/* offset gold arch outline */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute -inset-2.5 translate-x-2.5 translate-y-2.5 border border-brand-gold/60 sm:-inset-3 sm:translate-x-3 sm:translate-y-3"
+                className="border-brand-gold/60 pointer-events-none absolute -inset-2.5 translate-x-2.5 translate-y-2.5 border sm:-inset-3 sm:translate-x-3 sm:translate-y-3"
                 style={{ borderRadius: '50% 50% 0 0 / 30% 30% 0 0' }}
               />
 
@@ -446,7 +444,7 @@ export default function ProjectGallery({
                 onMouseEnter={() => setPaused(true)}
                 onMouseLeave={() => setPaused(false)}
                 aria-label="Open image full screen"
-                className="group relative block aspect-[5/4] w-full cursor-zoom-in overflow-hidden bg-brand-navy"
+                className="group bg-brand-navy relative block aspect-[5/4] w-full cursor-zoom-in overflow-hidden"
                 style={{ borderRadius: '50% 50% 0 0 / 30% 30% 0 0' }}
               >
                 {/* previous image underneath */}
@@ -470,18 +468,18 @@ export default function ProjectGallery({
                 {/* readability gradient */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-navy/80 via-brand-navy/25 to-transparent"
+                  className="from-brand-navy/80 via-brand-navy/25 pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t to-transparent"
                 />
 
                 {/* counter */}
-                <span className="absolute left-1/2 top-[10%] -translate-x-1/2 bg-brand-navy/70 px-3 py-1.5 font-mono text-[8px] tracking-[0.25em] text-white backdrop-blur-sm">
+                <span className="bg-brand-navy/70 absolute top-[10%] left-1/2 -translate-x-1/2 px-3 py-1.5 font-mono text-[8px] tracking-[0.25em] text-white backdrop-blur-sm">
                   {pad(ii + 1)} <span className="text-brand-gold">/</span> {pad(n)}
                 </span>
 
                 {/* caption */}
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-left sm:p-7">
                   <span className="min-w-0">
-                    <span className="block font-mono text-[8px] tracking-[0.3em] text-brand-gold">
+                    <span className="text-brand-gold block font-mono text-[8px] tracking-[0.3em]">
                       {stageLabel.toUpperCase()}
                     </span>
                     {current.title && (
@@ -491,7 +489,7 @@ export default function ProjectGallery({
                     )}
                   </span>
 
-                  <span className="flex shrink-0 items-center gap-2 bg-white px-3 py-2.5 font-mono text-[7px] tracking-[0.18em] text-brand-navy transition-colors group-hover:bg-brand-gold">
+                  <span className="text-brand-navy group-hover:bg-brand-gold flex shrink-0 items-center gap-2 bg-white px-3 py-2.5 font-mono text-[7px] tracking-[0.18em] transition-colors">
                     <Expand />
                     <span className="hidden sm:inline">VIEW</span>
                   </span>
@@ -504,21 +502,21 @@ export default function ProjectGallery({
               <button
                 onClick={() => step(-1)}
                 aria-label="Previous image"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-navy/20 transition-all hover:border-brand-gold hover:bg-brand-gold"
+                className="border-brand-navy/20 hover:border-brand-gold hover:bg-brand-gold flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all"
               >
                 <Arrow dir="l" />
               </button>
               <button
                 onClick={() => step(1)}
                 aria-label="Next image"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-navy/20 transition-all hover:border-brand-gold hover:bg-brand-gold"
+                className="border-brand-navy/20 hover:border-brand-gold hover:bg-brand-gold flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all"
               >
                 <Arrow dir="r" />
               </button>
 
-              <div className="relative h-px flex-1 bg-brand-navy/15">
+              <div className="bg-brand-navy/15 relative h-px flex-1">
                 <span
-                  className="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 bg-brand-gold"
+                  className="bg-brand-gold absolute top-1/2 left-0 h-[2px] -translate-y-1/2"
                   style={{
                     width: barOn ? '100%' : '0%',
                     transition: barOn ? `width ${AUTOPLAY_MS}ms linear` : 'none',
@@ -529,7 +527,7 @@ export default function ProjectGallery({
               <button
                 onClick={() => setPlaying((p) => !p)}
                 aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-navy/20 transition-all hover:border-brand-gold hover:bg-brand-gold"
+                className="border-brand-navy/20 hover:border-brand-gold hover:bg-brand-gold flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all"
               >
                 <PlayPause playing={playing} />
               </button>
@@ -538,7 +536,7 @@ export default function ProjectGallery({
             {/* arch thumbnails */}
             <div
               ref={thumbRef}
-              className="mt-5 flex gap-3 overflow-x-auto px-1 pb-3 pt-2 [scrollbar-width:thin]"
+              className="mt-5 flex [scrollbar-width:thin] gap-3 overflow-x-auto px-1 pt-2 pb-3"
             >
               {images.map((g, i) => {
                 const it = norm(g);
@@ -556,7 +554,7 @@ export default function ProjectGallery({
                     style={{ borderRadius: '999px 999px 0 0' }}
                     className={`relative h-[76px] w-[60px] shrink-0 overflow-hidden transition-all duration-500 ${
                       active
-                        ? 'opacity-100 ring-2 ring-brand-gold ring-offset-2 ring-offset-[#faf9f6]'
+                        ? 'ring-brand-gold opacity-100 ring-2 ring-offset-2 ring-offset-[#faf9f6]'
                         : 'opacity-50 hover:opacity-100'
                     }`}
                   >

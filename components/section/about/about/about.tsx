@@ -62,12 +62,12 @@ export default function LivingApproach() {
           duration: 0.8,
           ease,
         }}
-        className="relative mx-auto w-full overflow-hidden rounded-[16px] bg-[#28231f] sm:rounded-[18px] lg:rounded-[20px]"
+        className="relative mx-auto w-full overflow-hidden rounded-2xl bg-[#28231f] sm:rounded-[18px] lg:rounded-[20px]"
       >
         {/* =========================================
             BACKGROUND IMAGE
         ========================================== */}
-        <div className="relative h-[520px] w-full sm:h-[560px] md:h-[600px] lg:h-[520px] xl:h-[580px]">
+        <div className="relative h-130 w-full sm:h-140 md:h-150 lg:h-130 xl:h-145">
           <motion.div
             key={activeContent.image}
             initial={
@@ -102,10 +102,10 @@ export default function LivingApproach() {
           <div className="absolute inset-0 bg-black/10" />
 
           {/* Bottom gradient */}
-          <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[65%] bg-linear-to-t from-black/85 via-black/45 to-transparent" />
 
           {/* Slight left gradient */}
-          <div className="absolute inset-y-0 left-0 w-[55%] bg-gradient-to-r from-black/20 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-[55%] bg-linear-to-r from-black/20 to-transparent" />
         </div>
 
         {/* =========================================
@@ -155,9 +155,9 @@ export default function LivingApproach() {
               duration: 0.4,
               ease,
             }}
-            className="mt-3 max-w-[700px] sm:mt-4 lg:max-w-[720px]"
+            className="mt-3 max-w-175 sm:mt-4 lg:max-w-180"
           >
-            <p className="font-secondary text-[10px] leading-[1.5] font-normal text-white/90 sm:text-[11px] sm:leading-[1.55] md:text-[12px] lg:text-[11px] xl:text-[12px]">
+            <p className="font-secondary text-[10px] leading-normal font-normal text-white/90 sm:text-[11px] sm:leading-[1.55] md:text-[12px] lg:text-[11px] xl:text-[12px]">
               {activeContent.text}
             </p>
           </motion.div>

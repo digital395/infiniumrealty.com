@@ -93,159 +93,116 @@ function BackgroundParticles({ reduceMotion }: { reduceMotion: boolean }) {
   ];
 
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
-    >
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-1 overflow-hidden">
       {/* --------------------------------
           Animated blobs
       -------------------------------- */}
-     {/* --------------------------------
+      {/* --------------------------------
     Premium Gold Organic Blob
 -------------------------------- */}
 
-{/* Main gold blob */}
-<motion.div
-  className="
-    absolute
-    -right-[18%]
-    -top-[45%]
-    h-[115%]
-    w-[70%]
-    bg-[#d9b783]/35
-    blur-[90px]
-    mix-blend-screen
-    will-change-transform
-  "
-  style={{
-    borderRadius: '58% 42% 65% 35%',
-  }}
-  animate={
-    reduceMotion
-      ? undefined
-      : {
-          x: ['0%', '-7%', '5%', '0%'],
-          y: ['0%', '8%', '-6%', '0%'],
-          scale: [1, 1.12, 0.94, 1],
-          borderRadius: [
-            '58% 42% 65% 35%',
-            '42% 58% 38% 62%',
-            '68% 32% 52% 48%',
-            '58% 42% 65% 35%',
-          ],
+      {/* Main gold blob */}
+      <motion.div
+        className="absolute top-[-45%] right-[-18%] h-[115%] w-[70%] bg-[#d9b783]/35 mix-blend-screen blur-[90px] will-change-transform"
+        style={{
+          borderRadius: '58% 42% 65% 35%',
+        }}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: ['0%', '-7%', '5%', '0%'],
+                y: ['0%', '8%', '-6%', '0%'],
+                scale: [1, 1.12, 0.94, 1],
+                borderRadius: [
+                  '58% 42% 65% 35%',
+                  '42% 58% 38% 62%',
+                  '68% 32% 52% 48%',
+                  '58% 42% 65% 35%',
+                ],
+              }
         }
-  }
-  transition={{
-    duration: 22,
-    repeat: Infinity,
-    ease: 'easeInOut',
-  }}
-/>
+        transition={{
+          duration: 22,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
 
-{/* Soft champagne inner glow */}
-<motion.div
-  className="
-    absolute
-    right-[2%]
-    top-[5%]
-    h-[65%]
-    w-[42%]
-    bg-[#f1d4a7]/20
-    blur-[75px]
-    mix-blend-screen
-    will-change-transform
-  "
-  style={{
-    borderRadius: '45% 55% 60% 40%',
-  }}
-  animate={
-    reduceMotion
-      ? undefined
-      : {
-          x: ['0%', '-8%', '6%', '0%'],
-          y: ['0%', '6%', '-5%', '0%'],
-          scale: [1, 1.08, 0.95, 1],
-          borderRadius: [
-            '45% 55% 60% 40%',
-            '60% 40% 45% 55%',
-            '38% 62% 55% 45%',
-            '45% 55% 60% 40%',
-          ],
+      {/* Soft champagne inner glow */}
+      <motion.div
+        className="absolute top-[5%] right-[2%] h-[65%] w-[42%] bg-[#f1d4a7]/20 mix-blend-screen blur-[75px] will-change-transform"
+        style={{
+          borderRadius: '45% 55% 60% 40%',
+        }}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: ['0%', '-8%', '6%', '0%'],
+                y: ['0%', '6%', '-5%', '0%'],
+                scale: [1, 1.08, 0.95, 1],
+                borderRadius: [
+                  '45% 55% 60% 40%',
+                  '60% 40% 45% 55%',
+                  '38% 62% 55% 45%',
+                  '45% 55% 60% 40%',
+                ],
+              }
         }
-  }
-  transition={{
-    duration: 17,
-    repeat: Infinity,
-    ease: 'easeInOut',
-  }}
-/>
+        transition={{
+          duration: 17,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
 
-{/* Small bright gold core */}
-<motion.div
-  className="
-    absolute
-    right-[15%]
-    top-[18%]
-    h-[32%]
-    w-[24%]
-    bg-[#f1d4a7]/[0.16]
-    blur-[55px]
-    mix-blend-screen
-    will-change-transform
-  "
-  animate={
-    reduceMotion
-      ? undefined
-      : {
-          x: ['0%', '8%', '-5%', '0%'],
-          y: ['0%', '-5%', '7%', '0%'],
-          scale: [1, 1.15, 0.9, 1],
+      {/* Small bright gold core */}
+      <motion.div
+        className="absolute top-[18%] right-[15%] h-[32%] w-[24%] bg-[#f1d4a7]/16 mix-blend-screen blur-[55px] will-change-transform"
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: ['0%', '8%', '-5%', '0%'],
+                y: ['0%', '-5%', '7%', '0%'],
+                scale: [1, 1.15, 0.9, 1],
+              }
         }
-  }
-  transition={{
-    duration: 13,
-    repeat: Infinity,
-    ease: 'easeInOut',
-  }}
-/>
+        transition={{
+          duration: 13,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
 
-{/* Bottom gold reflection */}
-<motion.div
-  className="
-    absolute
-    -bottom-[55%]
-    left-[35%]
-    h-[85%]
-    w-[55%]
-    bg-[#b89458]/20
-    blur-[110px]
-    mix-blend-screen
-    will-change-transform
-  "
-  style={{
-    borderRadius: '65% 35% 45% 55%',
-  }}
-  animate={
-    reduceMotion
-      ? undefined
-      : {
-          x: ['0%', '-8%', '8%', '0%'],
-          y: ['0%', '-5%', '5%', '0%'],
-          scale: [1, 0.94, 1.08, 1],
-          borderRadius: [
-            '65% 35% 45% 55%',
-            '45% 55% 65% 35%',
-            '55% 45% 35% 65%',
-            '65% 35% 45% 55%',
-          ],
+      {/* Bottom gold reflection */}
+      <motion.div
+        className="absolute bottom-[-55%] left-[35%] h-[85%] w-[55%] bg-[#b89458]/20 mix-blend-screen blur-[110px] will-change-transform"
+        style={{
+          borderRadius: '65% 35% 45% 55%',
+        }}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: ['0%', '-8%', '8%', '0%'],
+                y: ['0%', '-5%', '5%', '0%'],
+                scale: [1, 0.94, 1.08, 1],
+                borderRadius: [
+                  '65% 35% 45% 55%',
+                  '45% 55% 65% 35%',
+                  '55% 45% 35% 65%',
+                  '65% 35% 45% 55%',
+                ],
+              }
         }
-  }
-  transition={{
-    duration: 25,
-    repeat: Infinity,
-    ease: 'easeInOut',
-  }}
-/>
+        transition={{
+          duration: 25,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
 
       {/* --------------------------------
           Floating particles
@@ -253,19 +210,13 @@ function BackgroundParticles({ reduceMotion }: { reduceMotion: boolean }) {
       {particles.map((particle, index) => (
         <motion.span
           key={index}
-          className="
-            absolute
-            rounded-full
-            bg-[#f1d4a7]
-            will-change-transform
-          "
+          className="absolute rounded-full bg-[#f1d4a7] will-change-transform"
           style={{
             left: particle.x,
             top: particle.y,
             width: particle.size,
             height: particle.size,
-            boxShadow:
-              '0 0 6px 1px rgba(241,212,167,0.8), 0 0 16px rgba(241,212,167,0.35)',
+            boxShadow: '0 0 6px 1px rgba(241,212,167,0.8), 0 0 16px rgba(241,212,167,0.35)',
           }}
           initial={{
             opacity: 0.15,
@@ -293,35 +244,24 @@ function BackgroundParticles({ reduceMotion }: { reduceMotion: boolean }) {
       {/* --------------------------------
     Fourth animated blob
 -------------------------------- */}
-<motion.div
-  className="
-    absolute
-    left-[35%]
-    -top-[35%]
-    h-[75%]
-    w-[45%]
-    rounded-full
-    bg-[#0f4c81]/45
-    blur-[130px]
-    mix-blend-screen
-    will-change-transform
-  "
-  animate={
-    reduceMotion
-      ? undefined
-      : {
-          x: ['0%', '12%', '-10%', '0%'],
-          y: ['0%', '-8%', '10%', '0%'],
-          scale: [1, 1.15, 0.9, 1],
-          rotate: [0, 8, -6, 0],
+      <motion.div
+        className="absolute top-[-35%] left-[35%] h-[75%] w-[45%] rounded-full bg-[#0f4c81]/45 mix-blend-screen blur-[130px] will-change-transform"
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: ['0%', '12%', '-10%', '0%'],
+                y: ['0%', '-8%', '10%', '0%'],
+                scale: [1, 1.15, 0.9, 1],
+                rotate: [0, 8, -6, 0],
+              }
         }
-  }
-  transition={{
-    duration: 24,
-    repeat: Infinity,
-    ease: 'easeInOut',
-  }}
-/>
+        transition={{
+          duration: 24,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
     </div>
   );
 }
@@ -558,7 +498,7 @@ export default function StatsSection() {
       {!shouldReduceMotion && (
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-[18%] -skew-x-[18deg] bg-linear-to-r from-transparent via-white/[0.12] to-transparent blur-xl"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[18%] skew-x-[-18deg] bg-linear-to-r from-transparent via-white/12 to-transparent blur-xl"
           initial={{ x: '-120%' }}
           whileInView={{ x: '650%' }}
           viewport={{ once: true, amount: 0.3 }}

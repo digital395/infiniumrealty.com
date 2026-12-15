@@ -29,7 +29,7 @@ export default function TeamMemberCard({
 
   return (
     <article className="group flex h-full flex-col">
-      <div className="relative aspect-[7/10] w-full overflow-hidden bg-neutral-200">
+      <div className="relative aspect-7/10 w-full overflow-hidden bg-neutral-200">
         <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
           <PlaceholderImage
             src={image.src}
@@ -79,7 +79,7 @@ export default function TeamMemberCard({
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative mx-auto aspect-[7/10] w-full max-w-[16rem] overflow-hidden bg-neutral-200 md:max-w-none">
+            <div className="relative mx-auto aspect-7/10 w-full max-w-[16rem] overflow-hidden bg-neutral-200 md:max-w-none">
               <PlaceholderImage
                 src={image.src}
                 alt={image.alt}
@@ -93,10 +93,7 @@ export default function TeamMemberCard({
               <p className="text-[10px] font-medium tracking-[0.2em] text-[#b9825a] uppercase">
                 {role}
               </p>
-              <h3
-                id={titleId}
-                className="mt-2 text-3xl leading-tight text-[#1b2150] sm:text-4xl"
-              >
+              <h3 id={titleId} className="mt-2 text-3xl leading-tight text-[#1b2150] sm:text-4xl">
                 {name}
               </h3>
 

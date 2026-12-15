@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   AnimatePresence,
@@ -7,13 +7,13 @@ import {
   m,
   useReducedMotion,
   type Variants,
-} from "framer-motion";
-import Image, { getImageProps } from "next/image";
-import { memo, useEffect, useId, useMemo } from "react";
-import { Cormorant_Garamond, Great_Vibes, Inter } from "next/font/google";
+} from 'framer-motion';
+import Image, { getImageProps } from 'next/image';
+import { memo, useEffect, useId, useMemo } from 'react';
+import { Cormorant_Garamond, Great_Vibes, Inter } from 'next/font/google';
 
 export type PropertySlideData = {
-  type: "property";
+  type: 'property';
 
   /* Desktop: 1520 x 750 | Mobile: 400 x 767 */
   backgroundImage: string;
@@ -58,35 +58,35 @@ type Props = {
  * ================================================================ */
 
 const displayFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-property-display",
-  display: "swap",
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  variable: '--font-property-display',
+  display: 'swap',
 });
 
 const signatureFont = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-property-script",
-  display: "swap",
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-property-script',
+  display: 'swap',
 });
 
 const sansFont = Inter({
-  subsets: ["latin"],
-  variable: "--font-property-sans",
-  display: "swap",
+  subsets: ['latin'],
+  variable: '--font-property-sans',
+  display: 'swap',
 });
 
 /* ================================================================
  * BRAND TOKENS
  * ================================================================ */
 
-const NAVY = "#182238";
-const NAVY_DEEP = "#101827";
-const CREAM = "#FFF9ED";
-const GOLD = "#D89A5B";
-const GOLD_LIGHT = "#E8BC8C";
-const WHITE = "#FFFFFF";
+const NAVY = '#182238';
+const NAVY_DEEP = '#101827';
+const CREAM = '#FFF9ED';
+const GOLD = '#D89A5B';
+const GOLD_LIGHT = '#E8BC8C';
+const WHITE = '#FFFFFF';
 
 /* ================================================================
  * SCALE + LAYOUT CONSTANTS
@@ -116,14 +116,12 @@ const TEXT_LEFT = 86;
  *   --k   = one design pixel in cqw
  *   --cap = cap for the minimum-size floor (mobile floors are limited to 8px)
  */
-const u =(px: number, min = 0) =>
-  min
-    ? `max(min(${min}px, var(--cap)), calc(${px} * var(--k)))`
-    : `calc(${px} * var(--k))`;
+const u = (px: number, min = 0) =>
+  min ? `max(min(${min}px, var(--cap)), calc(${px} * var(--k)))` : `calc(${px} * var(--k))`;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const BUILDING_SIZES = "(min-width: 768px) 52vw, 100vw";
+const BUILDING_SIZES = '(min-width: 768px) 52vw, 100vw';
 
 /* ================================================================
  * ANIMATION VARIANTS (built once per reduced-motion value)
@@ -170,20 +168,18 @@ const makeVariants = (reduce: boolean) => {
     } satisfies Variants,
 
     titleReveal: {
-      hidden: reduce ? { opacity: 0 } : { y: "110%" },
+      hidden: reduce ? { opacity: 0 } : { y: '110%' },
       show: { opacity: 1, y: 0, transition: transition(1) },
     } satisfies Variants,
 
     arc: {
-      hidden: reduce
-        ? { opacity: 0 }
-        : { opacity: 1, clipPath: "inset(100% 0 0 0)" },
+      hidden: reduce ? { opacity: 0 } : { opacity: 1, clipPath: 'inset(100% 0 0 0)' },
       show: {
         opacity: 1,
-        clipPath: "inset(0% 0 0 0)",
+        clipPath: 'inset(0% 0 0 0)',
         transition: {
           duration: reduce ? 0 : 1.8,
-          ease: "easeInOut",
+          ease: 'easeInOut',
           delay: reduce ? 0 : 0.15,
         },
       },
@@ -201,41 +197,41 @@ const makeVariants = (reduce: boolean) => {
  * ================================================================ */
 
 const isProperty = (slide: { type: string }): slide is PropertySlideData =>
-  slide.type === "property";
+  slide.type === 'property';
 
 type WarmProps = { src: string; srcSet?: string; sizes?: string };
 
 /* Download + decode an image in the background so it is ready when needed */
 const warm = ({ src, srcSet, sizes }: WarmProps) => {
   const img = new window.Image();
-  img.decoding = "async";
+  img.decoding = 'async';
   if (sizes) img.sizes = sizes;
   if (srcSet) img.srcset = srcSet;
   img.src = src;
 };
 
 const chipClass =
-  "whitespace-nowrap rounded-sm bg-[#182238] font-medium uppercase leading-none text-[#FFF9ED]";
+  'whitespace-nowrap rounded-sm bg-[#182238] font-medium uppercase leading-none text-[#FFF9ED]';
 
 const chipStyle = {
-  fontFamily: "var(--font-property-sans)",
+  fontFamily: 'var(--font-property-sans)',
   fontSize: u(10.5, 10),
-  letterSpacing: "0.15em",
+  letterSpacing: '0.15em',
   padding: `${u(5, 3)} ${u(9, 6)}`,
-  boxShadow: "0 10px 22px -12px rgba(24,34,56,0.9)",
+  boxShadow: '0 10px 22px -12px rgba(24,34,56,0.9)',
 } as const;
 
 function PropertyHeroSlide({
   slides,
   active,
   slideMs = 5000,
-  defaultMobileBg = "/images/banner/mobile-bg.webp",
+  defaultMobileBg = '/images/banner/mobile-bg.webp',
   showBuildingOnMobile = true,
 }: Props) {
   const reduce = !!useReducedMotion();
 
   // strip everything that is not a safe id character (React 19 ids contain « »)
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
   const variants = useMemo(() => makeVariants(reduce), [reduce]);
 
@@ -253,13 +249,13 @@ function PropertyHeroSlide({
   const title = slide?.title;
 
   const { lead, tail, firstLetter, restOfTitle } = useMemo(() => {
-    const words = (eyebrow ?? "").trim().split(/\s+/);
+    const words = (eyebrow ?? '').trim().split(/\s+/);
 
     return {
-      lead: words.slice(0, -2).join(" "),
-      tail: words.slice(-2).join(" "),
-      firstLetter: (title ?? "").charAt(0),
-      restOfTitle: (title ?? "").slice(1),
+      lead: words.slice(0, -2).join(' '),
+      tail: words.slice(-2).join(' '),
+      firstLetter: (title ?? '').charAt(0),
+      restOfTitle: (title ?? '').slice(1),
     };
   }, [eyebrow, title]);
 
@@ -274,13 +270,13 @@ function PropertyHeroSlide({
     if (!desktopBg) return null;
 
     const common = {
-      alt: "",
+      alt: '',
       fill: true as const,
-      sizes: "100vw",
+      sizes: '100vw',
       quality: 85,
-      className: "object-cover object-center",
+      className: 'object-cover object-center',
       // only the very first slide competes for bandwidth; the rest load normally
-      ...(first ? { priority: true } : { loading: "eager" as const }),
+      ...(first ? { priority: true } : { loading: 'eager' as const }),
     };
 
     const { props: desktopProps } = getImageProps({ ...common, src: desktopBg });
@@ -308,7 +304,7 @@ function PropertyHeroSlide({
 
     warm(
       getImageProps({
-        alt: "",
+        alt: '',
         src: next.buildingImage,
         width: 1200,
         height: 1300,
@@ -316,16 +312,14 @@ function PropertyHeroSlide({
       }).props,
     );
 
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
 
     warm(
       getImageProps({
-        alt: "",
-        src: isDesktop
-          ? next.backgroundImage
-          : (next.mobileBackgroundImage ?? defaultMobileBg),
+        alt: '',
+        src: isDesktop ? next.backgroundImage : (next.mobileBackgroundImage ?? defaultMobileBg),
         fill: true,
-        sizes: "100vw",
+        sizes: '100vw',
         quality: 85,
       }).props,
     );
@@ -344,7 +338,7 @@ function PropertyHeroSlide({
         (keep these literals in sync with DESKTOP_SCALE / MOBILE_SCALE above)
       */}
       <div
-        className={`${displayFont.variable} ${signatureFont.variable} ${sansFont.variable} absolute inset-0 overflow-hidden @container [--cap:8px] [--k:0.22cqw] md:[--cap:99999px] md:[--k:0.105263cqw]`}
+        className={`${displayFont.variable} ${signatureFont.variable} ${sansFont.variable} @container absolute inset-0 overflow-hidden [--cap:8px] [--k:0.22cqw] md:[--cap:99999px] md:[--k:0.105263cqw]`}
       >
         <div className="absolute inset-0">
           {/* ==========================================================
@@ -400,7 +394,7 @@ function PropertyHeroSlide({
                 transition: { duration: reduce ? 0 : 0.25 },
               }}
               aria-hidden
-              style={{ willChange: reduce ? "auto" : "clip-path, opacity" }}
+              style={{ willChange: reduce ? 'auto' : 'clip-path, opacity' }}
               className="pointer-events-none absolute inset-0 z-3"
             >
               {/* DESKTOP */}
@@ -504,7 +498,7 @@ function PropertyHeroSlide({
                 transition: { duration: reduce ? 0 : 0.25 },
               }}
               style={{
-                transformOrigin: "left",
+                transformOrigin: 'left',
                 background: `linear-gradient(90deg, rgba(255,249,237,0.08) 0%, rgba(255,249,237,0.40) 45%, rgba(255,249,237,0.10) 100%)`,
               }}
               className="pointer-events-none absolute inset-x-0 top-[43%] z-4 h-[clamp(30px,8cqw,44px)] border-y border-[#FFF9ED]/45 backdrop-blur-xs md:top-[70%] md:h-[max(32px,3.2cqw)]"
@@ -513,10 +507,10 @@ function PropertyHeroSlide({
                 <span
                   className="text-[max(10px,3cqw)] font-semibold tracking-[0.42em] whitespace-nowrap uppercase md:text-[max(10px,1.05cqw)] md:tracking-[0.5em]"
                   style={{
-                    fontFamily: "var(--font-property-sans)",
+                    fontFamily: 'var(--font-property-sans)',
                     color: NAVY,
                     // balances the trailing letter-spacing so the text is truly centred
-                    paddingLeft: "0.5em",
+                    paddingLeft: '0.5em',
                   }}
                 >
                   {slide.location}
@@ -533,9 +527,9 @@ function PropertyHeroSlide({
             {showBuildingOnMobile && (
               <m.div
                 key={`building-${active}`}
-                initial={{ opacity: 0, y: reduce ? 0 : "100%" }}
+                initial={{ opacity: 0, y: reduce ? 0 : '100%' }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: reduce ? 0 : "8%" }}
+                exit={{ opacity: 0, y: reduce ? 0 : '8%' }}
                 transition={{
                   duration: reduce ? 0 : 1.25,
                   delay: reduce ? 0 : 0.05,
@@ -548,11 +542,11 @@ function PropertyHeroSlide({
                   animate={{ scale: reduce ? 1 : 1.035 }}
                   transition={{
                     duration: reduce ? 0 : slideMs / 1000,
-                    ease: "linear",
+                    ease: 'linear',
                   }}
                   style={{
-                    transformOrigin: "50% 100%",
-                    willChange: reduce ? "auto" : "transform",
+                    transformOrigin: '50% 100%',
+                    willChange: reduce ? 'auto' : 'transform',
                   }}
                   className="absolute bottom-0 left-1/2 flex h-[64%] -translate-x-1/2 justify-center md:right-[2.5%] md:left-auto md:h-[96%] md:translate-x-0 md:justify-end"
                 >
@@ -561,7 +555,7 @@ function PropertyHeroSlide({
                     alt=""
                     width={1200}
                     height={1300}
-                    {...(first ? { priority: true } : { loading: "eager" as const })}
+                    {...(first ? { priority: true } : { loading: 'eager' as const })}
                     sizes={BUILDING_SIZES}
                     className="h-full w-auto max-w-none object-contain select-none"
                     draggable={false}
@@ -597,11 +591,11 @@ function PropertyHeroSlide({
                     style={{
                       left: 0,
                       top: u(I_TOP),
-                      fontFamily: "var(--font-property-script)",
+                      fontFamily: 'var(--font-property-script)',
                       fontSize: u(I_SIZE),
                       lineHeight: 0.78,
                       color: GOLD,
-                      textShadow: "0 8px 32px rgba(24,34,56,0.18)",
+                      textShadow: '0 8px 32px rgba(24,34,56,0.18)',
                       zIndex: 2,
                     }}
                   >
@@ -616,10 +610,10 @@ function PropertyHeroSlide({
                     style={{
                       left: u(TEXT_LEFT),
                       top: u(46),
-                      fontFamily: "var(--font-property-sans)",
+                      fontFamily: 'var(--font-property-sans)',
                       fontSize: u(EYEBROW_SIZE, 11),
                       lineHeight: 1,
-                      letterSpacing: "0.04em",
+                      letterSpacing: '0.04em',
                       color: NAVY,
                       fontWeight: 400,
                     }}
@@ -644,14 +638,14 @@ function PropertyHeroSlide({
                       variants={variants.titleReveal}
                       aria-label={slide.title}
                       style={{
-                        fontFamily: "var(--font-property-display)",
+                        fontFamily: 'var(--font-property-display)',
                         fontSize: u(TITLE_SIZE, 20),
                         lineHeight: 0.95,
-                        letterSpacing: "0.015em",
+                        letterSpacing: '0.015em',
                         color: WHITE,
                         fontWeight: 400,
-                        textTransform: "uppercase",
-                        textShadow: "0 3px 26px rgba(16,24,39,0.28)",
+                        textTransform: 'uppercase',
+                        textShadow: '0 3px 26px rgba(16,24,39,0.28)',
                       }}
                     >
                       <span aria-hidden>{restOfTitle}</span>
@@ -694,10 +688,10 @@ function PropertyHeroSlide({
                       <span
                         className="whitespace-nowrap"
                         style={{
-                          fontFamily: "var(--font-property-display)",
+                          fontFamily: 'var(--font-property-display)',
                           fontSize: u(15, 12),
                           lineHeight: 1,
-                          letterSpacing: "0.03em",
+                          letterSpacing: '0.03em',
                           color: CREAM,
                           fontWeight: 600,
                         }}
@@ -743,7 +737,7 @@ function PropertyHeroSlide({
 
                   <div
                     className="text-[9px] leading-[1.45] md:text-[max(9.5px,0.78cqw)]"
-                    style={{ fontFamily: "var(--font-property-sans)" }}
+                    style={{ fontFamily: 'var(--font-property-sans)' }}
                   >
                     <p className="font-semibold">RERA</p>
 

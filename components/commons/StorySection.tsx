@@ -32,7 +32,7 @@ export default function StorySection({ label, heading, subheading, paragraphs, i
               ))}
             </div>
           </div>
-          <div className="relative order-1 aspect-[4/3] w-full overflow-hidden md:order-2">
+          <div className="relative order-1 aspect-4/3 w-full overflow-hidden md:order-2">
             <PlaceholderImage
               src={image.src}
               alt={image.alt}

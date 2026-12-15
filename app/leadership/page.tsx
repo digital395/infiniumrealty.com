@@ -18,7 +18,7 @@ import ContactSection from '@/components/common/cta';
 // };
 
 export default function LeadershipPage() {
-  const { contact} = InfiniHomeData;
+  const { contact } = InfiniHomeData;
   return (
     <main className="overflow-x-hidden">
       <Hero {...c.hero} />

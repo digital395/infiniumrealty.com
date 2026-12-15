@@ -107,14 +107,14 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${plan.set ? `${plan.set} – ` : ''}${plan.title}`}
-      className="fixed inset-0 z-[100] flex flex-col bg-brand-navy text-white"
+      className="bg-brand-navy fixed inset-0 z-100 flex flex-col text-white"
     >
       {/* Top bar */}
       <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-4">
-          <div className="hidden h-px w-10 bg-brand-gold sm:block" />
+          <div className="bg-brand-gold hidden h-px w-10 sm:block" />
           <div>
-            <p className="font-mono text-[8px] tracking-[0.3em] text-brand-gold">FLOOR PLAN</p>
+            <p className="text-brand-gold font-mono text-[8px] tracking-[0.3em]">FLOOR PLAN</p>
             <p className="mt-1 text-xs tracking-wide text-white/80">
               {plan.set ? `${plan.set} · ` : ''}
               {plan.title}
@@ -126,7 +126,7 @@ function Lightbox({
           <button
             onClick={() => zoom(-0.5)}
             disabled={scale === 1}
-            className="flex h-8 w-8 items-center justify-center border border-white/20 text-base transition hover:border-brand-gold hover:text-brand-gold disabled:opacity-30"
+            className="hover:border-brand-gold hover:text-brand-gold flex h-8 w-8 items-center justify-center border border-white/20 text-base transition disabled:opacity-30"
             aria-label="Zoom out"
           >
             −
@@ -137,14 +137,14 @@ function Lightbox({
           <button
             onClick={() => zoom(0.5)}
             disabled={scale === 4}
-            className="flex h-8 w-8 items-center justify-center border border-white/20 text-base transition hover:border-brand-gold hover:text-brand-gold disabled:opacity-30"
+            className="hover:border-brand-gold hover:text-brand-gold flex h-8 w-8 items-center justify-center border border-white/20 text-base transition disabled:opacity-30"
             aria-label="Zoom in"
           >
             +
           </button>
           <button
             onClick={onClose}
-            className="ml-2 flex h-8 items-center gap-2 border border-white/20 px-3 font-mono text-[8px] tracking-[0.2em] transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy"
+            className="hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy ml-2 flex h-8 items-center gap-2 border border-white/20 px-3 font-mono text-[8px] tracking-[0.2em] transition"
           >
             CLOSE
             <span>×</span>
@@ -154,7 +154,7 @@ function Lightbox({
 
       {/* Canvas */}
       <div
-        className="relative flex-1 touch-none select-none overflow-hidden"
+        className="relative flex-1 touch-none overflow-hidden select-none"
         style={{ cursor: scale > 1 ? 'grab' : 'zoom-in' }}
         onWheel={(e) => zoom(e.deltaY < 0 ? 0.25 : -0.25)}
         onDoubleClick={() => (scale === 1 ? setScale(2) : reset())}
@@ -201,14 +201,14 @@ function Lightbox({
             <button
               onClick={() => step(-1)}
               aria-label="Previous plan"
-              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-brand-navy/90 text-white transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:left-6"
+              className="bg-brand-navy/90 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 text-white transition sm:left-6"
             >
               <Arrow dir="l" />
             </button>
             <button
               onClick={() => step(1)}
               aria-label="Next plan"
-              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 bg-brand-navy/90 text-white transition hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy sm:right-6"
+              className="bg-brand-navy/90 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/20 text-white transition sm:right-6"
             >
               <Arrow dir="r" />
             </button>
@@ -217,7 +217,7 @@ function Lightbox({
       </div>
 
       <div className="flex items-center justify-center gap-3 border-t border-white/10 py-2.5">
-        <span className="font-mono text-[8px] tracking-[0.25em] text-brand-gold">
+        <span className="text-brand-gold font-mono text-[8px] tracking-[0.25em]">
           {pad(index + 1)}
         </span>
         <span className="h-px w-6 bg-white/20" />
@@ -293,17 +293,17 @@ export default function ProjectFloorPlans({
         if (e.key === 'ArrowRight') step(1);
         if (e.key === 'ArrowLeft') step(-1);
       }}
-      className="relative overflow-hidden bg-brand-navy py-16 text-white outline-none sm:py-24"
+      className="bg-brand-navy relative overflow-hidden py-16 text-white outline-none sm:py-24"
     >
       {/* ---- backdrop: concentric arcs + ghost sheet number ---- */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-[62%] h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-gold/[0.12]" />
-        <div className="absolute left-1/2 top-[62%] h-[1350px] w-[1350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.05]" />
-        <div className="absolute left-1/2 top-[62%] h-[1800px] w-[1800px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.03]" />
+        <div className="border-brand-gold/12 absolute top-[62%] left-1/2 h-225 w-225 -translate-x-1/2 -translate-y-1/2 rounded-full border" />
+        <div className="absolute top-[62%] left-1/2 h-337.5 w-337.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/5" />
+        <div className="absolute top-[62%] left-1/2 h-[1800px] w-[1800px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/3" />
 
         <span
           key={`${gi}-${pi}`}
-          className="pj-rise absolute -left-2 top-24 select-none font-top-luxury text-[44vw] leading-none sm:top-16 lg:left-4 lg:text-[380px]"
+          className="pj-rise font-top-luxury absolute top-24 -left-2 text-[44vw] leading-none select-none sm:top-16 lg:left-4 lg:text-[380px]"
           style={{
             color: 'transparent',
             WebkitTextStroke: '1px rgba(216,154,91,0.22)',
@@ -313,23 +313,23 @@ export default function ProjectFloorPlans({
         </span>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-295 px-4 sm:px-6 lg:px-8">
         {/* ---- header ---- */}
         <div className="grid gap-6 lg:grid-cols-[1fr_0.6fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <span className="pj-line h-px w-9 bg-brand-gold" />
-              <p className="font-mono text-[8px] tracking-[0.3em] text-brand-gold">{eyebrow}</p>
+              <span className="pj-line bg-brand-gold h-px w-9" />
+              <p className="text-brand-gold font-mono text-[8px] tracking-[0.3em]">{eyebrow}</p>
             </div>
 
-            <h2 className="max-w-[650px] whitespace-pre-line font-top-luxury text-4xl font-normal leading-[0.98] tracking-[-0.025em] sm:text-5xl lg:text-[62px]">
+            <h2 className="font-top-luxury max-w-162.5 text-4xl leading-[0.98] font-normal tracking-tight whitespace-pre-line sm:text-5xl lg:text-[62px]">
               {title}
             </h2>
           </div>
 
           {description && (
-            <div className="lg:max-w-[330px] lg:justify-self-end">
-              <div className="mb-3 h-px w-10 bg-brand-gold" />
+            <div className="lg:max-w-82.5 lg:justify-self-end">
+              <div className="bg-brand-gold mb-3 h-px w-10" />
               <p className="text-xs leading-[1.7] text-white/60">{description}</p>
             </div>
           )}
@@ -339,7 +339,7 @@ export default function ProjectFloorPlans({
         <div
           role="tablist"
           aria-label="Plan categories"
-          className="mt-12 flex items-end overflow-x-auto border-b border-brand-gold/60 pl-1 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="border-brand-gold/60 mt-12 flex scrollbar-none items-end overflow-x-auto border-b pt-2 pl-1 [&::-webkit-scrollbar]:hidden"
         >
           {groups.map((g, i) => {
             const active = i === gi;
@@ -351,10 +351,10 @@ export default function ProjectFloorPlans({
                 aria-selected={active}
                 onClick={() => selectGroup(i)}
                 style={{ clipPath: 'polygon(0 100%, 9% 0, 91% 0, 100% 100%)' }}
-                className={`relative -ml-3 shrink-0 px-9 pb-3 pt-3.5 text-left transition-colors duration-300 first:ml-0 sm:px-11 ${
+                className={`relative -ml-3 shrink-0 px-9 pt-3.5 pb-3 text-left transition-colors duration-300 first:ml-0 sm:px-11 ${
                   active
-                    ? 'z-10 bg-brand-gold text-brand-navy'
-                    : 'bg-white/[0.06] text-white/60 hover:bg-white/[0.12] hover:text-white'
+                    ? 'bg-brand-gold text-brand-navy z-10'
+                    : 'bg-white/6 text-white/60 hover:bg-white/12 hover:text-white'
                 }`}
               >
                 <span className="flex items-baseline gap-2.5">
@@ -365,7 +365,7 @@ export default function ProjectFloorPlans({
                   >
                     {pad(i + 1)}
                   </span>
-                  <span className="whitespace-nowrap text-sm tracking-wide">{g.label}</span>
+                  <span className="text-sm tracking-wide whitespace-nowrap">{g.label}</span>
                   <span
                     className={`font-mono text-[8px] ${
                       active ? 'text-brand-navy/60' : 'text-white/30'
@@ -381,7 +381,7 @@ export default function ProjectFloorPlans({
 
         {/* ---- set chips (villa 01, villa 02 – 09 ...) ---- */}
         {sets.length > 1 && (
-          <div className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mt-5 flex scrollbar-none gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden">
             {sets.map((s) => {
               const active = plan.set === s.name;
 
@@ -392,7 +392,7 @@ export default function ProjectFloorPlans({
                   className={`shrink-0 border px-3 py-1.5 font-mono text-[8px] tracking-[0.18em] transition-colors ${
                     active
                       ? 'border-brand-gold bg-brand-gold text-brand-navy'
-                      : 'border-white/15 text-white/55 hover:border-brand-gold/60 hover:text-white'
+                      : 'hover:border-brand-gold/60 border-white/15 text-white/55 hover:text-white'
                   }`}
                 >
                   {s.name.toUpperCase()}
@@ -404,7 +404,7 @@ export default function ProjectFloorPlans({
 
         {/* ---- the fan of sheets ---- */}
         <div
-          className="relative mt-6 h-[360px] touch-pan-y select-none overflow-hidden sm:h-[470px] lg:h-[580px]"
+          className="relative mt-6 h-90 touch-pan-y overflow-hidden select-none sm:h-117.5 lg:h-145"
           onPointerDown={(e) => {
             swipeStart.current = e.clientX;
             swiped.current = false;
@@ -448,7 +448,7 @@ export default function ProjectFloorPlans({
                     setOpen(true);
                   }
                 }}
-                className={`group absolute inset-x-0 top-[3%] mx-auto h-[88%] w-[84%] bg-white motion-reduce:!transition-none sm:w-[74%] lg:w-[66%] lg:max-w-[820px] ${
+                className={`group absolute inset-x-0 top-[3%] mx-auto h-[88%] w-[84%] bg-white motion-reduce:transition-none! sm:w-[74%] lg:w-[66%] lg:max-w-205 ${
                   active
                     ? 'cursor-zoom-in shadow-[0_45px_90px_-35px_rgba(0,0,0,0.75)]'
                     : 'cursor-pointer'
@@ -459,8 +459,7 @@ export default function ProjectFloorPlans({
                   opacity: hidden ? 0 : 1 - a * 0.1,
                   zIndex: 50 - a,
                   pointerEvents: hidden ? 'none' : 'auto',
-                  transition:
-                    'transform 0.95s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.6s ease',
+                  transition: 'transform 0.95s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.6s ease',
                 }}
               >
                 {a <= 2 && (
@@ -477,7 +476,7 @@ export default function ProjectFloorPlans({
                 {/* drawing border */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-2.5 border border-brand-navy/[0.12] sm:inset-3.5"
+                  className="border-brand-navy/12 pointer-events-none absolute inset-2.5 border sm:inset-3.5"
                 />
 
                 {/* sheet tag on the edge that peeks out */}
@@ -492,7 +491,7 @@ export default function ProjectFloorPlans({
                 {/* depth shade */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-brand-navy transition-opacity duration-700"
+                  className="bg-brand-navy pointer-events-none absolute inset-0 transition-opacity duration-700"
                   style={{ opacity: Math.min(0.55, a * 0.2) }}
                 />
 
@@ -500,13 +499,13 @@ export default function ProjectFloorPlans({
                   <>
                     <span
                       aria-hidden
-                      className="absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-brand-gold"
+                      className="border-brand-gold absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2"
                     />
                     <span
                       aria-hidden
-                      className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-brand-gold"
+                      className="border-brand-gold absolute right-0 bottom-0 h-5 w-5 border-r-2 border-b-2"
                     />
-                    <span className="absolute bottom-3 right-3 flex items-center gap-2 bg-brand-navy px-3 py-2.5 font-mono text-[7px] tracking-[0.18em] text-white transition-colors group-hover:bg-brand-gold group-hover:text-brand-navy sm:bottom-4 sm:right-4">
+                    <span className="bg-brand-navy group-hover:bg-brand-gold group-hover:text-brand-navy absolute right-3 bottom-3 flex items-center gap-2 px-3 py-2.5 font-mono text-[7px] tracking-[0.18em] text-white transition-colors sm:right-4 sm:bottom-4">
                       <Expand />
                       VIEW FULL PLAN
                     </span>
@@ -523,7 +522,7 @@ export default function ProjectFloorPlans({
             onClick={() => step(-1)}
             disabled={pi === 0}
             aria-label="Previous plan"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-all hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy disabled:pointer-events-none disabled:opacity-25"
+            className="hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-all disabled:pointer-events-none disabled:opacity-25"
           >
             <Arrow dir="l" />
           </button>
@@ -531,7 +530,7 @@ export default function ProjectFloorPlans({
           <div
             role="group"
             aria-label="Plan scale"
-            className="flex min-w-0 flex-1 items-start gap-[3px]"
+            className="flex min-w-0 flex-1 items-start gap-0.75"
           >
             {plans.map((p, i) => {
               const active = i === pi;
@@ -549,21 +548,17 @@ export default function ProjectFloorPlans({
                   <span
                     className={`block transition-all duration-500 ${
                       active
-                        ? 'h-9 w-[2px] bg-brand-gold'
+                        ? 'bg-brand-gold h-9 w-0.5'
                         : setStart
-                          ? 'h-6 w-px bg-brand-gold/70'
+                          ? 'bg-brand-gold/70 h-6 w-px'
                           : major
-                            ? 'h-5 w-px bg-white/45 group-hover:bg-brand-gold'
-                            : 'h-3 w-px bg-white/20 group-hover:h-5 group-hover:bg-brand-gold/70'
+                            ? 'group-hover:bg-brand-gold h-5 w-px bg-white/45'
+                            : 'group-hover:bg-brand-gold/70 h-3 w-px bg-white/20 group-hover:h-5'
                     }`}
                   />
                   <span
                     className={`font-mono text-[7px] leading-none transition-colors ${
-                      active
-                        ? 'text-brand-gold'
-                        : major
-                          ? 'text-white/35'
-                          : 'text-transparent'
+                      active ? 'text-brand-gold' : major ? 'text-white/35' : 'text-transparent'
                     }`}
                   >
                     {pad(i + 1)}
@@ -577,7 +572,7 @@ export default function ProjectFloorPlans({
             onClick={() => step(1)}
             disabled={pi === total - 1}
             aria-label="Next plan"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-all hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy disabled:pointer-events-none disabled:opacity-25"
+            className="hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-all disabled:pointer-events-none disabled:opacity-25"
           >
             <Arrow dir="r" />
           </button>
@@ -588,25 +583,25 @@ export default function ProjectFloorPlans({
           key={`${gi}-${pi}`}
           className="pj-rise mt-8 grid grid-cols-2 gap-px border border-white/15 bg-white/15 md:grid-cols-[1.6fr_0.8fr_1fr]"
         >
-          <div className="col-span-2 bg-brand-navy p-5 md:col-span-1">
-            <p className="font-mono text-[7px] tracking-[0.3em] text-brand-gold">
+          <div className="bg-brand-navy col-span-2 p-5 md:col-span-1">
+            <p className="text-brand-gold font-mono text-[7px] tracking-[0.3em]">
               {(plan.set ?? group.label).toUpperCase()}
             </p>
-            <h3 className="mt-2 font-top-luxury text-2xl font-normal leading-none tracking-[-0.01em] sm:text-[32px]">
+            <h3 className="font-top-luxury mt-2 text-2xl leading-none font-normal tracking-[-0.01em] sm:text-[32px]">
               {plan.title}
             </h3>
           </div>
 
           <div className="bg-brand-navy p-5">
-            <p className="font-mono text-[7px] tracking-[0.3em] text-brand-gold">SHEET</p>
-            <p className="mt-2 font-top-luxury text-2xl leading-none">
+            <p className="text-brand-gold font-mono text-[7px] tracking-[0.3em]">SHEET</p>
+            <p className="font-top-luxury mt-2 text-2xl leading-none">
               {pad(pi + 1)}
               <span className="text-sm text-white/35"> / {pad(total)}</span>
             </p>
           </div>
 
           <div className="bg-brand-navy p-5">
-            <p className="font-mono text-[7px] tracking-[0.3em] text-brand-gold">
+            <p className="text-brand-gold font-mono text-[7px] tracking-[0.3em]">
               {details.length ? 'DETAILS' : 'CATEGORY'}
             </p>
 
@@ -636,12 +631,7 @@ export default function ProjectFloorPlans({
       </div>
 
       {open && (
-        <Lightbox
-          plans={plans}
-          index={pi}
-          setIndex={selectPlan}
-          onClose={() => setOpen(false)}
-        />
+        <Lightbox plans={plans} index={pi} setIndex={selectPlan} onClose={() => setOpen(false)} />
       )}
     </section>
   );

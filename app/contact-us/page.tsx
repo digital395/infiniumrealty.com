@@ -37,7 +37,7 @@ import { InfiniHomeData } from '@/data/infinihome';
 
 export default function ContactUsPage() {
   const { title, hero, breadcrumbs, enquiry } = contactContent;
-  const { contact} = InfiniHomeData;
+  const { contact } = InfiniHomeData;
 
   return (
     <main>
@@ -49,7 +49,7 @@ export default function ContactUsPage() {
       {/* <PageHero data={contactContent.hero} /> */}
       <ContactIntro />
       <ContactMethods />
-      <ContactSection data={contact}  />
+      <ContactSection data={contact} />
       <OfficeMap />
       <ContactFaq />
     </main>

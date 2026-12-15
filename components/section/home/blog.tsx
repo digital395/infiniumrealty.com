@@ -47,8 +47,7 @@ function GlassText({
         className="relative inline-block"
         style={{
           color: '#0B1F3A',
-          textShadow:
-            '0 1px 0 rgba(255,255,255,0.25), 0 6px 18px rgba(11,31,58,0.1)',
+          textShadow: '0 1px 0 rgba(255,255,255,0.25), 0 6px 18px rgba(11,31,58,0.1)',
         }}
       >
         {children}
@@ -84,11 +83,7 @@ export default function BlogSection() {
   const shouldReduceMotion = useReducedMotion();
 
   const latestPosts = [...octoberBlogDetails]
-    .sort(
-      (a, b) =>
-        new Date(b.date).getTime() -
-        new Date(a.date).getTime(),
-    )
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3);
 
   return (
@@ -107,11 +102,7 @@ export default function BlogSection() {
       <div className="relative z-10 mx-auto w-full max-w-345">
         {/* Heading */}
         <motion.div
-          initial={
-            shouldReduceMotion
-              ? false
-              : { opacity: 0, y: 18 }
-          }
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{
@@ -132,14 +123,10 @@ export default function BlogSection() {
           </div>
 
           {/* Heading */}
-          <h2 className="font-primary max-w-[850px] text-[27px] leading-[1.08] font-normal tracking-[-0.03em] sm:text-[34px] md:text-[40px] lg:text-[48px] xl:text-[54px]">
+          <h2 className="font-primary max-w-212.5 text-[27px] leading-[1.08] font-normal tracking-[-0.03em] sm:text-[34px] md:text-[40px] lg:text-[48px] xl:text-[54px]">
             <span className="block overflow-hidden pb-[0.04em]">
               <motion.span
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { opacity: 0, y: 24 }
-                }
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
@@ -155,11 +142,7 @@ export default function BlogSection() {
 
             <span className="block overflow-hidden pb-[0.05em]">
               <motion.span
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { opacity: 0, y: 26 }
-                }
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
@@ -169,23 +152,17 @@ export default function BlogSection() {
                 }}
                 className="block"
               >
-                <GlassText duration={7}>
-                  Latest Blog Posts
-                </GlassText>
+                <GlassText duration={7}>Latest Blog Posts</GlassText>
               </motion.span>
             </span>
           </h2>
 
           {/* Accent */}
-          <span className="mt-3 h-px w-12 bg-gradient-to-r from-transparent via-[#bd8b55] to-transparent shadow-[0_0_8px_rgba(189,139,85,0.2)] sm:mt-4 sm:w-16" />
+          <span className="mt-3 h-px w-12 bg-linear-to-r from-transparent via-[#bd8b55] to-transparent shadow-[0_0_8px_rgba(189,139,85,0.2)] sm:mt-4 sm:w-16" />
 
           {/* Description */}
           <motion.p
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, y: 12 }
-            }
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{
@@ -193,11 +170,10 @@ export default function BlogSection() {
               delay: shouldReduceMotion ? 0 : 0.2,
               ease: 'easeInOut',
             }}
-            className="mx-auto mt-3 max-w-[560px] text-[12px] leading-[1.7] text-[#81746a] sm:text-[14px]"
+            className="mx-auto mt-3 max-w-140 text-[12px] leading-[1.7] text-[#81746a] sm:text-[14px]"
           >
-            Explore fresh perspectives, inspiring ideas and insights
-            from the world of refined living and exceptional
-            experiences.
+            Explore fresh perspectives, inspiring ideas and insights from the world of refined
+            living and exceptional experiences.
           </motion.p>
         </motion.div>
 
@@ -213,9 +189,7 @@ export default function BlogSection() {
             <motion.article
               key={post.slug}
               variants={cardVariants}
-              whileHover={
-                shouldReduceMotion ? undefined : { y: -5 }
-              }
+              whileHover={shouldReduceMotion ? undefined : { y: -5 }}
               transition={{
                 duration: 0.3,
                 ease: 'easeInOut',
@@ -251,14 +225,11 @@ export default function BlogSection() {
                   <div className="mt-4 flex items-center justify-between border-t border-[#eee5dc] pt-4">
                     <div className="flex flex-col">
                       <span className="text-[10px] font-medium tracking-wide text-[#a39488]">
-                        {new Date(post.date).toLocaleDateString(
-                          'en-IN',
-                          {
-                            day: '2-digit',
-                            month: 'short',
-                            year: 'numeric',
-                          },
-                        )}
+                        {new Date(post.date).toLocaleDateString('en-IN', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
                       </span>
 
                       <span className="mt-0.5 text-[12px] font-semibold tracking-wide text-[#8a7563] transition-colors duration-300 group-hover:text-[#bd8b55] sm:text-[13px]">
@@ -267,10 +238,7 @@ export default function BlogSection() {
                     </div>
 
                     <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e9ded3] bg-white text-[#bd8b55] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#bd8b55] group-hover:bg-[#bd8b55] group-hover:text-white">
-                      <ArrowUpRight
-                        size={16}
-                        strokeWidth={1.7}
-                      />
+                      <ArrowUpRight size={16} strokeWidth={1.7} />
                     </span>
                   </div>
                 </div>

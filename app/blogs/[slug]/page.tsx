@@ -50,7 +50,7 @@ export default async function BlogArticlePage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
-  const { contact} = InfiniHomeData;
+  const { contact } = InfiniHomeData;
 
   // const jsonLd = {
   //   "@context": "https://schema.org",

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useMemo, useState } from "react";
+import Image from 'next/image';
+import { useMemo, useState } from 'react';
 
 export interface AmenitySlide {
   name: string;
@@ -21,12 +21,12 @@ export interface ProjectAmenitiesProps {
   groups: AmenityGroup[];
 }
 
-const GOLD = "#b48843";
+const GOLD = '#b48843';
 const SLIDE_SECONDS = 6;
 
 export default function ProjectAmenities({
-  eyebrow = "LIFESTYLE & AMENITIES",
-  title = "More room for life.",
+  eyebrow = 'LIFESTYLE & AMENITIES',
+  title = 'More room for life.',
   headline,
   slides = [],
   groups,
@@ -38,8 +38,8 @@ export default function ProjectAmenities({
   const total = groups.reduce((n, g) => n + g.items.length, 0);
 
   const visible = useMemo(
-    () => (tab === -1 ? groups.flatMap((g) => g.items) : groups[tab]?.items ?? []),
-    [tab, groups]
+    () => (tab === -1 ? groups.flatMap((g) => g.items) : (groups[tab]?.items ?? [])),
+    [tab, groups],
   );
 
   const hasSlides = slides.length > 0;
@@ -53,7 +53,7 @@ export default function ProjectAmenities({
     i === (index - 1 + slides.length) % slides.length;
 
   const tiles = [
-    { label: "All", count: total, key: -1 },
+    { label: 'All', count: total, key: -1 },
     ...groups.map((g, i) => ({ label: g.title, count: g.items.length, key: i })),
   ];
 
@@ -75,19 +75,22 @@ export default function ProjectAmenities({
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             {eyebrow && (
-              <p className="text-[8px] font-medium uppercase tracking-[0.2em] text-[#071a38]/75 md:text-[9px]">
+              <p className="text-[8px] font-medium tracking-[0.2em] text-[#071a38]/75 uppercase md:text-[9px]">
                 {eyebrow}
               </p>
             )}
             {title && (
-              <h2 className="mt-5 whitespace-pre-line text-[42px] font-light leading-[1] tracking-[-0.045em] sm:text-[50px] md:text-[58px] lg:text-[62px]">
+              <h2 className="mt-5 text-[42px] leading-[1] font-light tracking-[-0.045em] whitespace-pre-line sm:text-[50px] md:text-[58px] lg:text-[62px]">
                 {title}
               </h2>
             )}
           </div>
 
           {headline && (
-            <p className="max-w-[320px] border-l-2 pl-4 text-[13px] font-light leading-snug tracking-[0.01em] text-[#071a38]/80 md:text-[14px]" style={{ borderColor: GOLD }}>
+            <p
+              className="max-w-[320px] border-l-2 pl-4 text-[13px] leading-snug font-light tracking-[0.01em] text-[#071a38]/80 md:text-[14px]"
+              style={{ borderColor: GOLD }}
+            >
               {headline}
             </p>
           )}
@@ -95,7 +98,7 @@ export default function ProjectAmenities({
 
         <div
           className={`mt-12 grid gap-10 md:mt-16 ${
-            hasSlides ? "lg:grid-cols-[1.15fr_0.85fr] lg:gap-14" : ""
+            hasSlides ? 'lg:grid-cols-[1.15fr_0.85fr] lg:gap-14' : ''
           }`}
         >
           {/* STAGE */}
@@ -115,27 +118,34 @@ export default function ProjectAmenities({
                     priority={i === 0}
                     sizes="(max-width: 1024px) 100vw, 60vw"
                     className={`object-cover transition-opacity duration-[900ms] ease-out ${
-                      i === index ? "opacity-100" : "opacity-0"
+                      i === index ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
-                ) : null
+                ) : null,
               )}
 
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a38]/80 via-[#071a38]/10 to-transparent" />
 
               {/* counter */}
-              <p className="absolute right-5 top-5 text-[10px] font-medium tracking-[0.2em] text-white/80 md:text-[11px]">
-                {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+              <p className="absolute top-5 right-5 text-[10px] font-medium tracking-[0.2em] text-white/80 md:text-[11px]">
+                {String(index + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </p>
 
               {/* caption + controls */}
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
                 <div className="flex items-end justify-between gap-4">
-                  <div key={index} className="am-row" style={{ animation: "am-in .7s ease-out both" }}>
-                    <p className="text-[8px] font-medium uppercase tracking-[0.2em] md:text-[9px]" style={{ color: "#f6c77a" }}>
-                      {String(index + 1).padStart(2, "0")}
+                  <div
+                    key={index}
+                    className="am-row"
+                    style={{ animation: 'am-in .7s ease-out both' }}
+                  >
+                    <p
+                      className="text-[8px] font-medium tracking-[0.2em] uppercase md:text-[9px]"
+                      style={{ color: '#f6c77a' }}
+                    >
+                      {String(index + 1).padStart(2, '0')}
                     </p>
-                    <p className="mt-2 text-[24px] font-light leading-tight tracking-[-0.02em] text-white md:text-[32px]">
+                    <p className="mt-2 text-[24px] leading-tight font-light tracking-[-0.02em] text-white md:text-[32px]">
                       {slides[index].name}
                     </p>
                   </div>
@@ -177,7 +187,7 @@ export default function ProjectAmenities({
                           className="am-fill absolute inset-0 origin-left bg-white"
                           style={{
                             animation: `am-fill ${SLIDE_SECONDS}s linear forwards`,
-                            animationPlayState: paused ? "paused" : "running",
+                            animationPlayState: paused ? 'paused' : 'running',
                           }}
                           onAnimationEnd={next}
                         />
@@ -206,14 +216,14 @@ export default function ProjectAmenities({
                     aria-selected={active}
                     onClick={() => setTab(t.key)}
                     className={`border-t-2 pt-3 text-left transition-opacity duration-300 ${
-                      active ? "opacity-100" : "opacity-45 hover:opacity-80"
+                      active ? 'opacity-100' : 'opacity-45 hover:opacity-80'
                     }`}
-                    style={{ borderColor: active ? GOLD : "rgba(7,26,56,.2)" }}
+                    style={{ borderColor: active ? GOLD : 'rgba(7,26,56,.2)' }}
                   >
-                    <span className="block text-[34px] font-light leading-none tracking-[-0.04em] md:text-[40px]">
-                      {String(t.count).padStart(2, "0")}
+                    <span className="block text-[34px] leading-none font-light tracking-[-0.04em] md:text-[40px]">
+                      {String(t.count).padStart(2, '0')}
                     </span>
-                    <span className="mt-2 block text-[8px] font-medium uppercase tracking-[0.18em] md:text-[9px]">
+                    <span className="mt-2 block text-[8px] font-medium tracking-[0.18em] uppercase md:text-[9px]">
                       {t.label}
                     </span>
                   </button>
@@ -232,14 +242,14 @@ export default function ProjectAmenities({
                     key={`${item}-${i}`}
                     className="am-row group grid grid-cols-[34px_1fr] items-start border-t border-[#071a38]/15 py-3.5"
                     style={{
-                      animation: "am-in .5s ease-out both",
+                      animation: 'am-in .5s ease-out both',
                       animationDelay: `${Math.min(i, 14) * 25}ms`,
                     }}
                   >
                     <span className="pt-[3px] text-[8px] font-medium tracking-[0.08em] text-[#071a38]/45 md:text-[9px]">
-                      {String(i + 1).padStart(2, "0")}
+                      {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="flex items-start gap-3 text-[14px] font-light leading-[1.35] tracking-[-0.01em] md:text-[15px]">
+                    <span className="flex items-start gap-3 text-[14px] leading-[1.35] font-light tracking-[-0.01em] md:text-[15px]">
                       <span
                         className="mt-[10px] h-px w-3 shrink-0 transition-all duration-300 group-hover:w-6"
                         style={{ background: GOLD }}

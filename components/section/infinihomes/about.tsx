@@ -149,7 +149,7 @@ const viewport = {
 
 function MaskLine({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className="-mb-[0.06em] block overflow-hidden pb-[0.06em]">
+    <span className="mb-[-0.06em] block overflow-hidden pb-[0.06em]">
       <m.span variants={headingLine} className={`block ${className}`}>
         {children}
       </m.span>
@@ -191,7 +191,7 @@ export default function About({ data }: AboutProps) {
             {/* Main heading */}
             <m.h1
               variants={contentReveal}
-              className="font-primary mt-6 max-w-[1100px] text-[clamp(43px,7vw,78px)] leading-[1.04] font-normal tracking-[-0.045em] text-[#172441] sm:mt-7 lg:mt-[2vw]"
+              className="font-primary mt-6 max-w-275 text-[clamp(43px,7vw,78px)] leading-[1.04] font-normal tracking-[-0.045em] text-[#172441] sm:mt-7 lg:mt-[2vw]"
             >
               <MaskLine>{data.heading.lineOne}</MaskLine>
 
@@ -203,7 +203,7 @@ export default function About({ data }: AboutProps) {
             {/* Intro description */}
             <m.p
               variants={fadeUp}
-              className="font-secondary mt-6 max-w-[720px] text-[13px] leading-[1.85] font-medium text-[#3f4859] sm:mt-7 sm:text-[15px] lg:mt-[2vw] lg:text-[16px]"
+              className="font-secondary mt-6 max-w-180 text-[13px] leading-[1.85] font-medium text-[#3f4859] sm:mt-7 sm:text-[15px] lg:mt-[2vw] lg:text-[16px]"
             >
               {data.intro}
             </m.p>
@@ -249,7 +249,7 @@ export default function About({ data }: AboutProps) {
                   />
 
                   {/* Image gradient */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#172441]/25 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#172441]/25 via-transparent to-transparent" />
 
                   {/* Inner border */}
                   <div className="pointer-events-none absolute inset-3 border border-white/30 sm:inset-4" />
@@ -257,7 +257,7 @@ export default function About({ data }: AboutProps) {
                   {/* Gold accent */}
                   <m.span
                     variants={lineReveal}
-                    className="absolute right-0 bottom-0 z-10 h-[2px] w-20 origin-right bg-[#bb8753] sm:w-28"
+                    className="absolute right-0 bottom-0 z-10 h-0.5 w-20 origin-right bg-[#bb8753] sm:w-28"
                   />
                 </div>
               </div>
@@ -299,7 +299,7 @@ export default function About({ data }: AboutProps) {
               {/* Heading */}
               <m.h2
                 variants={contentReveal}
-                className="font-primary mt-6 max-w-[650px] text-[clamp(36px,5vw,56px)] leading-[1.09] font-normal tracking-[-0.04em] text-[#172441] sm:mt-7 lg:mt-[2vw]"
+                className="font-primary mt-6 max-w-162.5 text-[clamp(36px,5vw,56px)] leading-[1.09] font-normal tracking-[-0.04em] text-[#172441] sm:mt-7 lg:mt-[2vw]"
               >
                 <MaskLine>{data.content.heading.lineOne}</MaskLine>
 
@@ -309,7 +309,7 @@ export default function About({ data }: AboutProps) {
               </m.h2>
 
               {/* Paragraphs */}
-              <div className="mt-7 max-w-[650px] space-y-5 sm:mt-8 sm:space-y-6 lg:mt-[2.3vw]">
+              <div className="mt-7 max-w-162.5 space-y-5 sm:mt-8 sm:space-y-6 lg:mt-[2.3vw]">
                 {data.content.paragraphs.map((paragraph, index) => (
                   <m.p
                     key={index}
@@ -325,7 +325,7 @@ export default function About({ data }: AboutProps) {
               <m.div variants={fadeUp} className="relative mt-8 pl-4 sm:mt-9 sm:pl-5 lg:mt-[2.5vw]">
                 <span className="absolute top-0 bottom-0 left-0 w-px bg-[#bb8753]" />
 
-                <p className="font-primary max-w-[560px] text-[20px] leading-[1.4] tracking-[-0.3px] text-[#172441] sm:text-[24px] lg:text-[26px]">
+                <p className="font-primary max-w-140 text-[20px] leading-[1.4] tracking-[-0.3px] text-[#172441] sm:text-[24px] lg:text-[26px]">
                   {data.content.closingStatement.lineOne}{' '}
                   <span className="relative inline-block text-[#bb8753]">
                     {data.content.closingStatement.lineTwo}
@@ -379,7 +379,7 @@ export default function About({ data }: AboutProps) {
                   </div>
 
                   {/* Description */}
-                  <p className="font-primary mt-4 max-w-[330px] text-[20px] leading-[1.35] tracking-[-0.02em] text-[#172441] sm:text-[21px] lg:text-[23px]">
+                  <p className="font-primary mt-4 max-w-82.5 text-[20px] leading-[1.35] tracking-[-0.02em] text-[#172441] sm:text-[21px] lg:text-[23px]">
                     {item.description}
                   </p>
 

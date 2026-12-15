@@ -8,7 +8,7 @@ const WHATSAPP_LINK =
 function Eyebrow({ children, light = true }: { children: React.ReactNode; light?: boolean }) {
   return (
     <div className="mb-3 flex items-center gap-3">
-      <span className={`h-[1px] w-[16px] ${light ? 'bg-white/40' : 'bg-[#292566]/40'}`} />
+      <span className={`h-px w-4 ${light ? 'bg-white/40' : 'bg-[#292566]/40'}`} />
       <span
         className={`text-[11px] font-medium tracking-[0.16em] uppercase sm:text-[12px] ${
           light ? 'text-white/60' : 'text-[#292566]/60'
@@ -23,15 +23,15 @@ function Eyebrow({ children, light = true }: { children: React.ReactNode; light?
 function Intro() {
   return (
     <section className="bg-[#292566] text-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 pb-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-[58px] lg:py-24">
+      <div className="mx-auto grid max-w-360 grid-cols-1 gap-10 px-6 pb-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-14.5 lg:py-24">
         <div>
           <Eyebrow>NRI Corner</Eyebrow>
-          <h2 className="font-primary text-[40px] leading-[1.05] font-normal tracking-[-0.025em] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
+          <h2 className="font-primary text-[40px] leading-[1.05] font-normal tracking-tight sm:text-[46px] lg:text-[50px] xl:text-[54px]">
             Your Home in Coimbatore, Wherever You Are
           </h2>
         </div>
 
-        <div className="max-w-[520px] lg:ml-auto lg:pt-[30px]">
+        <div className="max-w-130 lg:ml-auto lg:pt-7.5">
           <p className="text-[12px] leading-[1.8] font-medium tracking-[0.075em] text-white/65 uppercase">
             Infinium is a new-age Coimbatore developer building sustainable, vibrant homes,
             specialising in villas. For our NRI customers we bring the same promise of quality,

@@ -12,9 +12,7 @@ export default function ContactFaq() {
           <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">
             {label}
           </p>
-          <h2 className="mt-4 text-3xl leading-tight text-[#1b2150] sm:text-4xl">
-            {heading}
-          </h2>
+          <h2 className="mt-4 text-3xl leading-tight text-[#1b2150] sm:text-4xl">{heading}</h2>
         </div>
 
         <div className="border-t border-[#1b2150]/20">

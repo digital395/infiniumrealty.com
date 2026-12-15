@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { Marquee } from "@/components/ui/marquee";
-import TestimonialCard from "./TestimonialCard";
+import { Marquee } from '@/components/ui/marquee';
+import TestimonialCard from './TestimonialCard';
 
 type Item = {
   id: string;
@@ -31,7 +31,7 @@ export default function TestimonialsSection({
   const secondRow = items.filter((_, i) => i % 2 !== 0);
 
   const rows = [
-    { data: fillRow(firstRow), reverse: false, duration: "[--duration:40s]" },
+    { data: fillRow(firstRow), reverse: false, duration: '[--duration:40s]' },
     // {
     //   data: fillRow(secondRow.length ? secondRow : firstRow),
     //   reverse: true,
@@ -40,9 +40,9 @@ export default function TestimonialsSection({
   ];
 
   return (
-    <section className="overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16">
+    <section className="overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24">
       <div className="mx-auto max-w-7xl px-4">
-        <p className="mb-3 flex items-center gap-3 text-[11px] uppercase tracking-widest text-[#1b2150]">
+        <p className="mb-3 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" />
           {label}
         </p>
@@ -71,8 +71,8 @@ export default function TestimonialsSection({
           ))}
 
           {/* Edge fades */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-page to-transparent md:w-24" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-page to-transparent md:w-24" />
+          <div className="from-page pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-linear-to-r to-transparent md:w-24" />
+          <div className="from-page pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-linear-to-l to-transparent md:w-24" />
         </div>
       </div>
     </section>

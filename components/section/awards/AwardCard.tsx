@@ -15,7 +15,7 @@ export default function AwardCard({ title, description, image, logoTop, logoBott
     <article className="grid h-full overflow-hidden rounded-xl bg-white shadow-md md:grid-cols-2">
       {/* Left: award image */}
       <div className="flex items-center justify-center bg-white p-4 sm:p-6">
-        <div className="relative aspect-[568/455] w-full">
+        <div className="relative aspect-568/455 w-full">
           <PlaceholderImage
             src={image.src}
             alt={image.alt}
@@ -34,15 +34,13 @@ export default function AwardCard({ title, description, image, logoTop, logoBott
           aria-hidden="true"
           fill
           sizes="(min-width:768px) 50vw, 100vw"
-          className="-z-10 object-cover object-right-bottom opacity-30"
+          className="-z-10 object-cover object-bottom-right opacity-30"
         />
 
         {logoTop && <Logo {...logoTop} />}
 
         <div>
-          <h3 className="text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">
-            {title}
-          </h3>
+          <h3 className="text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">{title}</h3>
           {description && (
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/80">
               {description}

@@ -232,8 +232,8 @@ function FaqItem({
       }}
       className={`group relative overflow-hidden rounded-2xl border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-700 ${
         isOpen
-          ? 'border-[#c7955d]/40 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_25px_50px_-30px_rgba(0,0,0,0.7)]'
-          : 'border-white/10 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-white/25 hover:bg-white/[0.07]'
+          ? 'border-[#c7955d]/40 bg-white/9 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_25px_50px_-30px_rgba(0,0,0,0.7)]'
+          : 'border-white/10 bg-white/4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-white/25 hover:bg-white/[0.07]'
       }`}
     >
       {!reduce && (
@@ -267,7 +267,7 @@ function FaqItem({
         style={{
           originY: 0.5,
         }}
-        className="absolute inset-y-4 left-0 w-[3px] rounded-r-full bg-[#d4ad7c] shadow-[0_0_14px_2px_rgba(212,173,124,0.55)]"
+        className="absolute inset-y-4 left-0 w-0.75 rounded-r-full bg-[#d4ad7c] shadow-[0_0_14px_2px_rgba(212,173,124,0.55)]"
       />
 
       <button
@@ -280,9 +280,7 @@ function FaqItem({
       >
         <span
           className={`font-secondary w-7 shrink-0 text-[10px] tracking-[0.2em] tabular-nums transition-colors duration-500 ${
-            isOpen
-              ? 'text-[#d4ad7c]'
-              : 'text-white/40 group-hover:text-white/70'
+            isOpen ? 'text-[#d4ad7c]' : 'text-white/40 group-hover:text-white/70'
           }`}
         >
           {pad(index)}
@@ -290,9 +288,7 @@ function FaqItem({
 
         <span
           className={`flex-1 text-[16px] leading-[1.35] font-normal tracking-[0.003em] transition-colors duration-500 sm:text-[17px] lg:text-[18px] ${
-            isOpen
-              ? 'text-white'
-              : 'text-white/90 group-hover:text-[#ecd5b6]'
+            isOpen ? 'text-white' : 'text-white/90 group-hover:text-[#ecd5b6]'
           }`}
         >
           {faq.question}
@@ -351,7 +347,7 @@ function FaqItem({
           >
             <span className="w-7 shrink-0" aria-hidden />
 
-            <p className="max-w-[600px] pr-2 text-[13px] leading-[1.8] text-white/70 sm:pr-10 sm:text-[14px]">
+            <p className="max-w-150 pr-2 text-[13px] leading-[1.8] text-white/70 sm:pr-10 sm:text-[14px]">
               {faq.answer}
             </p>
           </motion.div>
@@ -365,11 +361,7 @@ function FaqItem({
 /* Section                                                            */
 /* ------------------------------------------------------------------ */
 
-export default function FaqSection({
-  onContactClick,
-}: {
-  onContactClick?: () => void;
-}) {
+export default function FaqSection({ onContactClick }: { onContactClick?: () => void }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const reduce = useReducedMotion() ?? false;
@@ -399,7 +391,7 @@ export default function FaqSection({
   const stageRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section className="relative isolate overflow-hidden bg-brand-navy text-white">
+    <section className="bg-brand-navy relative isolate overflow-hidden text-white">
       {/* ---------------------------------------------------------- */}
       {/* BACKGROUND                                                  */}
       {/* ---------------------------------------------------------- */}
@@ -411,7 +403,7 @@ export default function FaqSection({
 
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -left-40 -z-10 h-[480px] w-[480px] rounded-full bg-[#c7955d]/[0.18] blur-[120px]"
+        className="pointer-events-none absolute -top-40 -left-40 -z-10 h-120 w-120 rounded-full bg-[#c7955d]/18 blur-[120px]"
         animate={
           reduce
             ? undefined
@@ -429,7 +421,7 @@ export default function FaqSection({
 
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[480px] w-[480px] rounded-full bg-[#6f63d8]/[0.28] blur-[130px]"
+        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-120 w-120 rounded-full bg-[#6f63d8]/[0.28] blur-[130px]"
         animate={
           reduce
             ? undefined
@@ -449,8 +441,7 @@ export default function FaqSection({
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
         style={{
-          backgroundImage:
-            'radial-gradient(circle, #ffffff 0.7px, transparent 0.8px)',
+          backgroundImage: 'radial-gradient(circle, #ffffff 0.7px, transparent 0.8px)',
           backgroundSize: '22px 22px',
         }}
       />
@@ -458,7 +449,7 @@ export default function FaqSection({
       <motion.svg
         aria-hidden
         viewBox="0 0 400 400"
-        className="pointer-events-none absolute -top-32 -left-40 -z-10 h-[520px] w-[520px] opacity-[0.22]"
+        className="pointer-events-none absolute -top-32 -left-40 -z-10 h-130 w-130 opacity-[0.22]"
         animate={
           reduce
             ? undefined
@@ -472,14 +463,7 @@ export default function FaqSection({
           ease: 'linear',
         }}
       >
-        <circle
-          cx="200"
-          cy="200"
-          r="190"
-          fill="none"
-          stroke="#c7955d"
-          strokeWidth="0.6"
-        />
+        <circle cx="200" cy="200" r="190" fill="none" stroke="#c7955d" strokeWidth="0.6" />
 
         <circle
           cx="200"
@@ -491,12 +475,7 @@ export default function FaqSection({
           strokeDasharray="2 8"
         />
 
-        <circle
-          cx="200"
-          cy="10"
-          r="3.5"
-          fill="#d4ad7c"
-        />
+        <circle cx="200" cy="10" r="3.5" fill="#d4ad7c" />
       </motion.svg>
 
       {/* top hairline */}
@@ -522,276 +501,255 @@ export default function FaqSection({
         className="absolute inset-x-[6%] top-0 h-px bg-linear-to-r from-transparent via-[#c7955d]/70 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-[58px]">
+      <div className="relative z-10 mx-auto max-w-360 px-6 sm:px-10 lg:px-14.5">
         {/* ======================================================== */}
         {/* HEADER                                                   */}
         {/* ======================================================== */}
-<div className="grid grid-cols-1 gap-5 pt-12 sm:pt-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:pt-16">
-    {/* ======================================================== */}
-  {/* LEFT — HEADING + MASCOT                                */}
-  {/* ======================================================== */}
+        <div className="grid grid-cols-1 gap-5 pt-12 sm:pt-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:pt-16">
+          {/* ======================================================== */}
+          {/* LEFT — HEADING + MASCOT                                */}
+          {/* ======================================================== */}
 
-  <div className="flex flex-col">
-    {/* FAQ HEADER */}
-    <motion.div
-      variants={headerVariants}
-      initial={reduce ? false : 'hidden'}
-      whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.25,
-      }}
-      className="flex flex-col items-center text-center lg:items-start lg:text-left"
-    >
-      <motion.div
-        variants={fadeUp}
-        className="mb-4 flex items-center justify-center gap-4 lg:justify-start"
-      >
-        <span className="h-px w-8 bg-[#c7955d] shadow-[0_0_10px_rgba(199,149,93,0.6)] sm:w-10" />
-
-        <span className="text-[10px] font-semibold tracking-[0.3em] text-[#d2b28c] uppercase sm:text-[11px]">
-          FAQ
-        </span>
-
-        <span className="h-px w-8 bg-[#c7955d] shadow-[0_0_10px_rgba(199,149,93,0.6)] lg:hidden" />
-      </motion.div>
-
-      <h2 className="font-primary text-[42px] leading-[0.98] font-normal tracking-[-0.035em] sm:text-[58px] md:text-[68px] lg:text-[64px] xl:text-[78px]">
-        <span className="block overflow-hidden pb-[0.06em]">
-          <motion.span
-            variants={lineVariants}
-            className="block"
-          >
-            <GlassText
-              duration={7.5}
-              animateShine={!reduce}
+          <div className="flex flex-col">
+            {/* FAQ HEADER */}
+            <motion.div
+              variants={headerVariants}
+              initial={reduce ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{
+                once: true,
+                amount: 0.25,
+              }}
+              className="flex flex-col items-center text-center lg:items-start lg:text-left"
             >
-              Frequently Asked
-            </GlassText>
-          </motion.span>
-        </span>
+              <motion.div
+                variants={fadeUp}
+                className="mb-4 flex items-center justify-center gap-4 lg:justify-start"
+              >
+                <span className="h-px w-8 bg-[#c7955d] shadow-[0_0_10px_rgba(199,149,93,0.6)] sm:w-10" />
 
-        <span className="block overflow-hidden pb-[0.08em]">
-          <motion.span
-            variants={lineVariants}
-            className="block"
-          >
-            <GlassText
-              duration={5.5}
-              animateShine={!reduce}
+                <span className="text-[10px] font-semibold tracking-[0.3em] text-[#d2b28c] uppercase sm:text-[11px]">
+                  FAQ
+                </span>
+
+                <span className="h-px w-8 bg-[#c7955d] shadow-[0_0_10px_rgba(199,149,93,0.6)] lg:hidden" />
+              </motion.div>
+
+              <h2 className="font-primary text-[42px] leading-[0.98] font-normal tracking-[-0.035em] sm:text-[58px] md:text-[68px] lg:text-[64px] xl:text-[78px]">
+                <span className="block overflow-hidden pb-[0.06em]">
+                  <motion.span variants={lineVariants} className="block">
+                    <GlassText duration={7.5} animateShine={!reduce}>
+                      Frequently Asked
+                    </GlassText>
+                  </motion.span>
+                </span>
+
+                <span className="block overflow-hidden pb-[0.08em]">
+                  <motion.span variants={lineVariants} className="block">
+                    <GlassText duration={5.5} animateShine={!reduce}>
+                      <span className="italic">Questions</span>
+                    </GlassText>
+                  </motion.span>
+                </span>
+              </h2>
+
+              <motion.span
+                variants={{
+                  hidden: {
+                    scaleX: 0,
+                    opacity: 0,
+                  },
+                  visible: {
+                    scaleX: 1,
+                    opacity: 1,
+                    transition: {
+                      duration: 0.9,
+                      ease,
+                    },
+                  },
+                }}
+                className="mt-4 h-px w-20 origin-center bg-linear-to-r from-transparent via-[#c7955d] to-transparent shadow-[0_0_12px_rgba(199,149,93,0.4)] sm:w-24"
+              />
+            </motion.div>
+
+            {/* MASCOT */}
+            <motion.div
+              ref={stageRef}
+              initial={
+                reduce
+                  ? false
+                  : {
+                      opacity: 0,
+                      x: -30,
+                      filter: 'blur(8px)',
+                    }
+              }
+              whileInView={{
+                opacity: 1,
+                x: 0,
+                filter: 'blur(0px)',
+              }}
+              viewport={{
+                once: true,
+                amount: 0.15,
+              }}
+              transition={{
+                duration: reduce ? 0 : 1,
+                delay: 0.05,
+                ease: expoOut,
+              }}
+              onMouseMove={(e) => {
+                if (reduce) return;
+
+                const r = e.currentTarget.getBoundingClientRect();
+
+                px.set((e.clientX - r.left) / r.width - 0.5);
+                py.set((e.clientY - r.top) / r.height - 0.5);
+              }}
+              onMouseLeave={() => {
+                px.set(0);
+                py.set(0);
+              }}
+              className="relative mt-4 min-h-107.5 sm:min-h-127.5 lg:mt-2 lg:min-h-150"
             >
-              <span className="italic">
-                Questions
-              </span>
-            </GlassText>
-          </motion.span>
-        </span>
-      </h2>
+              {/* HALO */}
+              <motion.div
+                aria-hidden
+                style={
+                  reduce
+                    ? undefined
+                    : {
+                        x: haloX,
+                        y: haloY,
+                      }
+                }
+                className="absolute bottom-[2%] left-1/2 h-87.5 w-87.5 -translate-x-1/2 sm:h-107.5 sm:w-107.5 lg:h-127.5 lg:w-127.5"
+              >
+                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(212,173,124,0.35),rgba(111,99,216,0.18)_55%,transparent_72%)] blur-2xl" />
 
-      <motion.span
-        variants={{
-          hidden: {
-            scaleX: 0,
-            opacity: 0,
-          },
-          visible: {
-            scaleX: 1,
-            opacity: 1,
-            transition: {
-              duration: 0.9,
-              ease,
-            },
-          },
-        }}
-        className="mt-4 h-px w-20 origin-center bg-linear-to-r from-transparent via-[#c7955d] to-transparent shadow-[0_0_12px_rgba(199,149,93,0.4)] sm:w-24"
-      />
-    </motion.div>
+                <div className="absolute inset-[8%] rounded-full border border-white/15 bg-white/4 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-sm" />
 
-    {/* MASCOT */}
-<motion.div
-  ref={stageRef}
-  initial={
-    reduce
-      ? false
-      : {
-          opacity: 0,
-          x: -30,
-          filter: 'blur(8px)',
-        }
-  }
-  whileInView={{
-    opacity: 1,
-    x: 0,
-    filter: 'blur(0px)',
-  }}
-  viewport={{
-    once: true,
-    amount: 0.15,
-  }}
-  transition={{
-    duration: reduce ? 0 : 1,
-    delay: 0.05,
-    ease: expoOut,
-  }}
-  onMouseMove={(e) => {
-    if (reduce) return;
+                {!reduce &&
+                  [0, 1].map((i) => (
+                    <motion.span
+                      key={i}
+                      className="absolute inset-[8%] rounded-full border border-[#d4ad7c]/50"
+                      initial={{
+                        scale: 1,
+                        opacity: 0.6,
+                      }}
+                      animate={{
+                        scale: 1.35,
+                        opacity: 0,
+                      }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        delay: i * 2,
+                        ease: 'easeOut',
+                      }}
+                    />
+                  ))}
 
-    const r = e.currentTarget.getBoundingClientRect();
+                <motion.svg
+                  viewBox="0 0 200 200"
+                  className="absolute inset-0 h-full w-full"
+                  animate={
+                    reduce
+                      ? undefined
+                      : {
+                          rotate: -360,
+                        }
+                  }
+                  transition={{
+                    duration: 60,
+                    repeat: Infinity,
+                    ease: 'linear',
+                  }}
+                >
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="97"
+                    fill="none"
+                    stroke="#d4ad7c"
+                    strokeOpacity="0.5"
+                    strokeWidth="0.5"
+                    strokeDasharray="1.5 5"
+                  />
 
-    px.set((e.clientX - r.left) / r.width - 0.5);
-    py.set((e.clientY - r.top) / r.height - 0.5);
-  }}
-  onMouseLeave={() => {
-    px.set(0);
-    py.set(0);
-  }}
-  className="relative mt-4 min-h-[430px] sm:min-h-[510px] lg:mt-2 lg:min-h-[600px]"
->
-  {/* HALO */}
-  <motion.div
-    aria-hidden
-    style={
-      reduce
-        ? undefined
-        : {
-            x: haloX,
-            y: haloY,
-          }
-    }
-    className="absolute bottom-[2%] left-1/2 h-[350px] w-[350px] -translate-x-1/2 sm:h-[430px] sm:w-[430px] lg:h-[510px] lg:w-[510px]"
-  >
-    <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(212,173,124,0.35),rgba(111,99,216,0.18)_55%,transparent_72%)] blur-2xl" />
+                  <circle cx="100" cy="3" r="2.2" fill="#ecd5b6" />
+                </motion.svg>
+              </motion.div>
 
-    <div className="absolute inset-[8%] rounded-full border border-white/15 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-sm" />
+              {/* MASCOT */}
+              <motion.div
+                style={
+                  reduce
+                    ? undefined
+                    : {
+                        x: mascotX,
+                        y: mascotY,
+                      }
+                }
+                className="absolute bottom-0 left-1/2 z-10 h-115 w-101.25 -translate-x-1/2 sm:h-135 sm:w-116.25 lg:h-155 lg:w-130"
+              >
+                <motion.div
+                  animate={
+                    reduce
+                      ? undefined
+                      : {
+                          y: [0, -7, 0],
+                        }
+                  }
+                  transition={{
+                    duration: 5.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/images/home/faq/mascot.webp"
+                    alt="Infinium Realty representative"
+                    fill
+                    priority
+                    className="object-contain object-bottom drop-shadow-[0_25px_35px_rgba(8,6,40,0.55)]"
+                    sizes="(max-width: 640px) 405px, (max-width: 1024px) 465px, 520px"
+                  />
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          </div>
 
-    {!reduce &&
-      [0, 1].map((i) => (
-        <motion.span
-          key={i}
-          className="absolute inset-[8%] rounded-full border border-[#d4ad7c]/50"
-          initial={{
-            scale: 1,
-            opacity: 0.6,
-          }}
-          animate={{
-            scale: 1.35,
-            opacity: 0,
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            delay: i * 2,
-            ease: 'easeOut',
-          }}
-        />
-      ))}
+          {/* ======================================================== */}
+          {/* RIGHT — FAQ LIST                                        */}
+          {/* ======================================================== */}
 
-    <motion.svg
-      viewBox="0 0 200 200"
-      className="absolute inset-0 h-full w-full"
-      animate={
-        reduce
-          ? undefined
-          : {
-              rotate: -360,
-            }
-      }
-      transition={{
-        duration: 60,
-        repeat: Infinity,
-        ease: 'linear',
-      }}
-    >
-      <circle
-        cx="100"
-        cy="100"
-        r="97"
-        fill="none"
-        stroke="#d4ad7c"
-        strokeOpacity="0.5"
-        strokeWidth="0.5"
-        strokeDasharray="1.5 5"
-      />
-
-      <circle
-        cx="100"
-        cy="3"
-        r="2.2"
-        fill="#ecd5b6"
-      />
-    </motion.svg>
-  </motion.div>
-
-  {/* MASCOT */}
-  <motion.div
-    style={
-      reduce
-        ? undefined
-        : {
-            x: mascotX,
-            y: mascotY,
-          }
-    }
-    className="absolute bottom-0 left-1/2 z-10 h-[460px] w-[405px] -translate-x-1/2 sm:h-[540px] sm:w-[465px] lg:h-[620px] lg:w-[520px]"
-  >
-    <motion.div
-      animate={
-        reduce
-          ? undefined
-          : {
-              y: [0, -7, 0],
-            }
-      }
-      transition={{
-        duration: 5.5,
-        repeat: Infinity,
-        ease: 'easeInOut',
-      }}
-      className="relative h-full w-full"
-    >
-      <Image
-        src="/images/home/faq/mascot.webp"
-        alt="Infinium Realty representative"
-        fill
-        priority
-        className="object-contain object-bottom drop-shadow-[0_25px_35px_rgba(8,6,40,0.55)]"
-        sizes="(max-width: 640px) 405px, (max-width: 1024px) 465px, 520px"
-      />
-    </motion.div>
-  </motion.div>
-</motion.div>
-  </div>
-
-  {/* ======================================================== */}
-  {/* RIGHT — FAQ LIST                                        */}
-  {/* ======================================================== */}
-
-<div className="pb-12 lg:pt-32 lg:pb-14">
-  <motion.div
-    variants={listVariants}
-    initial={reduce ? false : 'hidden'}
-    whileInView="visible"
-    viewport={{
-      once: true,
-      amount: 0.1,
-    }}
-    className="flex flex-col gap-2.5"
-  >
-    {faqs.map((faq, index) => (
-      <FaqItem
-        key={faq.question}
-        faq={faq}
-        index={index}
-        isOpen={openIndex === index}
-        onToggle={() =>
-          setOpenIndex(openIndex === index ? null : index)
-        }
-        reduce={reduce}
-      />
-    ))}
-  </motion.div>
-</div>
-</div>
+          <div className="pb-12 lg:pt-32 lg:pb-14">
+            <motion.div
+              variants={listVariants}
+              initial={reduce ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{
+                once: true,
+                amount: 0.1,
+              }}
+              className="flex flex-col gap-2.5"
+            >
+              {faqs.map((faq, index) => (
+                <FaqItem
+                  key={faq.question}
+                  faq={faq}
+                  index={index}
+                  isOpen={openIndex === index}
+                  onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+                  reduce={reduce}
+                />
+              ))}
+            </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

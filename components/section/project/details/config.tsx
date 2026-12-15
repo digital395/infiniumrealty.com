@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 
 export interface ProjectHome {
   type: string;
@@ -26,7 +26,7 @@ export interface ProjectHomesProps {
   /** Pencil-stroke SVG for this project (same-origin, e.g. /images/...). */
   sketch?: string;
   /** "light" = cream strokes already; "dark" = graphite strokes, auto-inverted to cream. */
-  sketchTone?: "light" | "dark";
+  sketchTone?: 'light' | 'dark';
   imageAlt?: string;
   /** Intrinsic size of the render, used for the aspect ratio. */
   imageWidth?: number;
@@ -36,13 +36,11 @@ export interface ProjectHomesProps {
   brochureHref?: string;
 }
 
-const LABEL =
-  "text-[8px] font-medium tracking-[0.18em] text-white/60 uppercase md:text-[9px]";
-const VALUE =
-  "text-[11px] font-light tracking-[0.01em] text-white/90 md:text-[14px]";
+const LABEL = 'text-[8px] font-medium tracking-[0.18em] text-white/60 uppercase md:text-[9px]';
+const VALUE = 'text-[11px] font-light tracking-[0.01em] text-white/90 md:text-[14px]';
 
 /* Building width inside the left panel (tweak to zoom the building in/out) */
-const BUILDING_W = "w-[135%] translate-x-[10%] md:w-[130%] md:translate-x-0";
+const BUILDING_W = 'w-[135%] translate-x-[10%] md:w-[130%] md:translate-x-0';
 
 /* Pencil drawing timing (seconds) */
 const DRAW_TOTAL = 3.2; // all strokes finish starting by here
@@ -77,17 +75,17 @@ function PriceCell({ home }: { home: ProjectHome }) {
 }
 
 export default function ProjectHomes({
-  eyebrow = "THE HOMES",
-  title = "A home, considered.",
+  eyebrow = 'THE HOMES',
+  title = 'A home, considered.',
   image,
   sketch,
-  sketchTone = "light",
-  imageAlt = "Project residences",
+  sketchTone = 'light',
+  imageAlt = 'Project residences',
   imageWidth = 1800,
   imageHeight = 1241,
   homes,
-  brochureLabel = "DOWNLOAD PROJECT BROCHURE ↗",
-  brochureHref = "#",
+  brochureLabel = 'DOWNLOAD PROJECT BROCHURE ↗',
+  brochureHref = '#',
 }: ProjectHomesProps) {
   const [mounted, setMounted] = useState(false);
   const [inView, setInView] = useState(false);
@@ -111,7 +109,7 @@ export default function ProjectHomes({
           io.disconnect();
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.35 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -128,27 +126,27 @@ export default function ProjectHomes({
     (async () => {
       try {
         const res = await fetch(sketch);
-        if (!res.ok) throw new Error("sketch fetch failed");
+        if (!res.ok) throw new Error('sketch fetch failed');
         const text = await res.text();
         if (cancelled) return;
 
-        const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+        const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
         const svg = doc.documentElement;
-        if (!svg || svg.nodeName.toLowerCase() !== "svg") {
-          throw new Error("not an svg");
+        if (!svg || svg.nodeName.toLowerCase() !== 'svg') {
+          throw new Error('not an svg');
         }
-        svg.setAttribute("width", "100%");
-        svg.setAttribute("height", "100%");
-        svg.setAttribute("aria-hidden", "true");
-        svg.style.display = "block";
+        svg.setAttribute('width', '100%');
+        svg.setAttribute('height', '100%');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.display = 'block';
 
-        host.innerHTML = "";
+        host.innerHTML = '';
         host.appendChild(document.importNode(svg, true));
 
         const shapes = Array.from(
           host.querySelectorAll<SVGGeometryElement>(
-            "path, line, polyline, polygon, rect, circle, ellipse"
-          )
+            'path, line, polyline, polygon, rect, circle, ellipse',
+          ),
         );
         const n = shapes.length || 1;
 
@@ -166,15 +164,12 @@ export default function ProjectHomes({
 
           el.style.strokeDasharray = `${len}`;
           el.style.strokeDashoffset = `${len}`;
-          el.animate(
-            [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-            {
-              duration: STROKE_DUR * 1000,
-              delay: delay * 1000,
-              easing: "cubic-bezier(.4,.1,.3,1)",
-              fill: "both",
-            }
-          );
+          el.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], {
+            duration: STROKE_DUR * 1000,
+            delay: delay * 1000,
+            easing: 'cubic-bezier(.4,.1,.3,1)',
+            fill: 'both',
+          });
         });
       } catch {
         if (!cancelled) setSvgFailed(true);
@@ -198,7 +193,7 @@ export default function ProjectHomes({
 
   const reveal = (delay: number) => ({
     className: `transition-all duration-1000 ease-out ${
-      mounted ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+      mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
     }`,
     style: { transitionDelay: `${delay}ms` },
   });
@@ -212,12 +207,12 @@ export default function ProjectHomes({
   const t = hasSketch ? DRAW_TOTAL + STROKE_DUR - 0.5 : 0.2;
 
   const strokeFilter =
-    sketchTone === "dark"
-      ? "invert(1) brightness(1.15) drop-shadow(0 0 1px rgba(244,241,234,.35))"
-      : "drop-shadow(0 0 1px rgba(244,241,234,.35))";
+    sketchTone === 'dark'
+      ? 'invert(1) brightness(1.15) drop-shadow(0 0 1px rgba(244,241,234,.35))'
+      : 'drop-shadow(0 0 1px rgba(244,241,234,.35))';
 
   return (
-    <section className="w-full bg-brand-navy text-[#f4f1ea]">
+    <section className="bg-brand-navy w-full text-[#f4f1ea]">
       <style>{`
       @keyframes ph-color-fade {
   from {
@@ -241,12 +236,12 @@ export default function ProjectHomes({
         }
       `}</style>
 
-      <div className="grid w-full grid-cols-1 md:min-h-[720px] md:grid-cols-[0.95fr_1.05fr]">
+      <div className="grid w-full grid-cols-1 md:min-h-180 md:grid-cols-[0.95fr_1.05fr]">
         {/* ANIMATED BUILDING (full bleed, constant brand-navy background) */}
         <div
           ref={panelRef}
           onMouseMove={onMove}
-          className="relative min-h-[420px] w-full overflow-hidden bg-brand-navy sm:min-h-[500px] md:min-h-full"
+          className="bg-brand-navy relative min-h-105 w-full overflow-hidden sm:min-h-125 md:min-h-full"
         >
           {/* drafting grid: the "drawing board" feel */}
           {hasSketch && inView && (
@@ -254,8 +249,8 @@ export default function ProjectHomes({
               className="ph-anim ph-grid pointer-events-none absolute inset-0"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(244,241,234,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.07) 1px, transparent 1px)",
-                backgroundSize: "56px 56px",
+                  'linear-gradient(rgba(244,241,234,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.07) 1px, transparent 1px)',
+                backgroundSize: '56px 56px',
                 animation: `ph-fade-in 1.2s ease-out 0s both, ph-fade-out 1.6s ease-in ${t + 3.4}s forwards`,
               }}
             />
@@ -263,13 +258,8 @@ export default function ProjectHomes({
 
           {/* BUILDING */}
           {inView && (
-            <div
-              className={`pointer-events-none absolute bottom-0 right-0 ${BUILDING_W}`}
-            >
-              <div
-                ref={parallax}
-                className="transition-transform duration-300 ease-out"
-              >
+            <div className={`pointer-events-none absolute right-0 bottom-0 ${BUILDING_W}`}>
+              <div ref={parallax} className="transition-transform duration-300 ease-out">
                 <div
                   className="ph-anim relative w-full"
                   style={{
@@ -278,22 +268,22 @@ export default function ProjectHomes({
                   }}
                 >
                   {/* real render, painted in bottom -> top after the drawing */}
-                <div
-  className="ph-anim absolute inset-0"
-  style={{
-    animation: `ph-color-fade 3.4s ease-out ${t}s both`,
-  }}
->
-  <Image
-    src={image}
-    alt={imageAlt}
-    width={imageWidth}
-    height={imageHeight}
-    sizes="(max-width: 768px) 135vw, 65vw"
-    className="h-full w-full select-none drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]"
-    draggable={false}
-  />
-</div>
+                  <div
+                    className="ph-anim absolute inset-0"
+                    style={{
+                      animation: `ph-color-fade 3.4s ease-out ${t}s both`,
+                    }}
+                  >
+                    <Image
+                      src={image}
+                      alt={imageAlt}
+                      width={imageWidth}
+                      height={imageHeight}
+                      sizes="(max-width: 768px) 135vw, 65vw"
+                      className="h-full w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)] select-none"
+                      draggable={false}
+                    />
+                  </div>
 
                   {/* pencil strokes: traced stroke by stroke, then fade away */}
                   {hasSketch && (
@@ -326,7 +316,7 @@ export default function ProjectHomes({
         </div>
 
         {/* CONTENT */}
-        <div className="flex flex-col px-6 py-16 md:px-12 md:py-24 lg:px-[56px] lg:py-[86px] xl:pr-[46px]">
+        <div className="flex flex-col px-6 py-16 md:px-12 md:py-24 lg:px-14 lg:py-21.5 xl:pr-11.5">
           {eyebrow && (
             <p
               className={`text-[8px] font-medium tracking-[0.22em] text-white/60 uppercase md:text-[9px] ${reveal(300).className}`}
@@ -338,7 +328,7 @@ export default function ProjectHomes({
 
           {title && (
             <h2
-              className={`mt-7 whitespace-pre-line text-[42px] leading-[1.02] font-light tracking-[-0.045em] text-white sm:text-[48px] md:mt-8 md:text-[54px] lg:text-[58px] ${reveal(500).className}`}
+              className={`mt-7 text-[42px] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line text-white sm:text-[48px] md:mt-8 md:text-[54px] lg:text-[58px] ${reveal(500).className}`}
               style={reveal(500).style}
             >
               {title}
@@ -346,10 +336,7 @@ export default function ProjectHomes({
           )}
 
           {/* Table */}
-          <div
-            className={`mt-10 md:mt-12 ${reveal(700).className}`}
-            style={reveal(700).style}
-          >
+          <div className={`mt-10 md:mt-12 ${reveal(700).className}`} style={reveal(700).style}>
             <div className="hidden grid-cols-[1.1fr_1fr_1.2fr] gap-x-4 border-b border-white/20 pb-5 md:grid">
               <p className={LABEL}>HOME TYPE</p>
               <p className={LABEL}>SUPER BUILT-UP AREA</p>
@@ -359,7 +346,7 @@ export default function ProjectHomes({
             {homes.map((home, index) => (
               <div
                 key={`${home.type}-${index}`}
-                className="flex flex-col gap-4 border-b border-white/15 py-6 md:grid md:grid-cols-[1.1fr_1fr_1.2fr] md:items-center md:gap-x-4 md:gap-y-0 md:py-[17px]"
+                className="flex flex-col gap-4 border-b border-white/15 py-6 md:grid md:grid-cols-[1.1fr_1fr_1.2fr] md:items-center md:gap-x-4 md:gap-y-0 md:py-4.25"
               >
                 <div>
                   <p className={`${LABEL} mb-1 md:hidden`}>HOME TYPE</p>

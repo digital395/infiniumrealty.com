@@ -14,7 +14,7 @@ export default function BlogCard({ post }: Props) {
     >
       <CardContainer containerClassName="h-full py-0" className="h-full w-full">
         <CardBody className="relative flex h-full w-full flex-col rounded-xl border border-black/5 bg-[#f4f4f4] p-0 shadow-sm transition-shadow duration-300 group-hover:shadow-xl">
-          <CardItem translateZ={40} className="relative aspect-[7/5] w-full">
+          <CardItem translateZ={40} className="relative aspect-7/5 w-full">
             <div className="absolute inset-0 overflow-hidden rounded-t-xl bg-neutral-300">
               <PlaceholderImage
                 src={post.cardImage.src}

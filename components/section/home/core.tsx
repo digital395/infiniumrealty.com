@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  Fragment,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 
 /* -------------------------------------------------------------------------- */
@@ -416,7 +409,7 @@ export default function Core() {
       {/* gold leading edge of the curtain as it rises */}
       <div
         aria-hidden="true"
-        className="core-edge pointer-events-none absolute left-0 z-50 h-[2px] w-full"
+        className="core-edge pointer-events-none absolute left-0 z-50 h-0.5 w-full"
         style={{
           top: '100%',
           background: `linear-gradient(90deg, transparent, ${BRAND.goldLight} 50%, transparent)`,
@@ -512,20 +505,20 @@ export default function Core() {
 
             {/* soft glow under the outer line (blur filter: hidden on phones) */}
             {[LOBE_LEFT, LOBE_RIGHT].map((d, i) => (
-             <path
-  key={`glow-${i}`}
-  className="core-loop max-md:hidden"
-  d={d}
-  pathLength={1}
-  stroke={BRAND.goldLight}
-  strokeOpacity={0.12}
-  strokeWidth={6}
-  strokeLinecap="round"
-  strokeLinejoin="round"
-  strokeDasharray={1}
-  strokeDashoffset={1}
-  style={{ filter: 'blur(7px)' }}
-/>
+              <path
+                key={`glow-${i}`}
+                className="core-loop max-md:hidden"
+                d={d}
+                pathLength={1}
+                stroke={BRAND.goldLight}
+                strokeOpacity={0.12}
+                strokeWidth={6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={1}
+                strokeDashoffset={1}
+                style={{ filter: 'blur(7px)' }}
+              />
             ))}
 
             {RINGS.map((ring, r) => (
@@ -587,7 +580,7 @@ export default function Core() {
         {/* buildings marquee: your images rise from the ground, then glide past a gold horizon */}
         <div
           aria-hidden="true"
-          className="core-sky pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[40%] min-h-[220px]"
+          className="core-sky pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[40%] min-h-55"
         >
           <div
             className="core-marquee relative h-full w-full overflow-hidden"
@@ -601,13 +594,10 @@ export default function Core() {
             {/* the strip: identical groups end to end, so the restart is invisible */}
             <div
               ref={trackRef}
-              className="core-marquee-track absolute left-0 top-0 flex h-[78%] w-max will-change-transform"
+              className="core-marquee-track absolute top-0 left-0 flex h-[78%] w-max will-change-transform"
             >
               {Array.from({ length: copies }, (_, copy) => (
-                <div
-                  key={copy}
-                  className="core-marquee-group flex h-full shrink-0 items-end"
-                >
+                <div key={copy} className="core-marquee-group flex h-full shrink-0 items-end">
                   {BUILDINGS.map((b, i) => (
                     <div
                       key={`${copy}-${i}`}
@@ -659,7 +649,7 @@ export default function Core() {
 
           <h2
             aria-label="The Possibilities Are Infinite. The Signature Is INFINIUM."
-            className="relative font-light leading-[1.1] tracking-[-0.01em] [text-shadow:0_6px_34px_rgba(12,20,36,0.7)] max-md:[text-shadow:0_2px_12px_rgba(12,20,36,0.75)]"
+            className="relative leading-[1.1] font-light tracking-[-0.01em] [text-shadow:0_6px_34px_rgba(12,20,36,0.7)] max-md:[text-shadow:0_2px_12px_rgba(12,20,36,0.75)]"
             style={{
               // fontFamily: DISPLAY_FONT,
               fontSize: 'clamp(30px, 5.6vw, 84px)',

@@ -4,7 +4,7 @@ export type BreadcrumbItem = { label: string; href?: string };
 
 export type ContactMethod = {
   id: string;
-  icon: "phone" | "whatsapp" | "mail" | "support";
+  icon: 'phone' | 'whatsapp' | 'mail' | 'support';
   title: string;
   value: string;
   cta: string;
@@ -21,12 +21,12 @@ const numbers = footerContent.getInTouch.phones
   .map((s) => s.trim())
   .filter(Boolean);
 
-const digitsOf = (s: string) => s.replace(/\D/g, "");
+const digitsOf = (s: string) => s.replace(/\D/g, '');
 
 // For tel: links, e.g. "0422-3524400" -> "+914223524400", "+91-97870-10000" -> "+919787010000"
 function toTel(raw: string): string {
   const d = digitsOf(raw);
-  if (d.startsWith("0")) return `+91${d.slice(1)}`; // landline written with its STD 0
+  if (d.startsWith('0')) return `+91${d.slice(1)}`; // landline written with its STD 0
   if (d.length === 10) return `+91${d}`;
   return `+${d}`;
 }
@@ -34,18 +34,18 @@ function toTel(raw: string): string {
 // Readable text, e.g. "+91-97870-10000" -> "+91 97870 10000", "0422-3524400" -> "0422 3524400"
 function toDisplay(raw: string): string {
   const d = digitsOf(raw);
-  if (d.length === 12 && d.startsWith("91")) return `+91 ${d.slice(2, 7)} ${d.slice(7)}`;
+  if (d.length === 12 && d.startsWith('91')) return `+91 ${d.slice(2, 7)} ${d.slice(7)}`;
   if (d.length === 10) return `+91 ${d.slice(0, 5)} ${d.slice(5)}`;
-  if (d.length === 11 && d.startsWith("0")) return `${d.slice(0, 4)} ${d.slice(4)}`;
+  if (d.length === 11 && d.startsWith('0')) return `${d.slice(0, 4)} ${d.slice(4)}`;
   return raw;
 }
 
 // WhatsApp needs a mobile: the first entry that is not a 0-prefixed landline
-const mobile = numbers.find((n) => !digitsOf(n).startsWith("0")) ?? numbers[0] ?? "";
-const dial = toTel(mobile).replace("+", ""); // "919787010000"
+const mobile = numbers.find((n) => !digitsOf(n).startsWith('0')) ?? numbers[0] ?? '';
+const dial = toTel(mobile).replace('+', ''); // "919787010000"
 
-export const primaryTel = toTel(numbers[0] ?? ""); // for structured data
-const supportEmail = "wecare@infiniumrealty.com";
+export const primaryTel = toTel(numbers[0] ?? ''); // for structured data
+const supportEmail = 'wecare@infiniumrealty.com';
 const mapQuery = encodeURIComponent(enquiryContent.address);
 
 export const contactContent = {
@@ -80,13 +80,13 @@ export const contactContent = {
 
   methods: {
     items: [
-       {
-        id: "call",
-        icon: "phone",
-        title: "Call us",
-        value: "",
+      {
+        id: 'call',
+        icon: 'phone',
+        title: 'Call us',
+        value: '',
         links: numbers.map((n) => ({ label: toDisplay(n), href: `tel:${toTel(n)}` })),
-        cta: "Tap a number to call",
+        cta: 'Tap a number to call',
         href: `tel:${primaryTel}`, // fallback, unused while `links` is set
       },
       {
@@ -107,12 +107,12 @@ export const contactContent = {
         href: `mailto:${enquiryContent.email}`,
       },
       {
-        id: "support",
-        icon: "support",
-        title: "Customer Support",
+        id: 'support',
+        icon: 'support',
+        title: 'Customer Support',
         value: `For service requests or feedback, reach out to us at ${supportEmail}`,
-        cta: "Write to us",
-        href: `mailto:${supportEmail}?subject=${encodeURIComponent("Service request / Feedback")}`,
+        cta: 'Write to us',
+        href: `mailto:${supportEmail}?subject=${encodeURIComponent('Service request / Feedback')}`,
       },
     ] as ContactMethod[],
   },

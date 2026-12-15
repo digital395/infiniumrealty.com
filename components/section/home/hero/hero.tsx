@@ -69,9 +69,7 @@ function bannerSrc(
   slide: Extract<HeroSlide, { type: 'banner' }>,
   desktop: boolean,
 ): string | undefined {
-  return desktop
-    ? slide.desktopSrc || slide.mobileSrc
-    : slide.mobileSrc || slide.desktopSrc;
+  return desktop ? slide.desktopSrc || slide.mobileSrc : slide.mobileSrc || slide.desktopSrc;
 }
 
 /*

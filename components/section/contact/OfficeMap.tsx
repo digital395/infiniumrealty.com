@@ -12,9 +12,7 @@ export default function OfficeMap() {
           <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">
             {label}
           </p>
-          <h2 className="mt-4 text-3xl leading-tight text-[#1b2150] sm:text-4xl">
-            {heading}
-          </h2>
+          <h2 className="mt-4 text-3xl leading-tight text-[#1b2150] sm:text-4xl">{heading}</h2>
 
           <p className="mt-6 flex gap-3 text-sm leading-relaxed text-neutral-600">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#b9825a]" aria-hidden />
@@ -43,7 +41,7 @@ export default function OfficeMap() {
           </a>
         </div>
 
-        <div className="relative aspect-[4/3] min-h-[280px] w-full overflow-hidden rounded-xl bg-neutral-200 lg:aspect-auto lg:min-h-[420px]">
+        <div className="relative aspect-4/3 min-h-70 w-full overflow-hidden rounded-xl bg-neutral-200 lg:aspect-auto lg:min-h-105">
           <iframe
             title="Infinium Realty office location map"
             src={mapEmbedSrc}

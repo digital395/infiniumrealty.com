@@ -78,7 +78,7 @@ function GlassText({
   } as const;
 
   return (
-    <span className={`relative inline-block isolate ${className}`}>
+    <span className={`relative isolate inline-block ${className}`}>
       {/* =====================================================
           BASE TEXT
           Always visible in #171d4b
@@ -87,8 +87,7 @@ function GlassText({
         className="relative inline-block"
         style={{
           ...clip,
-          backgroundImage:
-            'linear-gradient(180deg, #171d4b 0%, #171d4b 100%)',
+          backgroundImage: 'linear-gradient(180deg, #171d4b 0%, #171d4b 100%)',
           filter:
             'drop-shadow(0 1px 0 rgba(255,255,255,0.35)) drop-shadow(0 5px 12px rgba(23,29,75,0.15))',
         }}
@@ -101,12 +100,7 @@ function GlassText({
       ===================================================== */}
       <motion.span
         aria-hidden
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          inline-block
-        "
+        className="pointer-events-none absolute inset-0 inline-block"
         style={{
           ...clip,
 
@@ -138,8 +132,7 @@ function GlassText({
           backgroundSize: '280% 100%',
           backgroundRepeat: 'no-repeat',
 
-          filter:
-            'drop-shadow(0 0 5px rgba(212,175,55,0.22))',
+          filter: 'drop-shadow(0 0 5px rgba(212,175,55,0.22))',
         }}
         initial={{
           backgroundPosition: '120% 50%',
@@ -166,42 +159,14 @@ function GlassText({
 
 export default function AboutInfinium() {
   return (
-    <section
-      className="
-        relative
-        w-full
-        overflow-hidden
-        bg-background
-        px-5
-        py-14
-
-        sm:px-8
-        sm:py-20
-
-        md:px-10
-        md:py-24
-
-        lg:px-12
-        lg:py-[100px]
-      "
-    >
+    <section className="bg-background relative w-full overflow-hidden px-5 py-14 sm:px-8 sm:py-20 md:px-10 md:py-24 lg:px-12 lg:py-25">
       {/* =====================================================
           AMBIENT LIGHT — LEFT
       ===================================================== */}
 
       <motion.div
         aria-hidden
-        className="
-          pointer-events-none
-          absolute
-          -left-40
-          top-1/4
-          h-[350px]
-          w-[350px]
-          rounded-full
-          bg-white/[0.035]
-          blur-[100px]
-        "
+        className="pointer-events-none absolute top-1/4 -left-40 h-87.5 w-87.5 rounded-full bg-white/[0.035] blur-[100px]"
         animate={{
           x: [0, 50, 0],
           y: [0, -30, 0],
@@ -221,17 +186,7 @@ export default function AboutInfinium() {
 
       <motion.div
         aria-hidden
-        className="
-          pointer-events-none
-          absolute
-          -right-40
-          bottom-0
-          h-[350px]
-          w-[350px]
-          rounded-full
-          bg-brand-gold/[0.025]
-          blur-[110px]
-        "
+        className="bg-brand-gold/2.5 pointer-events-none absolute -right-40 bottom-0 h-87.5 w-87.5 rounded-full blur-[110px]"
         animate={{
           x: [0, -50, 0],
           y: [0, 30, 0],
@@ -257,26 +212,7 @@ export default function AboutInfinium() {
           once: true,
           amount: 0.15,
         }}
-        className="
-          relative
-          mx-auto
-          grid
-          w-full
-          max-w-[1440px]
-          grid-cols-1
-          items-center
-
-          gap-12
-
-          sm:gap-14
-
-          md:gap-16
-
-          lg:grid-cols-[1.08fr_0.92fr]
-          lg:gap-20
-
-          xl:gap-[100px]
-        "
+        className="relative mx-auto grid w-full max-w-360 grid-cols-1 items-center gap-12 sm:gap-14 md:gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 xl:gap-25"
       >
         {/* =====================================================
             IMAGE
@@ -284,13 +220,7 @@ export default function AboutInfinium() {
 
         <motion.div
           variants={imageVariants}
-          className="
-            relative
-            mx-auto
-            w-full
-            max-w-[760px]
-            lg:max-w-none
-          "
+          className="relative mx-auto w-full max-w-190 lg:max-w-none"
         >
           <motion.div
             whileHover={{
@@ -300,12 +230,7 @@ export default function AboutInfinium() {
               duration: 0.6,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="
-              relative
-              overflow-hidden
-              rounded-[18px]
-              will-change-transform
-            "
+            className="relative overflow-hidden rounded-[18px] will-change-transform"
           >
             <Image
               src="/images/home/about/core.gif"
@@ -319,11 +244,7 @@ export default function AboutInfinium() {
                 (max-width: 1023px) 92vw,
                 55vw
               "
-              className="
-                h-auto
-                w-full
-                object-cover
-              "
+              className="h-auto w-full object-cover"
             />
 
             {/* =================================================
@@ -332,19 +253,7 @@ export default function AboutInfinium() {
 
             <motion.div
               aria-hidden
-              className="
-                pointer-events-none
-                absolute
-                inset-y-0
-                -left-[35%]
-                w-[20%]
-                -skew-x-[18deg]
-                bg-gradient-to-r
-                from-transparent
-                via-white/[0.20]
-                to-transparent
-                blur-lg
-              "
+              className="pointer-events-none absolute inset-y-0 left-[-35%] w-[20%] skew-x-[-18deg] bg-linear-to-r from-transparent via-white/20 to-transparent blur-lg"
               animate={{
                 x: ['0%', '720%'],
               }}
@@ -359,15 +268,7 @@ export default function AboutInfinium() {
             {/* Subtle permanent glass overlay */}
             <div
               aria-hidden
-              className="
-                pointer-events-none
-                absolute
-                inset-0
-                bg-gradient-to-br
-                from-white/[0.025]
-                via-transparent
-                to-brand-gold/[0.015]
-              "
+              className="to-brand-gold/1.5 pointer-events-none absolute inset-0 bg-linear-to-br from-white/2.5 via-transparent"
             />
           </motion.div>
 
@@ -392,15 +293,7 @@ export default function AboutInfinium() {
               duration: 0.7,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="
-              absolute
-              -bottom-3
-              left-0
-              h-px
-              bg-brand-gold
-              shadow-[0_0_12px_rgba(212,175,55,0.45)]
-              sm:-bottom-4
-            "
+            className="bg-brand-gold absolute -bottom-3 left-0 h-px shadow-[0_0_12px_rgba(212,175,55,0.45)] sm:-bottom-4"
           />
         </motion.div>
 
@@ -410,29 +303,13 @@ export default function AboutInfinium() {
 
         <motion.div
           variants={containerVariants}
-          className="
-            relative
-            mx-auto
-            w-full
-            max-w-[600px]
-
-            lg:mx-0
-            lg:max-w-[570px]
-          "
+          className="relative mx-auto w-full max-w-150 lg:mx-0 lg:max-w-142.5"
         >
           {/* ===================================================
               EYEBROW
           =================================================== */}
 
-          <motion.div
-            variants={fadeUpVariants}
-            className="
-              flex
-              items-center
-              gap-3
-              sm:gap-4
-            "
-          >
+          <motion.div variants={fadeUpVariants} className="flex items-center gap-3 sm:gap-4">
             <motion.span
               initial={{
                 width: 0,
@@ -449,24 +326,12 @@ export default function AboutInfinium() {
                 duration: 0.7,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="
-                h-px
-                shrink-0
-                bg-brand-gold
-                shadow-[0_0_10px_rgba(212,175,55,0.45)]
-              "
+              className="bg-brand-gold h-px shrink-0 shadow-[0_0_10px_rgba(212,175,55,0.45)]"
             />
 
             <GlassText
               duration={3.8}
-              className="
-                font-secondary
-                text-[11px]
-                font-medium
-                uppercase
-                tracking-[0.24em]
-                sm:text-[12px]
-              "
+              className="font-secondary text-[11px] font-medium tracking-[0.24em] uppercase sm:text-[12px]"
             >
               About Us
             </GlassText>
@@ -476,38 +341,19 @@ export default function AboutInfinium() {
               HEADING
           =================================================== */}
 
-         <motion.h2
-  variants={fadeUpVariants}
-  className="
-    mt-5
-    max-w-[760px]
-    overflow-visible
-    text-[clamp(1rem,4vw,5rem)]
-    font-normal
-  "
->
-  <GlassText duration={5.5}>
-    The{' '}
-    <span className="italic">
-      INFINIUM
-    </span>{' '}
-    Story
-  </GlassText>
-</motion.h2>
+          <motion.h2
+            variants={fadeUpVariants}
+            className="mt-5 max-w-190 overflow-visible text-[clamp(1rem,4vw,5rem)] font-normal"
+          >
+            <GlassText duration={5.5}>
+              The <span className="italic">INFINIUM</span> Story
+            </GlassText>
+          </motion.h2>
           {/* ===================================================
               DIVIDER
           =================================================== */}
 
-          <motion.div
-            variants={fadeUpVariants}
-            className="
-              mt-7
-              flex
-              items-center
-              gap-3
-              sm:mt-8
-            "
-          >
+          <motion.div variants={fadeUpVariants} className="mt-7 flex items-center gap-3 sm:mt-8">
             <motion.span
               initial={{
                 width: 0,
@@ -525,11 +371,7 @@ export default function AboutInfinium() {
                 duration: 0.7,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="
-                h-px
-                bg-brand-gold
-                shadow-[0_0_10px_rgba(212,175,55,0.45)]
-              "
+              className="bg-brand-gold h-px shadow-[0_0_10px_rgba(212,175,55,0.45)]"
             />
 
             <motion.span
@@ -549,13 +391,7 @@ export default function AboutInfinium() {
                 duration: 0.45,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="
-                h-1.5
-                w-1.5
-                rounded-full
-                bg-brand-gold
-                shadow-[0_0_9px_rgba(212,175,55,0.65)]
-              "
+              className="bg-brand-gold h-1.5 w-1.5 rounded-full shadow-[0_0_9px_rgba(212,175,55,0.65)]"
             />
           </motion.div>
 
@@ -565,31 +401,12 @@ export default function AboutInfinium() {
 
           <motion.p
             variants={fadeUpVariants}
-            className="
-              mt-7
-              max-w-[560px]
-              font-secondary
-              text-[15px]
-              leading-[1.85]
-              font-normal
-              tracking-[0.005em]
-              text-brand-navy/70
-
-              sm:mt-8
-              sm:text-[16px]
-              sm:leading-[1.9]
-
-              md:text-[17px]
-
-              lg:text-[16px]
-            "
+            className="font-secondary text-brand-navy/70 mt-7 max-w-140 text-[15px] leading-[1.85] font-normal tracking-[0.005em] sm:mt-8 sm:text-[16px] sm:leading-[1.9] md:text-[17px] lg:text-[16px]"
           >
-            At INFINIUM, we believe a space should do more than meet
-            expectations. It should inspire possibilities, enrich everyday
-            experiences and create a lasting sense of belonging. Guided by
-            thoughtful design, purposeful innovation and an unwavering
-            commitment to quality, we create spaces that bring greater meaning
-            to the way people live.
+            At INFINIUM, we believe a space should do more than meet expectations. It should inspire
+            possibilities, enrich everyday experiences and create a lasting sense of belonging.
+            Guided by thoughtful design, purposeful innovation and an unwavering commitment to
+            quality, we create spaces that bring greater meaning to the way people live.
           </motion.p>
         </motion.div>
       </motion.div>

@@ -47,8 +47,8 @@ export default function PeopleBehindInfinium() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="w-full overflow-hidden bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-[2.7%] lg:py-[54px]">
-      <div className="mx-auto w-full max-w-[1440px]">
+    <section className="w-full overflow-hidden bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-[2.7%] lg:py-13.5">
+      <div className="mx-auto w-full max-w-360">
         {/* ============================================
             HEADER
         ============================================ */}
@@ -84,7 +84,7 @@ export default function PeopleBehindInfinium() {
           </div>
 
           {/* Heading */}
-          <h2 className="mt-2 max-w-[680px] text-[38px] leading-[1.08] font-normal tracking-[-0.8px] text-[#17223d] sm:text-[46px] md:text-[52px] lg:text-[56px]">
+          <h2 className="mt-2 max-w-170 text-[38px] leading-[1.08] font-normal tracking-[-0.8px] text-[#17223d] sm:text-[46px] md:text-[52px] lg:text-[56px]">
             Shared vision.
             <br />
             Individual perspectives.
@@ -95,7 +95,7 @@ export default function PeopleBehindInfinium() {
             TEAM
         ============================================ */}
         <div className="mt-8 sm:mt-10 lg:mt-6">
-          <div className="-mx-5 [scrollbar-width:none] overflow-x-auto px-5 [-ms-overflow-style:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-5 scrollbar-none overflow-x-auto px-5 [-ms-overflow-style:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
             <div className="flex w-max gap-5 sm:gap-6 lg:grid lg:w-full lg:grid-cols-4 lg:gap-5">
               {teamMembers.map((member, index) => (
                 <TeamCard
@@ -197,7 +197,7 @@ function TeamCard({
         delay: index * 0.08,
         ease,
       }}
-      className="w-[78vw] max-w-[330px] shrink-0 sm:w-[45vw] lg:w-auto lg:max-w-none"
+      className="w-[78vw] max-w-82.5 shrink-0 sm:w-[45vw] lg:w-auto lg:max-w-none"
     >
       {/* --------------------------------
           PHOTO
@@ -233,7 +233,7 @@ function TeamCard({
       {/* --------------------------------
           DESCRIPTION
       --------------------------------- */}
-      <p className="font-secondary mt-5 max-w-[300px] text-[10px] leading-[1.55] font-normal text-[#354057] sm:text-[11px] lg:mt-6 lg:text-[10px] xl:text-[11px]">
+      <p className="font-secondary mt-5 max-w-75 text-[10px] leading-[1.55] font-normal text-[#354057] sm:text-[11px] lg:mt-6 lg:text-[10px] xl:text-[11px]">
         {member.description}
       </p>
     </motion.article>

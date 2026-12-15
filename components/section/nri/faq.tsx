@@ -6,7 +6,7 @@ import { Plus, X } from 'lucide-react';
 function Eyebrow({ children, light = true }: { children: React.ReactNode; light?: boolean }) {
   return (
     <div className="mb-3 flex items-center gap-3">
-      <span className={`h-[1px] w-[16px] ${light ? 'bg-white/40' : 'bg-[#292566]/40'}`} />
+      <span className={`h-px w-4 ${light ? 'bg-white/40' : 'bg-[#292566]/40'}`} />
       <span
         className={`text-[11px] font-medium tracking-[0.16em] uppercase sm:text-[12px] ${
           light ? 'text-white/60' : 'text-[#292566]/60'
@@ -56,13 +56,13 @@ function NriFaq() {
 
   return (
     <section className="bg-white text-[#292566]">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-[58px] lg:py-24">
+      <div className="mx-auto grid max-w-360 grid-cols-1 gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-14.5 lg:py-24">
         <div>
           <Eyebrow light={false}>NRI FAQs</Eyebrow>
           <h2 className="font-primary text-[34px] leading-[1.1] font-normal tracking-[-0.02em] sm:text-[42px] lg:text-[48px]">
             Questions NRIs Often Ask
           </h2>
-          <p className="mt-6 max-w-[420px] text-[12px] leading-[1.8] font-medium tracking-[0.075em] text-[#292566]/65 uppercase">
+          <p className="mt-6 max-w-105 text-[12px] leading-[1.8] font-medium tracking-[0.075em] text-[#292566]/65 uppercase">
             General guidance only. Please consult your legal or financial advisor for the latest
             regulations and tax implications.
           </p>
@@ -77,7 +77,7 @@ function NriFaq() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-6 py-[20px] text-left transition-opacity duration-200 hover:opacity-80"
+                  className="flex w-full items-center justify-between gap-6 py-5 text-left transition-opacity duration-200 hover:opacity-80"
                 >
                   <span className="font-primary text-[17px] leading-[1.4] font-normal sm:text-[18px] lg:text-[19px]">
                     {faq.question}
@@ -97,7 +97,7 @@ function NriFaq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[600px] pr-10 pb-6 text-[13px] leading-[1.8] text-[#292566]/70 sm:text-[14px]">
+                    <p className="max-w-150 pr-10 pb-6 text-[13px] leading-[1.8] text-[#292566]/70 sm:text-[14px]">
                       {faq.answer}
                     </p>
                   </div>

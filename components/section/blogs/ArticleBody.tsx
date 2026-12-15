@@ -20,7 +20,7 @@ export default function ArticleBody({ post }: { post: BlogPost }) {
           </h1>
         </header>
 
-        <div className="relative mt-8 aspect-[99/50] w-full overflow-hidden bg-neutral-300">
+        <div className="relative mt-8 aspect-99/50 w-full overflow-hidden bg-neutral-300">
           <PlaceholderImage
             src={post.heroImage.src}
             alt={post.heroImage.alt}

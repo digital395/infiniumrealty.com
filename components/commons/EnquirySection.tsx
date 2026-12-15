@@ -22,9 +22,7 @@ export default function EnquirySection({
       <div className="mx-auto grid max-w-7xl gap-10 rounded-2xl bg-white p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
         <div className="flex flex-col justify-between gap-10">
           <div>
-            <h2 className="text-3xl leading-tight text-[#1b2150] sm:text-4xl">
-              {heading}
-            </h2>
+            <h2 className="text-3xl leading-tight text-[#1b2150] sm:text-4xl">{heading}</h2>
             <p className="mt-4 max-w-md text-sm text-neutral-500">{description}</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2">

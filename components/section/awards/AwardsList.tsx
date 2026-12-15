@@ -32,14 +32,14 @@ export default function AwardsList({ awards }: { awards: Award[] }) {
     <section className="px-4 pt-8 pb-14 md:pt-14 md:pb-20">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-white shadow-md md:grid-cols-2">
         {/* Left: blue frame background + carousel */}
-        <div className="relative isolate min-h-[320px] bg-[#1b1784] md:min-h-[460px]">
+        <div className="relative isolate min-h-80 bg-[#1b1784] md:min-h-115">
           <Image
             src={awardFrameSrc}
             alt=""
             aria-hidden="true"
             fill
             sizes="(min-width:768px) 50vw, 100vw"
-            className="-z-10 object-cover object-right-bottom opacity-30"
+            className="-z-10 object-cover object-bottom-right opacity-30"
           />
           <div className="absolute inset-0">
             <DepthCarousel

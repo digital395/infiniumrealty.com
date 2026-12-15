@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   return (
-    <main >
+    <main>
       {/* Hero */}
       {project.hero && <ProjectBanner project={project} />}
 
@@ -52,9 +52,7 @@ export default async function ProjectPage({ params }: Props) {
       {project.gallery && <ProjectGallery {...project.gallery} />}
 
       {/* Neighbourhood */}
-      {project.neighbourhood && (
-        <ProjectNeighbourhood {...project.neighbourhood} />
-      )}
+      {project.neighbourhood && <ProjectNeighbourhood {...project.neighbourhood} />}
 
       {/* Contact */}
       <ContactSection data={contact} />

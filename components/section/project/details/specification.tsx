@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
 export type SpecRow = {
   label: string;
@@ -28,8 +28,7 @@ export interface ProjectSpecificationsProps {
   groups: SpecGroup[];
 }
 
-const LABEL =
-  "text-[10px] font-medium tracking-[0.18em] text-white/60 uppercase md:text-[11px]";
+const LABEL = 'text-[10px] font-medium tracking-[0.18em] text-white/60 uppercase md:text-[11px]';
 
 function Value({ v }: { v: string | string[] }) {
   if (Array.isArray(v)) {
@@ -37,20 +36,20 @@ function Value({ v }: { v: string | string[] }) {
       <ul className="space-y-1.5">
         {v.map((item) => (
           <li key={item} className="flex gap-3">
-            <span className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-[#f6c77a]" />
+            <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#f6c77a]" />
             <span>{item}</span>
           </li>
         ))}
       </ul>
     );
   }
-  if (v.trim() === "-") return <span className="text-white/30">—</span>;
+  if (v.trim() === '-') return <span className="text-white/30">—</span>;
   return <>{v}</>;
 }
 
 export default function ProjectSpecifications({
-  eyebrow = "SPECIFICATIONS",
-  title = "Built with intent.",
+  eyebrow = 'SPECIFICATIONS',
+  title = 'Built with intent.',
   groups,
 }: ProjectSpecificationsProps) {
   const [groupIdx, setGroupIdx] = useState(0);
@@ -78,7 +77,7 @@ export default function ProjectSpecifications({
           io.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -91,7 +90,7 @@ export default function ProjectSpecifications({
     if (!box || !chip) return;
     box.scrollTo({
       left: chip.offsetLeft - box.clientWidth / 2 + chip.clientWidth / 2,
-      behavior: "smooth",
+      behavior: 'smooth',
     });
   }, [safeIdx, groupIdx]);
 
@@ -103,11 +102,11 @@ export default function ProjectSpecifications({
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
       e.preventDefault();
       go(safeIdx + 1);
     }
-    if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
       e.preventDefault();
       go(safeIdx - 1);
     }
@@ -115,16 +114,16 @@ export default function ProjectSpecifications({
 
   const reveal = (delay: number) => ({
     className: `transition-all duration-1000 ease-out ${
-      inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+      inView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
     }`,
     style: { transitionDelay: `${delay}ms` },
   });
 
-  const num = (n: number) => String(n).padStart(2, "0");
+  const num = (n: number) => String(n).padStart(2, '0');
   const panelKey = `${groupIdx}-${safeIdx}`;
   const colsVar = isCompare
-    ? `0.9fr ${"1.25fr ".repeat(cat.columns!.length)}`.trim()
-    : "0.8fr 1.4fr";
+    ? `0.9fr ${'1.25fr '.repeat(cat.columns!.length)}`.trim()
+    : '0.8fr 1.4fr';
 
   return (
     <section
@@ -169,8 +168,8 @@ export default function ProjectSpecifications({
 
       {/* background: soft gradient + slowly drifting glows (no grid / boxes) */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#102244_0%,#0b1930_45%,#08121f_100%)]" />
-      <div className="sp-drift-a pointer-events-none absolute -top-40 -right-32 h-[560px] w-[560px] rounded-full bg-[#f6c77a]/[0.14] blur-[120px]" />
-      <div className="sp-drift-b pointer-events-none absolute -bottom-48 -left-40 h-[620px] w-[620px] rounded-full bg-[#2f5fa8]/30 blur-[130px]" />
+      <div className="sp-drift-a pointer-events-none absolute -top-40 -right-32 h-140 w-140 rounded-full bg-[#f6c77a]/[0.14] blur-[120px]" />
+      <div className="sp-drift-b pointer-events-none absolute -bottom-48 -left-40 h-155 w-155 rounded-full bg-[#2f5fa8]/30 blur-[130px]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_60%)]" />
 
       <div className="relative mx-auto w-full max-w-7xl px-6 py-14 md:px-12 md:py-16">
@@ -184,7 +183,7 @@ export default function ProjectSpecifications({
               {eyebrow}
             </p>
             <h2
-              className={`mt-4 text-[38px] leading-[1.02] font-light tracking-[-0.045em] text-white whitespace-pre-line sm:text-[48px] lg:text-[56px] ${reveal(250).className}`}
+              className={`mt-4 text-[38px] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line text-white sm:text-[48px] lg:text-[56px] ${reveal(250).className}`}
               style={reveal(250).style}
             >
               {title}
@@ -193,10 +192,7 @@ export default function ProjectSpecifications({
 
           {/* group toggle */}
           {groups.length > 1 && (
-            <div
-              className={reveal(400).className}
-              style={reveal(400).style}
-            >
+            <div className={reveal(400).className} style={reveal(400).style}>
               <div
                 className="relative grid rounded-full bg-white/[0.07] p-1 backdrop-blur"
                 style={{
@@ -214,10 +210,8 @@ export default function ProjectSpecifications({
                   <button
                     key={g.label}
                     onClick={() => switchGroup(i)}
-                    className={`relative z-10 rounded-full px-5 py-2.5 text-[10px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap transition-colors duration-500 md:px-7 md:text-[11px] ${
-                      i === groupIdx
-                        ? "text-[#0d1c35]"
-                        : "text-white/75 hover:text-white"
+                    className={`relative z-10 rounded-full px-5 py-2.5 text-[10px] font-semibold tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-500 md:px-7 md:text-[11px] ${
+                      i === groupIdx ? 'text-[#0d1c35]' : 'text-white/75 hover:text-white'
                     }`}
                   >
                     {g.label}
@@ -231,7 +225,7 @@ export default function ProjectSpecifications({
         {/* MOBILE CHIPS */}
         <div
           ref={chipsRef}
-          className={`mt-7 flex gap-2 overflow-x-auto pb-2 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${reveal(500).className}`}
+          className={`mt-7 flex scrollbar-none gap-2 overflow-x-auto pb-2 lg:hidden [&::-webkit-scrollbar]:hidden ${reveal(500).className}`}
           style={reveal(500).style}
         >
           {group.categories.map((c, i) => (
@@ -242,9 +236,7 @@ export default function ProjectSpecifications({
               }}
               onClick={() => go(i)}
               className={`shrink-0 rounded-full px-4 py-2 text-[10px] font-medium tracking-[0.14em] uppercase transition-all duration-500 ${
-                i === safeIdx
-                  ? "bg-[#f6c77a] text-[#0d1c35]"
-                  : "bg-white/[0.08] text-white/70"
+                i === safeIdx ? 'bg-[#f6c77a] text-[#0d1c35]' : 'bg-white/8 text-white/70'
               }`}
             >
               {num(i + 1)} · {c.title}
@@ -271,15 +263,13 @@ export default function ProjectSpecifications({
                       className="group relative flex w-full items-baseline gap-4 py-2.5 pr-2 pl-6 text-left"
                     >
                       <span
-                        className={`absolute top-0 -left-px h-full w-[2px] origin-top bg-[#f6c77a] transition-transform duration-500 ${
-                          active
-                            ? "scale-y-100"
-                            : "scale-y-0 group-hover:scale-y-50"
+                        className={`absolute top-0 -left-px h-full w-0.5 origin-top bg-[#f6c77a] transition-transform duration-500 ${
+                          active ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-50'
                         }`}
                       />
                       <span
-                        className={`text-[11px] tabular-nums tracking-[0.12em] transition-colors duration-500 ${
-                          active ? "text-[#f6c77a]" : "text-white/40"
+                        className={`text-[11px] tracking-[0.12em] tabular-nums transition-colors duration-500 ${
+                          active ? 'text-[#f6c77a]' : 'text-white/40'
                         }`}
                       >
                         {num(i + 1)}
@@ -287,8 +277,8 @@ export default function ProjectSpecifications({
                       <span
                         className={`text-[12.5px] font-medium tracking-[0.12em] uppercase transition-all duration-500 ${
                           active
-                            ? "translate-x-1 text-white"
-                            : "text-white/60 group-hover:translate-x-1 group-hover:text-white/90"
+                            ? 'translate-x-1 text-white'
+                            : 'text-white/60 group-hover:translate-x-1 group-hover:text-white/90'
                         }`}
                       >
                         {c.title}
@@ -301,15 +291,12 @@ export default function ProjectSpecifications({
           </nav>
 
           {/* DETAIL PANEL */}
-          <div
-            className={`relative min-w-0 ${reveal(650).className}`}
-            style={reveal(650).style}
-          >
+          <div className={`relative min-w-0 ${reveal(650).className}`} style={reveal(650).style}>
             {/* ghost number */}
             <span
               key={`ghost-${panelKey}`}
               className="sp-ghost pointer-events-none absolute -top-4 right-0 text-[110px] leading-none font-light tracking-[-0.06em] text-transparent select-none md:-top-8 md:text-[190px]"
-              style={{ WebkitTextStroke: "1px rgba(244,241,234,0.1)" }}
+              style={{ WebkitTextStroke: '1px rgba(244,241,234,0.1)' }}
               aria-hidden
             >
               {num(safeIdx + 1)}
@@ -318,7 +305,7 @@ export default function ProjectSpecifications({
             <div key={panelKey} className="relative">
               {/* title */}
               <div className="mb-6 md:mb-8">
-                <p className={`${LABEL} sp-rise`} style={{ animationDelay: "0ms" }}>
+                <p className={`${LABEL} sp-rise`} style={{ animationDelay: '0ms' }}>
                   {group.label} · {num(safeIdx + 1)} / {num(total)}
                 </p>
                 <h3 className="sp-clip mt-3 text-[30px] leading-[1.05] font-light tracking-[-0.035em] text-white md:text-[40px]">
@@ -330,11 +317,11 @@ export default function ProjectSpecifications({
               {/* comparison header */}
               {isCompare && (
                 <div
-                  className="sp-rise hidden gap-x-8 border-b border-white/20 pb-3 md:grid md:[grid-template-columns:var(--cols)]"
+                  className="sp-rise hidden gap-x-8 border-b border-white/20 pb-3 md:grid md:grid-cols-(--cols)"
                   style={
                     {
-                      "--cols": colsVar,
-                      animationDelay: "120ms",
+                      '--cols': colsVar,
+                      animationDelay: '120ms',
                     } as React.CSSProperties
                   }
                 >
@@ -355,10 +342,10 @@ export default function ProjectSpecifications({
                 {cat.rows.map((row, i) => (
                   <div
                     key={`${row.label}-${i}`}
-                    className="sp-rise group relative grid gap-x-8 gap-y-1.5 border-b border-white/12 py-3.5 after:absolute after:bottom-[-1px] after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#f6c77a] after:transition-transform after:duration-700 hover:after:scale-x-100 md:py-3 md:[grid-template-columns:var(--cols)]"
+                    className="sp-rise group relative grid gap-x-8 gap-y-1.5 border-b border-white/12 py-3.5 after:absolute after:-bottom-px after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#f6c77a] after:transition-transform after:duration-700 hover:after:scale-x-100 md:grid-cols-(--cols) md:py-3"
                     style={
                       {
-                        "--cols": colsVar,
+                        '--cols': colsVar,
                         animationDelay: `${160 + i * 45}ms`,
                       } as React.CSSProperties
                     }
@@ -394,7 +381,7 @@ export default function ProjectSpecifications({
               <button
                 onClick={() => go(safeIdx - 1)}
                 disabled={safeIdx === 0}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white/85 transition-all duration-300 hover:-translate-x-0.5 hover:bg-[#f6c77a] hover:text-[#0d1c35] disabled:pointer-events-none disabled:opacity-25"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white/85 transition-all duration-300 hover:-translate-x-0.5 hover:bg-[#f6c77a] hover:text-[#0d1c35] disabled:pointer-events-none disabled:opacity-25"
                 aria-label="Previous category"
               >
                 ←
@@ -408,7 +395,7 @@ export default function ProjectSpecifications({
               <button
                 onClick={() => go(safeIdx + 1)}
                 disabled={safeIdx === total - 1}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white/85 transition-all duration-300 hover:translate-x-0.5 hover:bg-[#f6c77a] hover:text-[#0d1c35] disabled:pointer-events-none disabled:opacity-25"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white/85 transition-all duration-300 hover:translate-x-0.5 hover:bg-[#f6c77a] hover:text-[#0d1c35] disabled:pointer-events-none disabled:opacity-25"
                 aria-label="Next category"
               >
                 →

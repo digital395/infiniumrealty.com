@@ -17,7 +17,7 @@ import { InfiniHomeData } from '@/data/infinihome';
 // };
 
 export default function AwardsPage() {
-  const { contact} = InfiniHomeData;
+  const { contact } = InfiniHomeData;
   return (
     <main className="overflow-x-hidden">
       <Hero {...c.hero} />

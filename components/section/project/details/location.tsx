@@ -142,7 +142,8 @@ export default function ProjectNeighbourhood({
   }, [zoom]);
 
   const { rows, nearest } = useMemo(() => {
-    if (!activeGroup) return { rows: [], nearest: null as null | { text: string; distance: string } };
+    if (!activeGroup)
+      return { rows: [], nearest: null as null | { text: string; distance: string } };
 
     const parsed = activeGroup.items.map((item) => ({ item, p: parseDistance(item.distance) }));
     const firstKind = parsed.find((r) => r.p)?.p?.kind;
@@ -157,7 +158,9 @@ export default function ProjectNeighbourhood({
     const closest = [...comparable].sort((a, b) => a.p!.v - b.p!.v)[0];
     return {
       rows,
-      nearest: closest?.item.distance ? { text: closest.item.text, distance: closest.item.distance } : null,
+      nearest: closest?.item.distance
+        ? { text: closest.item.text, distance: closest.item.distance }
+        : null,
     };
   }, [activeGroup]);
 
@@ -167,20 +170,20 @@ export default function ProjectNeighbourhood({
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-white px-6 py-16 text-[#071a38] md:px-12 md:py-24 lg:px-[46px] lg:py-[82px]">
+    <section className="relative w-full overflow-hidden bg-white px-6 py-16 text-[#071a38] md:px-12 md:py-24 lg:px-11.5 lg:py-20.5">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#bd8b55]/[0.08] blur-[110px]"
+        className="pointer-events-none absolute -top-40 -right-40 h-1054w-105nded-full bg-[#bd8b55]/8-[110px]"
       />
 
-      <div className="relative mx-auto flex w-full max-w-[1520px] flex-col">
+      <div className="relative mx-auto flex w-full max-w-380 flex-col">
         {/* HEADER */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.9, ease }}
-          className="grid grid-cols-1 gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-[80px]"
+          className="grid grid-cols-1 gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20"
         >
           <div>
             {eyebrow && (
@@ -190,15 +193,15 @@ export default function ProjectNeighbourhood({
               </p>
             )}
             {title && (
-              <h2 className="font-primary mt-8 max-w-[720px] text-[42px] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line sm:text-[50px] md:mt-9 md:text-[58px] lg:text-[62px]">
+              <h2 className="font-primary mt-8 max-w-180 text-[42px] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line sm:text-[50px] md:mt-9 md:text-[58px] lg:text-[62px]">
                 {title}
               </h2>
             )}
           </div>
 
           {description && (
-            <div className="md:pt-[43px]">
-              <p className="font-secondary max-w-[440px] text-[12px] leading-[1.6] font-light text-[#071a38]/90 md:text-[13px]">
+            <div className="md:pt-10.75">
+              <p className="font-secondary max-w-110 text-[12px] leading-[1.6] font-light text-[#071a38]/90 md:text-[13px]">
                 {description}
               </p>
             </div>
@@ -236,7 +239,7 @@ export default function ProjectNeighbourhood({
                 <dt className="font-primary text-[30px] leading-none font-light tracking-[-0.04em] md:text-[38px]">
                   <CountUp value={fact.value} duration={2} delay={0.2 + i * 0.12} reduce={reduce} />
                 </dt>
-                <dd className={`${label} mt-3 max-w-[200px] leading-[1.7] text-[#071a38]/70`}>
+                <dd className={`${label} mt-3 max-w-50 leading-[1.7] text-[#071a38]/70`}>
                   {fact.label}
                 </dd>
               </motion.div>
@@ -248,7 +251,7 @@ export default function ProjectNeighbourhood({
         {(hasMap || hasAdvantages) && (
           <div
             className={`mt-14 grid grid-cols-1 gap-10 md:mt-20 ${
-              hasMap && hasAdvantages ? 'lg:grid-cols-[1fr_1fr] lg:gap-[56px]' : ''
+              hasMap && hasAdvantages ? 'lg:grid-cols-[1fr_1fr] lg:gap-14' : ''
             }`}
           >
             {/* ---------- MAP CARD ---------- */}
@@ -281,7 +284,9 @@ export default function ProjectNeighbourhood({
                           aria-selected={view === key}
                           onClick={() => setView(key)}
                           className={`${label} relative rounded-full px-4 py-2.5 transition-colors duration-300 ${
-                            view === key ? 'text-[#eee8de]' : 'text-[#071a38]/65 hover:text-[#071a38]'
+                            view === key
+                              ? 'text-[#eee8de]'
+                              : 'text-[#071a38]/65 hover:text-[#071a38]'
                           }`}
                         >
                           {view === key && (
@@ -331,7 +336,7 @@ export default function ProjectNeighbourhood({
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
                       allowFullScreen
-                      className="block aspect-[4/3] min-h-[380px] w-full border-0"
+                      className="block aspect-4/3 min-h-95 w-full border-0"
                     />
                   ) : null}
                 </div>
@@ -386,7 +391,7 @@ export default function ProjectNeighbourhood({
                 <div
                   role="tablist"
                   aria-label="Location advantage categories"
-                  className="mt-6 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  className="mt-6 flex scrollbar-none gap-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden"
                 >
                   {groups.map((group, i) => {
                     const selected = i === active;
@@ -402,7 +407,7 @@ export default function ProjectNeighbourhood({
                         tabIndex={selected ? 0 : -1}
                         onClick={() => setActive(i)}
                         onKeyDown={(e) => onTabKey(e, i)}
-                        className="group relative min-w-[92px] flex-1 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071a38]"
+                        className="group relative min-w-23 flex-1 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071a38]"
                       >
                         {selected && (
                           <motion.span
@@ -422,14 +427,16 @@ export default function ProjectNeighbourhood({
                             className={`grid h-9 w-9 place-items-center rounded-full transition-colors duration-300 ${
                               selected
                                 ? 'bg-[#bd8b55] text-[#071a38]'
-                                : 'bg-[#071a38]/[0.06] text-[#071a38]/70 group-hover:text-[#071a38]'
+                                : 'bg-[#071a38]/6 text-[#071a38]/70 group-hover:text-[#071a38]'
                             }`}
                           >
                             <Icon size={16} strokeWidth={1.6} />
                           </span>
                           <span
-                            className={`${label} leading-[1.5] transition-colors duration-300 ${
-                              selected ? 'text-[#eee8de]' : 'text-[#071a38]/65 group-hover:text-[#071a38]'
+                            className={`${label} leading-normal transition-colors duration-300 ${
+                              selected
+                                ? 'text-[#eee8de]'
+                                : 'text-[#071a38]/65 group-hover:text-[#071a38]'
                             }`}
                           >
                             {shortTitle(group.title)}
@@ -449,7 +456,7 @@ export default function ProjectNeighbourhood({
                 >
                   <span
                     aria-hidden
-                    className="absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-[#bd8b55] to-transparent"
+                    className="absolute inset-x-[12%] top-0 h-px bg-linear-to-r from-transparent via-[#bd8b55] to-transparent"
                   />
 
                   <AnimatePresence mode="wait" initial={false}>
@@ -466,7 +473,9 @@ export default function ProjectNeighbourhood({
                           <h3 className="font-primary text-[26px] leading-none font-light tracking-[-0.035em] md:text-[30px]">
                             {activeGroup.title}
                           </h3>
-                          <p className={`${label} mt-3 flex flex-wrap items-center gap-2 text-[#071a38]/55`}>
+                          <p
+                            className={`${label} mt-3 flex flex-wrap items-center gap-2 text-[#071a38]/55`}
+                          >
                             <span className="tabular-nums">
                               {String(activeGroup.items.length).padStart(2, '0')} PLACES
                             </span>
@@ -480,7 +489,7 @@ export default function ProjectNeighbourhood({
                         </div>
 
                         {nearest && (
-                          <div className="max-w-[230px] text-right">
+                          <div className="max-w-57.5 text-right">
                             <p className={`${label} text-[#071a38]/55`}>NEAREST</p>
                             <p className="font-primary mt-1 text-[28px] leading-none font-light tracking-[-0.035em] text-[#bd8b55]">
                               <CountUp value={nearest.distance} duration={1.4} reduce={reduce} />
@@ -500,7 +509,7 @@ export default function ProjectNeighbourhood({
                           animate={{ scaleY: 1 }}
                           transition={{ duration: 1.2, ease }}
                           style={{ originY: 0 }}
-                          className="absolute top-3 bottom-3 left-[11px] w-px bg-gradient-to-b from-[#bd8b55] via-[#071a38]/25 to-transparent"
+                          className="absolute top-3 bottom-3 left-2.75 w-px bg-linear-to-b from-[#bd8b55] via-[#071a38]/25 to-transparent"
                         />
 
                         {/* origin */}
@@ -509,7 +518,9 @@ export default function ProjectNeighbourhood({
                             <MapPin size={12} strokeWidth={2} />
                           </span>
                           <span className={`${label} text-[#071a38]/60`}>
-                            {locationLabel ? `FROM THE PROJECT · ${locationLabel}` : 'FROM THE PROJECT'}
+                            {locationLabel
+                              ? `FROM THE PROJECT · ${locationLabel}`
+                              : 'FROM THE PROJECT'}
                           </span>
                         </li>
 
@@ -521,7 +532,7 @@ export default function ProjectNeighbourhood({
                             transition={{ duration: 0.5, delay: 0.08 + 0.06 * i, ease }}
                             className="group relative pb-6 last:pb-0"
                           >
-                            <span className="absolute top-[3px] -left-10 grid h-6 w-6 place-items-center rounded-full border border-[#071a38]/20 bg-white transition-colors duration-300 group-hover:border-[#bd8b55]">
+                            <span className="absolute top-0.75 -left-10 grid h-6 w-6 place-items-center rounded-full border border-[#071a38]/20 bg-white transition-colors duration-300 group-hover:border-[#bd8b55]">
                               <span className="h-1.5 w-1.5 rounded-full bg-[#bd8b55] transition-transform duration-300 group-hover:scale-150" />
                             </span>
 
@@ -543,13 +554,13 @@ export default function ProjectNeighbourhood({
                             </div>
 
                             {ratio !== null && (
-                              <div className="mt-2.5 h-[3px] w-full overflow-hidden rounded-full bg-[#071a38]/[0.07]">
+                              <div className="mt-2.5 h-0.75 w-full overflow-hidden rounded-full bg-[#071a38]/[0.07]">
                                 <motion.span
                                   initial={reduce ? false : { scaleX: 0 }}
                                   animate={{ scaleX: ratio }}
                                   transition={{ duration: 1.1, delay: 0.15 + 0.07 * i, ease }}
                                   style={{ originX: 0 }}
-                                  className="block h-full w-full rounded-full bg-gradient-to-r from-[#bd8b55] to-[#071a38]"
+                                  className="block h-full w-full rounded-full bg-linear-to-r from-[#bd8b55] to-[#071a38]"
                                 />
                               </div>
                             )}
@@ -606,7 +617,7 @@ export default function ProjectNeighbourhood({
             role="dialog"
             aria-modal="true"
             aria-label={mapImageAlt}
-            className="fixed inset-0 z-[100] grid place-items-center bg-[#071a38]/90 p-4 backdrop-blur-md md:p-10"
+            className="fixed inset-0 z-100 grid place-items-center bg-[#071a38]/90 p-4 backdrop-blur-md md:p-10"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <motion.img

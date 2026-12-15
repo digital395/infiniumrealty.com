@@ -8,11 +8,7 @@ import Core from './core';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function HeroCoreTransition({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function HeroCoreTransition({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const projectsLayerRef = useRef<HTMLDivElement>(null);
@@ -27,11 +23,9 @@ export default function HeroCoreTransition({
     if (!wrap || !heroBox || !layer || !inner) return;
 
     const ctx = gsap.context(() => {
-      const q = <T extends Element>(sel: string) =>
-        wrap.querySelector<T>(sel);
+      const q = <T extends Element>(sel: string) => wrap.querySelector<T>(sel);
 
-      const qa = <T extends Element>(sel: string) =>
-        gsap.utils.toArray<T>(sel, wrap);
+      const qa = <T extends Element>(sel: string) => gsap.utils.toArray<T>(sel, wrap);
 
       const core = q<HTMLElement>('.core-reveal');
       const edge = q<HTMLElement>('.core-edge');
@@ -80,8 +74,7 @@ export default function HeroCoreTransition({
       // HELPERS
       // --------------------------------------------------
 
-      const overflow = () =>
-        Math.max(0, inner.offsetHeight - layer.offsetHeight);
+      const overflow = () => Math.max(0, inner.offsetHeight - layer.offsetHeight);
 
       // --------------------------------------------------
       // CURTAIN
@@ -641,10 +634,7 @@ export default function HeroCoreTransition({
   }, []);
 
   return (
-    <div
-      ref={wrapRef}
-      className="relative h-[100svh] w-full overflow-hidden bg-white"
-    >
+    <div ref={wrapRef} className="relative h-svh w-full overflow-hidden bg-white">
       {/* ==================================================
           HERO
       ================================================== */}
@@ -668,11 +658,9 @@ export default function HeroCoreTransition({
 
               backgroundImage: '/images/home/hero/bg.webp',
 
-              mobileBackgroundImage:
-                '/images/home/hero/phone-bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-              buildingImage:
-                '/images/home/hero/altitude.webp',
+              buildingImage: '/images/home/hero/altitude.webp',
 
               eyebrow: "THE SKY ISN'T THE LIMIT",
 
@@ -690,8 +678,7 @@ export default function HeroCoreTransition({
 
               reraUrl: 'www.rera.tn.gov.in',
 
-              reraQr:
-                '/images/home/hero/reraqr/altitude.webp',
+              reraQr: '/images/home/hero/reraqr/altitude.webp',
             },
 
             {
@@ -699,108 +686,83 @@ export default function HeroCoreTransition({
 
               backgroundImage: '/images/home/hero/bg.webp',
 
-              mobileBackgroundImage:
-                '/images/home/hero/phone-bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-              buildingImage:
-                '/images/home/hero/central16.webp',
+              buildingImage: '/images/home/hero/central16.webp',
 
               eyebrow: 'A RARER KIND OF ADDRESS.',
 
-              title:
-                'A MORE PERSONAL KIND OF LIVING.',
+              title: 'A MORE PERSONAL KIND OF LIVING.',
 
               configuration: 'EXCLUSIVE',
 
               bhk: '4 BHK',
 
-              apartmentType:
-                'MEDITERRANEAN-INSPIRED VILLAS',
+              apartmentType: 'MEDITERRANEAN-INSPIRED VILLAS',
 
-              location:
-                'RAMANATHAPURAM | COIMBATORE',
+              location: 'RAMANATHAPURAM | COIMBATORE',
 
               rera: 'TN/11/building/00261/2023',
 
-              reraUrl:
-                'https://www.rera.tn.gov.in/',
+              reraUrl: 'https://www.rera.tn.gov.in/',
 
-              reraQr:
-                '/images/home/hero/reraqr/central16.webp',
+              reraQr: '/images/home/hero/reraqr/central16.webp',
             },
 
             {
               type: 'property',
 
-              backgroundImage:
-                '/images/home/hero/bg.webp',
+              backgroundImage: '/images/home/hero/bg.webp',
 
-              mobileBackgroundImage:
-                '/images/home/hero/phone-bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-              buildingImage:
-                '/images/home/hero/lotusmeadows.webp',
+              buildingImage: '/images/home/hero/lotusmeadows.webp',
 
               eyebrow: 'MORE ROOM TO GROW.',
 
-              title:
-                'MORE REASONS TO BELONG.',
+              title: 'MORE REASONS TO BELONG.',
 
               configuration: '',
 
               bhk: '3 & 4 BHK',
 
-              apartmentType:
-                'LIFESTYLE VILLAS',
+              apartmentType: 'LIFESTYLE VILLAS',
 
-              location:
-                'SARAVANAMPATTI | COIMBATORE',
+              location: 'SARAVANAMPATTI | COIMBATORE',
 
-              rera:
-                'TN/11/Building/0241/2025',
+              rera: 'TN/11/Building/0241/2025',
 
-              reraUrl:
-                'https://www.rera.tn.gov.in/',
+              reraUrl: 'https://www.rera.tn.gov.in/',
 
-              reraQr:
-                '/images/home/hero/reraqr/lotusmeadows.webp',
+              reraQr: '/images/home/hero/reraqr/lotusmeadows.webp',
             },
 
             {
               type: 'property',
 
-              backgroundImage:
-                '/images/home/hero/bg.webp',
+              backgroundImage: '/images/home/hero/bg.webp',
 
-              mobileBackgroundImage:
-                '/images/home/hero/phone-bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-              buildingImage:
-                '/images/home/hero/harmony.webp',
+              buildingImage: '/images/home/hero/harmony.webp',
 
               eyebrow: 'TWO WAYS TO LIVE.',
 
-              title:
-                'ONE BEAUTIFULLY BALANCED ADDRESS.',
+              title: 'ONE BEAUTIFULLY BALANCED ADDRESS.',
 
               configuration: 'PREMIUM',
 
               bhk: '3 BHK APARTMENTS',
 
-              apartmentType:
-                '3 & 4 BHK VILLAS',
+              apartmentType: '3 & 4 BHK VILLAS',
 
-              location:
-                'OFF AVINASHI ROAD | COIMBATORE',
+              location: 'OFF AVINASHI ROAD | COIMBATORE',
 
-              rera:
-                'TNRERA/11/BLG/0373/2026',
+              rera: 'TNRERA/11/BLG/0373/2026',
 
-              reraUrl:
-                'https://www.rera.tn.gov.in/',
+              reraUrl: 'https://www.rera.tn.gov.in/',
 
-              reraQr:
-                '/images/home/hero/reraqr/harmony.webp',
+              reraQr: '/images/home/hero/reraqr/harmony.webp',
             },
           ]}
         />
@@ -823,10 +785,7 @@ export default function HeroCoreTransition({
           clipPath: 'inset(50% 50% 50% 50%)',
         }}
       >
-        <div
-          ref={projectsInnerRef}
-          className="absolute left-0 top-0 w-full will-change-transform"
-        >
+        <div ref={projectsInnerRef} className="absolute top-0 left-0 w-full will-change-transform">
           {children}
         </div>
       </div>

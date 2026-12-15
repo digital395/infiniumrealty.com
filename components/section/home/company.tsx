@@ -142,7 +142,7 @@ function LogoCard({ company }: { company: (typeof companies)[number] }) {
         width={260}
         height={140}
         sizes="(max-width: 640px) 50vw, 260px"
-        className="h-auto max-h-[68px] w-auto max-w-[145px] object-contain sm:max-h-[100px] sm:max-w-[230px]"
+        className="h-auto max-h-17 w-auto max-w-36.25 object-contain sm:max-h-25 sm:max-w-57.5"
       />
     </motion.div>
   );
@@ -159,7 +159,7 @@ function Connector({ reduceMotion }: { reduceMotion: boolean }) {
       className="relative flex shrink-0 items-center justify-center"
     >
       {/* left line */}
-      <span className="h-px w-1 bg-gradient-to-r from-transparent to-[#bd8b55]/60 sm:w-2" />
+      <span className="h-px w-1 bg-linear-to-r from-transparent to-[#bd8b55]/60 sm:w-2" />
 
       {/* infinity */}
       <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#bd8b55]/30 bg-white sm:h-10 sm:w-10">
@@ -194,7 +194,7 @@ function Connector({ reduceMotion }: { reduceMotion: boolean }) {
       </span>
 
       {/* right line */}
-      <span className="h-px w-1 bg-gradient-to-l from-transparent to-[#bd8b55]/60 sm:w-2" />
+      <span className="h-px w-1 bg-linear-to-l from-transparent to-[#bd8b55]/60 sm:w-2" />
     </motion.div>
   );
 }
@@ -208,7 +208,7 @@ export default function GroupOfCompanies() {
 
   return (
     <section className="relative w-full overflow-hidden bg-white px-5 py-6 lg:px-12 lg:py-10">
-      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center">
+      <div className="relative mx-auto flex w-full max-w-300 flex-col items-center">
         {/* ===================== HEADING ===================== */}
 
         <motion.div
@@ -257,7 +257,7 @@ export default function GroupOfCompanies() {
                 },
               },
             }}
-            className="mt-4 h-px w-12 origin-center bg-gradient-to-r from-transparent via-[#bd8b55] to-transparent sm:mt-6 sm:w-24"
+            className="mt-4 h-px w-12 origin-center bg-linear-to-r from-transparent via-[#bd8b55] to-transparent sm:mt-6 sm:w-24"
           />
         </motion.div>
 

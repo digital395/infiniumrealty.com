@@ -14,7 +14,7 @@ import { InfiniHomeData } from '@/data/infinihome';
 // };
 
 export default function BlogsPage() {
-  const { contact} = InfiniHomeData;
+  const { contact } = InfiniHomeData;
   const cards = getBlogCards();
 
   return (

@@ -24,7 +24,7 @@ const steps = [
 function Eyebrow({ children, light = true }: { children: React.ReactNode; light?: boolean }) {
   return (
     <div className="mb-3 flex items-center gap-3">
-      <span className={`h-[1px] w-[16px] ${light ? 'bg-white/40' : 'bg-[#292566]/40'}`} />
+      <span className={`h-px w-4 ${light ? 'bg-white/40' : 'bg-[#292566]/40'}`} />
       <span
         className={`text-[11px] font-medium tracking-[0.16em] uppercase sm:text-[12px] ${
           light ? 'text-white/60' : 'text-[#292566]/60'
@@ -39,9 +39,9 @@ function Eyebrow({ children, light = true }: { children: React.ReactNode; light?
 function Process() {
   return (
     <section className="bg-white text-[#292566]">
-      <div className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10 lg:px-[58px] lg:py-24">
+      <div className="mx-auto max-w-360 px-6 py-16 sm:px-10 lg:px-14.5 lg:py-24">
         <Eyebrow light={false}>How It Works</Eyebrow>
-        <h2 className="font-primary max-w-[760px] text-[34px] leading-[1.1] font-normal tracking-[-0.02em] sm:text-[42px] lg:text-[48px]">
+        <h2 className="font-primary max-w-190 text-[34px] leading-[1.1] font-normal tracking-[-0.02em] sm:text-[42px] lg:text-[48px]">
           A Simple Path to Your New Home
         </h2>
 
