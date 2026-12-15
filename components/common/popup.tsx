@@ -6,11 +6,6 @@ import { ArrowRight, Download, X } from 'lucide-react';
 
 import ContactForm from './enquiry';
 
-/*
- * Scale tiers (same as Footer):
- *   base → sm → lg → 2xl (1536px) → 120rem (1920px+) → 160rem (2560px+)
- */
-
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const FOCUSABLE =

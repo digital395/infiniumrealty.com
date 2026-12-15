@@ -8,18 +8,23 @@ import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from '
 import {
   memo,
   useCallback,
+  useDeferredValue,
   useEffect,
   useId,
   useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
 import { navbarData, type FeaturedProject, type NavItem } from '@/data/navbar';
 
-// Loaded only when someone first opens the enquiry form
-const EnquiryModal = dynamic(() => import('@/components/common/popup'), { ssr: false });
+// Loaded only when someone first opens the enquiry form.
+// PERF: the chunk is also warmed up the first time the menu opens (the Enquire
+// button lives inside the menu), so the modal appears instantly on click.
+const loadPopup = () => import('@/components/common/popup');
+const EnquiryModal = dynamic(loadPopup, { ssr: false });
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -42,6 +47,15 @@ const dropdownVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease } },
   exit: { opacity: 0, y: 6, transition: { duration: 0.18, ease } },
 };
+
+// PERF: built once instead of on every render of every nav item
+const dropdownMotion = {
+  variants: dropdownVariants,
+  initial: 'hidden',
+  animate: 'visible',
+  exit: 'exit',
+} as const;
+const dropdownMotionReduced = { ...dropdownMotion, transition: { duration: 0 } } as const;
 
 const navLinkClass =
   'group relative flex items-center whitespace-nowrap py-3 text-[15px] xl:text-[16px] text-[#173c70] transition-colors duration-300 hover:text-[#c18a45] 2xl:py-[13.4px] min-[120rem]:py-[16px] min-[160rem]:py-[20px] 2xl:text-[17.9px] min-[120rem]:text-[21.3px] min-[160rem]:text-[26.7px]';
@@ -102,15 +116,16 @@ function SmartLink({
   );
 }
 
+// PERF: the chevron rotation is a CSS transform transition (GPU, no JS per frame)
+// instead of a framer-motion component. Same 0.25s, same easing.
 function ChevronIcon({ open }: { open: boolean }) {
   return (
-    <m.svg
-      className="h-4 w-4 2xl:h-[17.9px] 2xl:w-[17.9px] min-[120rem]:h-[21.3px] min-[120rem]:w-[21.3px] min-[160rem]:h-[26.7px] min-[160rem]:w-[26.7px]"
+    <svg
+      className={`h-4 w-4 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] 2xl:h-[17.9px] 2xl:w-[17.9px] min-[120rem]:h-[21.3px] min-[120rem]:w-[21.3px] min-[160rem]:h-[26.7px] min-[160rem]:w-[26.7px] ${
+        open ? 'rotate-180' : 'rotate-0'
+      }`}
       viewBox="0 0 24 24"
       fill="none"
-      initial={false}
-      animate={{ rotate: open ? 180 : 0 }}
-      transition={{ duration: 0.25, ease }}
       aria-hidden="true"
     >
       <path
@@ -120,7 +135,7 @@ function ChevronIcon({ open }: { open: boolean }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </m.svg>
+    </svg>
   );
 }
 
@@ -179,7 +194,14 @@ function EnquiryButton({ onEnquiry, className }: { onEnquiry: () => void; classN
   );
 }
 
-function FeaturedCard({ project, onClose }: { project: FeaturedProject; onClose: () => void }) {
+// PERF: memoised, so typing in the search box doesn't re-render every card/image
+const FeaturedCard = memo(function FeaturedCard({
+  project,
+  onClose,
+}: {
+  project: FeaturedProject;
+  onClose: () => void;
+}) {
   return (
     <SmartLink
       href={project.href}
@@ -209,7 +231,7 @@ function FeaturedCard({ project, onClose }: { project: FeaturedProject; onClose:
       </div>
     </SmartLink>
   );
-}
+});
 
 function SearchBox({
   onSearch,
@@ -221,7 +243,15 @@ function SearchBox({
   autoFocus?: boolean;
 }) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
+
+  // PERF/FIX: focusing with the `autoFocus` attribute while the drawer is still
+  // sliding in from off-screen makes the browser scroll/jump to reveal it.
+  // preventScroll keeps the slide-in smooth; focus behaviour is otherwise identical.
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus({ preventScroll: true });
+  }, [autoFocus]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -246,6 +276,7 @@ function SearchBox({
         </svg>
       </span>
       <input
+        ref={inputRef}
         id={id}
         type="search"
         value={query}
@@ -253,7 +284,6 @@ function SearchBox({
           setQuery(e.target.value);
           onQueryChange?.(e.target.value);
         }}
-        autoFocus={autoFocus}
         autoComplete="off"
         enterKeyHint="search"
         placeholder="Search projects, pages…"
@@ -273,24 +303,17 @@ function SearchBox({
 
 type ItemProps = {
   item: NavItem;
-  openItem: string | null;
+  open: boolean;
   onToggle: (label: string) => void;
   onHover: (label: string | null) => void;
   onClose: () => void;
   reduce: boolean;
 };
 
-function DesktopItemBase({
-  item,
-  open,
-  onToggle,
-  onHover,
-  onClose,
-  reduce,
-}: Omit<ItemProps, 'openItem'> & { open: boolean }) {
+function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: ItemProps) {
   const mega = item.variant === 'mega-menu';
   // Touch taps must not count as hover, or the tap would open and then close the menu
-  const hover = (label: string | null) => (e: React.PointerEvent) => {
+  const hover = (label: string | null) => (e: ReactPointerEvent) => {
     if (e.pointerType === 'mouse') onHover(label);
   };
 
@@ -310,22 +333,17 @@ function DesktopItemBase({
   }
 
   const triggerClass = `${navLinkClass} text-brand-navy hover:text-brand-gold`;
+
+  // PERF: the underline used to animate `width` (forces layout every frame).
+  // It now animates `transform: scaleX` from the left edge: same look, GPU only.
   const underline = (
-    <m.span
-      className="bg-brand-gold absolute bottom-1 left-0 h-0.5 rounded-full 2xl:bottom-[4.5px] 2xl:h-[2.2px] min-[120rem]:bottom-[5.3px] min-[120rem]:h-[2.7px] min-[160rem]:bottom-[6.7px] min-[160rem]:h-[3.3px]"
-      initial={false}
-      animate={{ width: open ? '100%' : '0%' }}
-      whileHover={mega ? { width: '100%' } : undefined}
-      transition={{ duration: 0.25 }}
+    <span
+      className={`bg-brand-gold absolute bottom-1 left-0 h-0.5 w-full origin-left rounded-full transition-transform duration-250 2xl:bottom-[4.5px] 2xl:h-[2.2px] min-[120rem]:bottom-[5.3px] min-[120rem]:h-[2.7px] min-[160rem]:bottom-[6.7px] min-[160rem]:h-[3.3px] ${
+        open ? 'scale-x-100' : 'scale-x-0'
+      } ${mega ? 'hover:scale-x-100' : ''}`}
     />
   );
-  const motionProps = {
-    variants: dropdownVariants,
-    initial: 'hidden',
-    animate: 'visible',
-    exit: 'exit',
-    transition: reduce ? { duration: 0 } : undefined,
-  };
+  const motionProps = reduce ? dropdownMotionReduced : dropdownMotion;
 
   return (
     <div
@@ -504,6 +522,81 @@ function SearchResults({ query, onClose }: { query: string; onClose: () => void 
   );
 }
 
+// PERF: the quick-links / featured-projects block is memoised, so typing in the
+// search box (which re-renders the drawer) no longer re-renders all of this.
+const DesktopDrawerDefault = memo(function DesktopDrawerDefault({
+  onClose,
+  onEnquiry,
+}: {
+  onClose: () => void;
+  onEnquiry: () => void;
+}) {
+  return (
+    <>
+      <m.div variants={itemVariants}>
+        <div className="mb-4 flex items-center gap-3 2xl:mb-[17.9px] 2xl:gap-[13.4px] min-[120rem]:mb-[21.3px] min-[120rem]:gap-4 min-[160rem]:mb-[26.7px] min-[160rem]:gap-5">
+          <span className="bg-brand-gold h-0.5 w-5 2xl:h-[2.2px] 2xl:w-[22.4px] min-[120rem]:h-[2.7px] min-[120rem]:w-[26.6px] min-[160rem]:h-[3.3px] min-[160rem]:w-[33.4px]" />
+          <h2 className="text-brand-gold text-[14px] tracking-[0.12em] uppercase 2xl:text-[15.7px] min-[120rem]:text-[18.6px] min-[160rem]:text-[23.4px]">
+            Quick Links
+          </h2>
+        </div>
+        <nav aria-label="More pages" className="flex flex-col">
+          {navbarData.menuNavigation.map((item) => (
+            <m.div key={item.label} variants={itemVariants}>
+              <SmartLink
+                href={item.href}
+                onClick={onClose}
+                className="group flex items-center justify-between border-b border-white/10 py-3 text-[17px] text-white transition-all duration-300 hover:pl-2 hover:text-[#e8bd88] 2xl:py-[13.4px] min-[120rem]:py-4 min-[160rem]:py-5"
+              >
+                <span>{item.label}</span>
+                <ArrowIcon className="text-brand-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+              </SmartLink>
+            </m.div>
+          ))}
+        </nav>
+      </m.div>
+
+      <m.div
+        variants={itemVariants}
+        className="mt-8 2xl:mt-[35.8px] min-[120rem]:mt-[42.6px] min-[160rem]:mt-[53.4px]"
+      >
+        <div className="mb-5 flex items-center justify-between 2xl:mb-[22.4px] min-[120rem]:mb-[26.6px] min-[160rem]:mb-[33.4px]">
+          <div className="flex items-center gap-3 2xl:gap-[13.4px] min-[120rem]:gap-4 min-[160rem]:gap-5">
+            <span className="bg-brand-gold h-0.5 w-5 2xl:h-[2.2px] 2xl:w-[22.4px] min-[120rem]:h-[2.7px] min-[120rem]:w-[26.6px] min-[160rem]:h-[3.3px] min-[160rem]:w-[33.4px]" />
+            <h2 className="text-brand-gold text-[16px] 2xl:text-[17.9px] min-[120rem]:text-[21.3px] min-[160rem]:text-[26.7px]">
+              Featured Projects
+            </h2>
+          </div>
+          <SmartLink
+            href="/projects"
+            onClick={onClose}
+            className="text-[14px] text-white transition-colors hover:text-[#e8bd88]"
+          >
+            View all
+          </SmartLink>
+        </div>
+        <div className="grid grid-cols-2 gap-4 2xl:gap-[17.9px] min-[120rem]:gap-[21.3px] min-[160rem]:gap-[26.7px]">
+          {navbarData.featuredProjects.map((project) => (
+            <m.div key={project.label} variants={itemVariants}>
+              <FeaturedCard project={project} onClose={onClose} />
+            </m.div>
+          ))}
+        </div>
+      </m.div>
+
+      <m.div
+        variants={itemVariants}
+        className="mt-7 2xl:mt-[31.4px] min-[120rem]:mt-[37.2px] min-[160rem]:mt-[46.8px]"
+      >
+        <EnquiryButton
+          onEnquiry={onEnquiry}
+          className="h-12 w-full text-[15px] 2xl:h-[53.8px] 2xl:text-[16.8px] min-[120rem]:h-[63.8px] min-[120rem]:text-[20px] min-[160rem]:h-[80.2px] min-[160rem]:text-[25px]"
+        />
+      </m.div>
+    </>
+  );
+});
+
 function DesktopDrawer({
   onClose,
   onEnquiry,
@@ -512,7 +605,10 @@ function DesktopDrawer({
   reduce,
 }: DrawerProps & { onLeave: () => void; reduce: boolean }) {
   const [query, setQuery] = useState('');
-  const search = query.trim().toLowerCase();
+  // PERF: the input stays instantly responsive; the (heavier) results list
+  // updates at lower priority so fast typing never stutters.
+  const deferredQuery = useDeferredValue(query);
+  const search = deferredQuery.trim().toLowerCase();
 
   return (
     <m.aside
@@ -524,14 +620,14 @@ function DesktopDrawer({
       onPointerLeave={(e) => {
         if (e.pointerType === 'mouse') onLeave();
       }}
-      className={`bg-brand-navy fixed inset-y-0 right-0 z-120 hidden h-dvh w-140 max-w-[90vw] flex-col shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:flex 2xl:w-[627.2px] min-[120rem]:w-[744.8px] min-[160rem]:w-[935.2px]`}
+      className="bg-brand-navy fixed inset-y-0 right-0 z-120 hidden h-dvh w-140 max-w-[90vw] flex-col shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:flex 2xl:w-[627.2px] min-[120rem]:w-[744.8px] min-[160rem]:w-[935.2px]"
     >
       <div className="flex h-17.5 shrink-0 items-center justify-end border-b border-[#173c70]/10 bg-white px-6 2xl:h-[78.4px] 2xl:px-[26.9px] min-[120rem]:h-[93.1px] min-[120rem]:px-[31.9px] min-[160rem]:h-[116.9px] min-[160rem]:px-[40.1px]">
         <button
           type="button"
           aria-label={navbarData.accessibility.closeMenu}
           onClick={onClose}
-          className="border-brand-navy/30 text-brand-navy hover:border-brand-gold hover:bg-brand-gold flex h-10 items-center justify-center gap-3 rounded-full border bg-transparent px-5 text-[14px] tracking-wide transition-all duration-300 hover:text-white 2xl:h-[44.8px] 2xl:gap-[13.4px] 2xl:px-[22.4px] min-[120rem]:h-[53.2px] min-[120rem]:gap-4 min-[120rem]:px-[26.6px] min-[160rem]:h-[66.8px] min-[160rem]:gap-5 min-[160rem]:px-[33.4px]"
+          className="border-brand-navy/30 text-brand-navy hover:border-brand-gold hover:bg-brand-gold flex h-10 items-center justify-center gap-3 rounded-full border bg-transparent px-5 text-[14px] tracking-wide transition-colors duration-300 hover:text-white 2xl:h-[44.8px] 2xl:gap-[13.4px] 2xl:px-[22.4px] min-[120rem]:h-[53.2px] min-[120rem]:gap-4 min-[120rem]:px-[26.6px] min-[160rem]:h-[66.8px] min-[160rem]:gap-5 min-[160rem]:px-[33.4px]"
         >
           <span>MENU</span>
           <MenuIcon open />
@@ -556,77 +652,20 @@ function DesktopDrawer({
             <SearchResults query={search} onClose={onClose} />
           </m.div>
         ) : (
-          <>
-            <m.div variants={itemVariants}>
-              <div className="mb-4 flex items-center gap-3 2xl:mb-[17.9px] 2xl:gap-[13.4px] min-[120rem]:mb-[21.3px] min-[120rem]:gap-4 min-[160rem]:mb-[26.7px] min-[160rem]:gap-5">
-                <span className="bg-brand-gold h-0.5 w-5 2xl:h-[2.2px] 2xl:w-[22.4px] min-[120rem]:h-[2.7px] min-[120rem]:w-[26.6px] min-[160rem]:h-[3.3px] min-[160rem]:w-[33.4px]" />
-                <h2 className="text-brand-gold text-[14px] tracking-[0.12em] uppercase 2xl:text-[15.7px] min-[120rem]:text-[18.6px] min-[160rem]:text-[23.4px]">
-                  Quick Links
-                </h2>
-              </div>
-              <nav aria-label="More pages" className="flex flex-col">
-                {navbarData.menuNavigation.map((item) => (
-                  <m.div key={item.label} variants={itemVariants}>
-                    <SmartLink
-                      href={item.href}
-                      onClick={onClose}
-                      className="group flex items-center justify-between border-b border-white/10 py-3 text-[17px] text-white transition-all duration-300 hover:pl-2 hover:text-[#e8bd88] 2xl:py-[13.4px] min-[120rem]:py-4 min-[160rem]:py-5"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowIcon className="text-brand-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
-                    </SmartLink>
-                  </m.div>
-                ))}
-              </nav>
-            </m.div>
-
-            <m.div
-              variants={itemVariants}
-              className="mt-8 2xl:mt-[35.8px] min-[120rem]:mt-[42.6px] min-[160rem]:mt-[53.4px]"
-            >
-              <div className="mb-5 flex items-center justify-between 2xl:mb-[22.4px] min-[120rem]:mb-[26.6px] min-[160rem]:mb-[33.4px]">
-                <div className="flex items-center gap-3 2xl:gap-[13.4px] min-[120rem]:gap-4 min-[160rem]:gap-5">
-                  <span className="bg-brand-gold h-0.5 w-5 2xl:h-[2.2px] 2xl:w-[22.4px] min-[120rem]:h-[2.7px] min-[120rem]:w-[26.6px] min-[160rem]:h-[3.3px] min-[160rem]:w-[33.4px]" />
-                  <h2 className="text-brand-gold text-[16px] 2xl:text-[17.9px] min-[120rem]:text-[21.3px] min-[160rem]:text-[26.7px]">
-                    Featured Projects
-                  </h2>
-                </div>
-                <SmartLink
-                  href="/projects"
-                  onClick={onClose}
-                  className="text-[14px] text-white transition-colors hover:text-[#e8bd88]"
-                >
-                  View all
-                </SmartLink>
-              </div>
-              <div className="grid grid-cols-2 gap-4 2xl:gap-[17.9px] min-[120rem]:gap-[21.3px] min-[160rem]:gap-[26.7px]">
-                {navbarData.featuredProjects.map((project) => (
-                  <m.div key={project.label} variants={itemVariants}>
-                    <FeaturedCard project={project} onClose={onClose} />
-                  </m.div>
-                ))}
-              </div>
-            </m.div>
-
-            <m.div
-              variants={itemVariants}
-              className="mt-7 2xl:mt-[31.4px] min-[120rem]:mt-[37.2px] min-[160rem]:mt-[46.8px]"
-            >
-              <EnquiryButton
-                onEnquiry={onEnquiry}
-                className="h-12 w-full text-[15px] 2xl:h-[53.8px] 2xl:text-[16.8px] min-[120rem]:h-[63.8px] min-[120rem]:text-[20px] min-[160rem]:h-[80.2px] min-[160rem]:text-[25px]"
-              />
-            </m.div>
-          </>
+          <DesktopDrawerDefault onClose={onClose} onEnquiry={onEnquiry} />
         )}
       </div>
     </m.aside>
   );
 }
 
-function MobileItem({ item, openItem, onToggle, onClose, reduce }: Omit<ItemProps, 'onHover'>) {
-  const open = openItem === item.label;
-
+const MobileItem = memo(function MobileItem({
+  item,
+  open,
+  onToggle,
+  onClose,
+  reduce,
+}: Omit<ItemProps, 'onHover'>) {
   if (!item.children?.length) {
     return (
       <m.div variants={itemVariants}>
@@ -710,7 +749,7 @@ function MobileItem({ item, openItem, onToggle, onClose, reduce }: Omit<ItemProp
       </AnimatePresence>
     </m.div>
   );
-}
+});
 
 function MobileDrawer({
   openItem,
@@ -748,7 +787,7 @@ function MobileDrawer({
           type="button"
           aria-label={navbarData.accessibility.closeMenu}
           onClick={onClose}
-          className="border-brand-navy text-brand-navy hover:border-brand-gold hover:bg-brand-gold flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:text-white"
+          className="border-brand-navy text-brand-navy hover:border-brand-gold hover:bg-brand-gold flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 hover:text-white"
         >
           <MenuIcon open />
         </button>
@@ -765,7 +804,7 @@ function MobileDrawer({
             <MobileItem
               key={item.label}
               item={item}
-              openItem={openItem}
+              open={openItem === item.label}
               onToggle={onToggle}
               onClose={onClose}
               reduce={reduce}
@@ -818,16 +857,23 @@ function NavbarInner() {
     setOpenItem(null);
   }, []);
 
-  const openEnquiry = () => {
+  // PERF: stable callbacks, so memoised children (items, cards, drawer content)
+  // don't re-render when the navbar re-renders on hover/toggle.
+  const openEnquiry = useCallback(() => {
     closeMenus();
     setEnquiryLoaded(true);
     setEnquiryOpen(true);
-  };
+  }, [closeMenus]);
 
-  const handleSearch = (query: string) => {
-    closeMenus();
-    router.push(`/search?q=${encodeURIComponent(query)}`);
-  };
+  const closeEnquiry = useCallback(() => setEnquiryOpen(false), []);
+
+  const handleSearch = useCallback(
+    (query: string) => {
+      closeMenus();
+      router.push(`/search?q=${encodeURIComponent(query)}`);
+    },
+    [closeMenus, router],
+  );
 
   const menuOpenRef = useRef(false);
   useEffect(() => {
@@ -850,29 +896,31 @@ function NavbarInner() {
     closeMenus();
   }, [pathname, closeMenus]);
 
+  // Escape-to-close + scroll lock + enquiry chunk warm-up, in one effect
   useEffect(() => {
     if (!menuOpen) return;
+
+    void loadPopup();
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeMenus();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen, closeMenus]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     return () => {
+      window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previous;
     };
-  }, [menuOpen]);
+  }, [menuOpen, closeMenus]);
 
   const menuLabel = menuOpen
     ? navbarData.accessibility.closeMenu
     : navbarData.accessibility.openMenu;
   const menuButtonClass =
-    'items-center justify-center border border-brand-navy/30 text-brand-navy transition-all duration-300 hover:border-brand-gold hover:bg-brand-gold hover:text-white';
+    'items-center justify-center border border-brand-navy/30 text-brand-navy transition-colors duration-300 hover:border-brand-gold hover:bg-brand-gold hover:text-white';
 
   return (
     <>
@@ -880,7 +928,7 @@ function NavbarInner() {
         onPointerLeave={(e) => {
           if (e.pointerType === 'mouse' && !menuOpen) setOpenItem(null);
         }}
-        className={`border-brand-navy/10 fixed inset-x-0 top-0 z-100 border-b bg-white shadow-[0_8px_30px_rgba(23,60,112,0.08)]`}
+        className="border-brand-navy/10 fixed inset-x-0 top-0 z-100 border-b bg-white shadow-[0_8px_30px_rgba(23,60,112,0.08)]"
       >
         <div className="mx-auto flex h-19 w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-17.5 lg:px-[3.2%] 2xl:h-[78.4px] 2xl:max-w-[1836.8px] min-[120rem]:h-[93.1px] min-[120rem]:max-w-[2181.2px] min-[160rem]:h-[116.9px] min-[160rem]:max-w-[2738.8px]">
           <Link
@@ -889,10 +937,8 @@ function NavbarInner() {
             onClick={closeMenus}
             className="relative z-10 flex w-32.5 shrink-0 items-center sm:w-37.5 lg:w-41.25 2xl:w-[184.8px] min-[120rem]:w-[219.5px] min-[160rem]:w-[275.6px]"
           >
-            <m.div
-              whileHover={reduce ? undefined : { scale: 1.035 }}
-              transition={{ duration: 0.3, ease }}
-            >
+            {/* PERF: hover zoom is a CSS transform (was a framer-motion component) */}
+            <div className="w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035] motion-reduce:transform-none">
               <Image
                 src={navbarData.logo.src}
                 alt={navbarData.logo.alt}
@@ -902,7 +948,7 @@ function NavbarInner() {
                 priority
                 className="h-auto w-full object-contain"
               />
-            </m.div>
+            </div>
           </Link>
 
           <div className="ml-auto flex items-center">
@@ -971,7 +1017,9 @@ function NavbarInner() {
             transition={{ duration: reduce ? 0 : 0.3 }}
             onClick={closeMenus}
             aria-hidden="true"
-            className="fixed inset-0 z-110 bg-[#0b1c3a]/60 backdrop-blur-[2px] lg:z-80"
+            // PERF: own GPU layer; only opacity animates, so the blur isn't recomputed per frame
+            style={{ willChange: 'opacity' }}
+            className="fixed inset-0 z-110 transform-gpu bg-[#0b1c3a]/60 backdrop-blur-[2px] lg:z-80"
           />
         )}
         {menuOpen && isDesktop && (
@@ -997,7 +1045,7 @@ function NavbarInner() {
         )}
       </AnimatePresence>
 
-      {enquiryLoaded && <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />}
+      {enquiryLoaded && <EnquiryModal open={enquiryOpen} onClose={closeEnquiry} />}
     </>
   );
 }
