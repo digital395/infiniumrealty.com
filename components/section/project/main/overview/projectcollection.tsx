@@ -201,7 +201,8 @@ function ProjectCard({
             alt=""
             fill
             priority={index < 2}
-            sizes="(max-width: 639px) 100vw, (max-width: 1535px) 50vw, (max-width: 1919px) 46vw, (max-width: 2559px) 1000px, 1250px"
+            sizes="(max-width: 639px) 100vw, (max-width: 1535px) 50vw, (max-width: 1919px) 45vw, (max-width: 2559px) 42vw, 840px"
+            quality={70}
             className="object-cover object-center transition-transform duration-1200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:scale-[1.065] motion-reduce:transition-none"
           />
 
