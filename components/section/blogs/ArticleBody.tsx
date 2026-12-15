@@ -1,4 +1,4 @@
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 import { blogCategories, type BlogPost } from '@/data/blogs/types';
 
 export default function ArticleBody({ post }: { post: BlogPost }) {

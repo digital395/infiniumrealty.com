@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 import { awardFrameSrc, type Award } from '@/data/awards';
 
 function Logo({ src, alt }: { src?: string; alt: string }) {

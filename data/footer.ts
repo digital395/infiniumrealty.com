@@ -1,12 +1,7 @@
 export type FooterLink = { label: string; href: string };
 export type FooterColumn = { title: string; items: FooterLink[] };
-export type FooterRow = { title: string; columns: FooterColumn[] };
+export type FooterRow = { columns: FooterColumn[] };
 
-/**
- * Project URLs — taken from infiniumrealty.com / onelifehomes.com.
- * Every keyword points to the project page that actually matches it
- * (location, BHK, villa/apartment, clubhouse, IT-park proximity, etc.).
- */
 const PROJECT = {
   altitude: '/projects/infinium-altitude-apartments',
   harmony: '/projects/infinium-harmony',
@@ -21,16 +16,8 @@ const PROJECT = {
   home: '/',
 };
 
-/**
- * SEO keyword grid: 3 rows x 5 columns.
- *  Row 1 - Buy by property type
- *  Row 2 - Buy by location
- *  Row 3 - Projects, builder & investment searches
- */
 const seoRows: FooterRow[] = [
-  /* ───────────── ROW 1 : PROPERTY TYPE ───────────── */
   {
-    title: 'Buy by Property Type',
     columns: [
       {
         title: 'Flats for Sale in Coimbatore',
@@ -95,9 +82,7 @@ const seoRows: FooterRow[] = [
     ],
   },
 
-  /* ───────────── ROW 2 : LOCATION ───────────── */
   {
-    title: 'Buy by Location',
     columns: [
       {
         title: 'Saravanampatti',
@@ -159,9 +144,7 @@ const seoRows: FooterRow[] = [
     ],
   },
 
-  /* ───────────── ROW 3 : PROJECTS, BUILDER & INVESTMENT ───────────── */
   {
-    title: 'Projects, Builder & Investment',
     columns: [
       {
         title: 'Our Projects',
@@ -249,12 +232,12 @@ export const footerData = {
       },
       {
         label: 'Contact',
-        value: '+91 97870 10000',
+        value: '+91-97870-10000',
         href: 'tel:+919787010000',
       },
       {
         label: 'Contact',
-        value: '0422 3524400',
+        value: '0422-3524400',
         href: 'tel:+914223524400',
       },
     ],

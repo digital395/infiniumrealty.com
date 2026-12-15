@@ -5,12 +5,11 @@ import Link from 'next/link';
 import {
   AnimatePresence,
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from 'framer-motion';
-import { useId, useState } from 'react';
+import { memo, useEffect, useId, useRef, useState } from 'react';
 import { footerData, type FooterLink } from '@/data/footer';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -25,11 +24,68 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
 };
 
+/* Hoisted so framer never receives new object identities on re-render */
+const VIEWPORT_25 = { once: true, amount: 0.25 } as const;
+const VIEWPORT_15 = { once: true, amount: 0.15 } as const;
+const VIEWPORT_30 = { once: true, amount: 0.3 } as const;
+const VIEWPORT_ONCE = { once: true } as const;
+const SPRING = { stiffness: 220, damping: 16 } as const;
+const PANEL_TRANSITION = { duration: 0.5, ease } as const;
+const DIVIDER_TRANSITION = { duration: 0.9, ease, delay: 0.1 } as const;
+const DIVIDER_STYLE = { transformOrigin: 'left' } as const;
+const TAP = { scale: 0.9 } as const;
+
+const FOOTER_CSS = `
+@keyframes ft-blob-a{0%,100%{transform:translate3d(0,0,0) scale(1)}33.33%{transform:translate3d(90px,50px,0) scale(1.15)}66.66%{transform:translate3d(-30px,110px,0) scale(.9)}}
+@keyframes ft-blob-b{0%,100%{transform:translate3d(0,0,0) scale(1)}33.33%{transform:translate3d(-80px,-70px,0) scale(.9)}66.66%{transform:translate3d(30px,60px,0) scale(1.15)}}
+@keyframes ft-blob-c{0%,100%{transform:translate3d(0,0,0) scale(1)}33.33%{transform:translate3d(-70px,-60px,0) scale(1.12)}66.66%{transform:translate3d(80px,-20px,0) scale(.92)}}
+@keyframes ft-float{0%,100%{transform:translate3d(0,0,0);opacity:var(--o0)}50%{transform:translate3d(var(--x),var(--y),0);opacity:.35}}
+@keyframes ft-shimmer{0%{transform:translate3d(-100%,0,0)}75%,100%{transform:translate3d(300%,0,0)}}
+.ft-blob-a{animation:ft-blob-a 18s ease-in-out infinite}
+.ft-blob-b{animation:ft-blob-b 22s ease-in-out infinite}
+.ft-blob-c{animation:ft-blob-c 20s ease-in-out infinite}
+.ft-p{animation:ft-float var(--dur) ease-in-out var(--delay) infinite}
+.ft-shimmer{animation:ft-shimmer 6s linear infinite}
+.ft-blob-a,.ft-blob-b,.ft-blob-c,.ft-p,.ft-shimmer{will-change:transform}
+.ft-root[data-inview="false"] .ft-blob-a,
+.ft-root[data-inview="false"] .ft-blob-b,
+.ft-root[data-inview="false"] .ft-blob-c,
+.ft-root[data-inview="false"] .ft-p,
+.ft-root[data-inview="false"] .ft-shimmer{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .ft-blob-a,.ft-blob-b,.ft-blob-c,.ft-p,.ft-shimmer{animation:none!important}
+}
+`;
+
+/** Particle data is computed once, not on every render */
+const PARTICLES = Array.from({ length: 32 }, (_, i) => {
+  const size = 1 + (i % 3) * 0.7;
+  const dir = i % 2 === 0 ? 1 : -1;
+  return {
+    key: i,
+    base: {
+      left: `${(i * 37) % 100}%`,
+      top: `${(i * 61) % 100}%`,
+      width: size,
+      height: size,
+      boxShadow: '0 0 8px rgba(226,201,142,0.35)',
+    },
+    staticOpacity: 0.18 + (i % 4) * 0.06,
+    animated: {
+      '--o0': 0.12 + (i % 3) * 0.04,
+      '--x': `${dir * (15 + (i % 4) * 8)}px`,
+      '--y': `${-(35 + (i % 5) * 10)}px`,
+      '--dur': `${10 + (i % 7) * 2}s`,
+      '--delay': `${-(i % 9) * 1.2}s`,
+    } as Record<string, string | number>,
+  };
+});
+
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-function FooterAnchor({
+const FooterAnchor = memo(function FooterAnchor({
   href,
   children,
   className,
@@ -59,20 +115,20 @@ function FooterAnchor({
       {children}
     </Link>
   );
-}
+});
 
 /** Link with a gold dot that grows and an underline that sweeps in. */
-function SweepLink({ item }: { item: FooterLink }) {
+const SweepLink = memo(function SweepLink({ item }: { item: FooterLink }) {
   return (
     <FooterAnchor
       href={item.href}
-      className="group/link relative inline-flex items-center gap-2 py-0.5 text-[12px] leading-[1.45] text-[#c7c9d4] transition-colors duration-300 hover:text-[#f1deaa] lg:text-[12.5px]"
+      className="group/link relative inline-flex max-w-full items-center gap-2 py-1 text-[12px] leading-[1.45] text-[#c7c9d4] transition-colors duration-300 hover:text-[#f1deaa] sm:py-0.5 lg:text-[12.5px] 2xl:text-[14px] min-[120rem]:text-[16px] min-[160rem]:gap-3 min-[160rem]:text-[20px]"
     >
       <span
         aria-hidden="true"
-        className="h-1 w-1 shrink-0 rounded-full bg-[#c9a96e]/60 transition-all duration-300 group-hover/link:scale-[2] group-hover/link:bg-[#e2c98e]"
+        className="h-1 w-1 shrink-0 rounded-full bg-[#c9a96e]/60 transition-[transform,background-color] duration-300 group-hover/link:scale-[2] group-hover/link:bg-[#e2c98e] min-[160rem]:h-1.5 min-[160rem]:w-1.5"
       />
-      <span className="relative">
+      <span className="relative min-w-0 wrap-anywhere">
         {item.label}
         <span
           aria-hidden="true"
@@ -81,10 +137,10 @@ function SweepLink({ item }: { item: FooterLink }) {
       </span>
     </FooterAnchor>
   );
-}
+});
 
 /** Social button that gently follows the cursor (magnetic effect). */
-function MagneticSocial({
+const MagneticSocial = memo(function MagneticSocial({
   href,
   name,
   icon,
@@ -95,8 +151,8 @@ function MagneticSocial({
   icon: string;
   disabled: boolean;
 }) {
-  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 16 });
-  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 16 });
+  const x = useSpring(useMotionValue(0), SPRING);
+  const y = useSpring(useMotionValue(0), SPRING);
 
   return (
     <motion.a
@@ -105,18 +161,21 @@ function MagneticSocial({
       rel="noopener noreferrer"
       aria-label={name}
       style={{ x, y }}
-      onMouseMove={(e) => {
-        if (disabled) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - (r.left + r.width / 2)) * 0.35);
-        y.set((e.clientY - (r.top + r.height / 2)) * 0.35);
-      }}
+      onMouseMove={
+        disabled
+          ? undefined
+          : (e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              x.set((e.clientX - (r.left + r.width / 2)) * 0.35);
+              y.set((e.clientY - (r.top + r.height / 2)) * 0.35);
+            }
+      }
       onMouseLeave={() => {
         x.set(0);
         y.set(0);
       }}
-      whileTap={{ scale: 0.9 }}
-      className="group relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/[0.03] text-[#e8e5df] backdrop-blur transition-colors duration-300 hover:border-[#e2c98e] hover:text-[#171d4b]"
+      whileTap={TAP}
+      className="group relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/3 text-[#e8e5df] transition-colors duration-300 hover:border-[#e2c98e] hover:text-[#171d4b] min-[120rem]:h-14 min-[120rem]:w-14 min-[160rem]:h-18 min-[160rem]:w-18"
     >
       {/* gold fill rising from the bottom on hover */}
       <span
@@ -128,10 +187,12 @@ function MagneticSocial({
       </span>
     </motion.a>
   );
-}
+});
 
-function SocialIcon({ name }: { name: string }) {
-  const common = { className: 'h-[18px] w-[18px]', fill: 'currentColor' };
+const SocialIcon = memo(function SocialIcon({ name }: { name: string }) {
+  const size =
+    'h-[18px] w-[18px] min-[120rem]:h-6 min-[120rem]:w-6 min-[160rem]:h-8 min-[160rem]:w-8';
+  const common = { className: size, fill: 'currentColor', 'aria-hidden': true };
 
   switch (name) {
     case 'facebook':
@@ -142,8 +203,16 @@ function SocialIcon({ name }: { name: string }) {
       );
     case 'instagram':
       return (
-        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none">
-          <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" stroke="currentColor" strokeWidth="1.8" />
+        <svg viewBox="0 0 24 24" className={size} fill="none" aria-hidden="true">
+          <rect
+            x="3.2"
+            y="3.2"
+            width="17.6"
+            height="17.6"
+            rx="5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
           <circle cx="12" cy="12" r="4.1" stroke="currentColor" strokeWidth="1.8" />
           <circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" />
         </svg>
@@ -163,33 +232,105 @@ function SocialIcon({ name }: { name: string }) {
     case 'x':
     case 'twitter':
       return (
-        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" {...common}>
           <path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.605l-5.17-6.76L5.06 22H1.8l7.604-8.69L1.25 2H8.02l4.673 6.18L18.244 2Zm-1.15 17.85h1.805L6.98 4.03H5.043L17.094 19.85Z" />
         </svg>
       );
     default:
       return null;
   }
-}
+});
 
+/** Plain CSS rotation: same easing and duration, no animation library needed. */
 function Chevron({ open }: { open: boolean }) {
   return (
-    <motion.svg
+    <svg
       viewBox="0 0 24 24"
-      className="h-3.5 w-3.5"
+      className={`h-3.5 w-3.5 shrink-0 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] min-[120rem]:h-5 min-[120rem]:w-5 min-[160rem]:h-6 min-[160rem]:w-6 ${
+        open ? 'rotate-180' : ''
+      }`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      animate={{ rotate: open ? 180 : 0 }}
-      transition={{ duration: 0.35, ease }}
       aria-hidden="true"
     >
       <path d="m6 9 6 6 6-6" />
-    </motion.svg>
+    </svg>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Static background layers (memoized: not re-rendered when the        */
+/* directory opens or closes)                                          */
+/* ------------------------------------------------------------------ */
+
+const BackgroundLayers = memo(function BackgroundLayers({ reduce }: { reduce: boolean }) {
+  return (
+    <>
+      {/* Background image + overlay */}
+      <div aria-hidden="true" className="absolute inset-0 -z-20">
+        <Image
+          src={footerData.backgroundImage}
+          alt=""
+          fill
+          sizes="100vw"
+          quality={65}
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#111735]/80" />
+      </div>
+
+      {/* Animated background particles + blobs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        {!reduce && (
+          <>
+            <div className="ft-blob-a absolute -top-6 -left-40 h-104 w-104 bg-[radial-gradient(closest-side,rgba(201,169,110,0.14),transparent)] min-[120rem]:h-160 min-[120rem]:w-160" />
+            <div className="ft-blob-b absolute top-1/4 -right-48 h-128 w-lg bg-[radial-gradient(closest-side,rgba(109,123,199,0.14),transparent)] min-[120rem]:h-192 min-[120rem]:w-3xl" />
+            <div className="ft-blob-c absolute -bottom-46 left-1/3 h-112 w-md bg-[radial-gradient(closest-side,rgba(226,201,142,0.1),transparent)] min-[120rem]:h-168 min-[120rem]:w-2xl" />
+          </>
+        )}
+
+        {/* Floating particles */}
+        <div className="absolute inset-0">
+          {PARTICLES.map((p) => (
+            <span
+              key={p.key}
+              className={
+                reduce
+                  ? 'absolute rounded-full bg-[#e2c98e]'
+                  : 'ft-p absolute rounded-full bg-[#e2c98e]'
+              }
+              style={
+                reduce
+                  ? { ...p.base, opacity: p.staticOpacity }
+                  : ({ ...p.base, ...p.animated } as React.CSSProperties)
+              }
+            />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+});
+
+/** Top gold light-line with travelling shimmer (transform only, no layout) */
+const TopLine = memo(function TopLine({ reduce }: { reduce: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-x-0 top-0 h-px overflow-hidden bg-[#c9a96e]/25"
+    >
+      {!reduce && (
+        <span className="ft-shimmer absolute inset-y-0 left-0 w-1/3 bg-[linear-gradient(90deg,transparent,#f1deaa,transparent)]" />
+      )}
+    </div>
+  );
+});
 
 /* ------------------------------------------------------------------ */
 /* Footer                                                              */
@@ -198,181 +339,99 @@ function Chevron({ open }: { open: boolean }) {
 export default function Footer() {
   const reduce = useReducedMotion() ?? false;
   const uid = useId();
+  const rootRef = useRef<HTMLElement | null>(null);
 
   const [open, setOpen] = useState(false);
-  const [activeRow, setActiveRow] = useState(0);
 
-  // Cursor spotlight
-  const mx = useMotionValue(-600);
-  const my = useMotionValue(-600);
-  const spotlight = useMotionTemplate`radial-gradient(380px circle at ${mx}px ${my}px, rgba(226,201,142,0.11), transparent 70%)`;
+  /*
+   * Pause every looping animation while the footer is off-screen.
+   * Written straight to the DOM (no React state) so scrolling never
+   * triggers a re-render of the footer.
+   */
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        el.dataset.inview = entry.isIntersecting ? 'true' : 'false';
+      },
+      { rootMargin: '150px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  /*
+   * Cursor spotlight. It used to repaint a full-footer radial gradient on
+   * every mouse move. Now it is a fixed-size glow moved with a transform
+   * (GPU-composited). Size = 2 x max(380px, 20% of footer width), same as before.
+   */
+  const mx = useMotionValue(-2000);
+  const my = useMotionValue(-2000);
 
   const initial = reduce ? false : 'hidden';
   const reveal = reduce ? undefined : 'visible';
 
   const rows = footerData.seoRows;
-  const current = rows[activeRow] ?? rows[0];
 
   return (
     <footer
-      onMouseMove={(e) => {
-        if (reduce) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set(e.clientX - r.left);
-        my.set(e.clientY - r.top);
-      }}
-      className="relative isolate overflow-hidden bg-[#171d4b] text-white"
+      ref={rootRef}
+      data-inview="false"
+      onMouseMove={
+        reduce
+          ? undefined
+          : (e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              mx.set(e.clientX - r.left);
+              my.set(e.clientY - r.top);
+            }
+      }
+      className="ft-root relative isolate w-full overflow-hidden bg-[#171d4b] text-white"
     >
-      {/* Background image + overlay */}
-      <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <Image
-          src={footerData.backgroundImage}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[#111735]/80" />
-      </div>
-{/* Animated background particles + blobs */}
-<div
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
->
-  {/* Soft blobs */}
-  {!reduce && (
-    <>
-      <motion.div
-        className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#c9a96e]/10 blur-3xl"
-        animate={{
-          x: [0, 90, -30, 0],
-          y: [0, 50, 110, 0],
-          scale: [1, 1.15, 0.9, 1],
-        }}
-        transition={{
-          duration: 18,
-          ease: 'easeInOut',
-          repeat: Infinity,
-        }}
-      />
+      <style>{FOOTER_CSS}</style>
 
-      <motion.div
-        className="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-[#6d7bc7]/10 blur-3xl"
-        animate={{
-          x: [0, -80, 30, 0],
-          y: [0, -70, 60, 0],
-          scale: [1, 0.9, 1.15, 1],
-        }}
-        transition={{
-          duration: 22,
-          ease: 'easeInOut',
-          repeat: Infinity,
-        }}
-      />
+      <BackgroundLayers reduce={reduce} />
 
-      <motion.div
-        className="absolute bottom-[-120px] left-1/3 h-80 w-80 rounded-full bg-[#e2c98e]/[0.07] blur-3xl"
-        animate={{
-          x: [0, -70, 80, 0],
-          y: [0, -60, -20, 0],
-          scale: [1, 1.12, 0.92, 1],
-        }}
-        transition={{
-          duration: 20,
-          ease: 'easeInOut',
-          repeat: Infinity,
-        }}
-      />
-    </>
-  )}
-
-  {/* Floating particles */}
-  <div className="absolute inset-0">
-    {Array.from({ length: 32 }).map((_, i) => {
-      const size = 1 + (i % 3) * 0.7;
-      const left = (i * 37) % 100;
-      const top = (i * 61) % 100;
-      const duration = 10 + (i % 7) * 2;
-      const delay = -(i % 9) * 1.2;
-
-      return (
-        <motion.span
-          key={i}
-          className="absolute rounded-full bg-[#e2c98e]"
-          style={{
-            left: `${left}%`,
-            top: `${top}%`,
-            width: size,
-            height: size,
-            opacity: 0.18 + (i % 4) * 0.06,
-            boxShadow: '0 0 8px rgba(226,201,142,0.35)',
-          }}
-          animate={
-            reduce
-              ? undefined
-              : {
-                  y: [0, -35 - (i % 5) * 10, 0],
-                  x: [0, (i % 2 === 0 ? 1 : -1) * (15 + (i % 4) * 8), 0],
-                  opacity: [
-                    0.12 + (i % 3) * 0.04,
-                    0.35,
-                    0.12 + (i % 3) * 0.04,
-                  ],
-                }
-          }
-          transition={{
-            duration,
-            delay,
-            ease: 'easeInOut',
-            repeat: Infinity,
-          }}
-        />
-      );
-    })}
-  </div>                                            
-</div>
-      /{/* Cursor-following gold glow */}
+      {/* Cursor-following gold glow */}
       {!reduce && (
         <motion.div
           aria-hidden="true"
-          style={{ background: spotlight }}
-          className="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
+          style={{
+            x: mx,
+            y: my,
+            width: 'max(760px, 40%)',
+            aspectRatio: '1 / 1',
+            marginLeft: 'calc(max(380px, 20%) * -1)',
+            marginTop: 'calc(max(380px, 20%) * -1)',
+            backgroundImage:
+              'radial-gradient(circle closest-side, rgba(226,201,142,0.11), transparent 70%)',
+            willChange: 'transform',
+          }}
+          className="pointer-events-none absolute top-0 left-0 -z-10 hidden lg:block"
         />
       )}
 
-      {/* Top gold light-line with travelling shimmer */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px overflow-hidden bg-[#c9a96e]/25"
-      >
-        {!reduce && (
-          <motion.span
-            className="absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,#f1deaa,transparent)]"
-            initial={{ left: '-33%' }}
-            animate={{ left: '100%' }}
-            transition={{ duration: 4.5, ease: 'linear', repeat: Infinity, repeatDelay: 1.5 }}
-          />
-        )}
-      </div>
+      <TopLine reduce={reduce} />
 
-      <div className="mx-auto max-w-360 px-4 py-6 sm:px-6 lg:px-[3.5%] lg:py-8">
+      <div className="mx-auto w-full max-w-360 px-4 py-6 sm:px-6 lg:px-[3.5%] lg:py-8 min-[120rem]:max-w-[112rem] min-[120rem]:py-12 min-[160rem]:max-w-[144rem] min-[160rem]:py-16">
         {/* Header: logo + back to top */}
         <motion.div
           variants={staggerVariants}
           initial={initial}
           whileInView={reveal}
-          viewport={{ once: true, amount: 0.25 }}
-          className="flex items-center justify-between gap-4"
+          viewport={VIEWPORT_25}
+          className="flex flex-wrap items-center justify-between gap-3 sm:gap-4"
         >
           <motion.div variants={itemVariants}>
             <Link href="/" className="inline-flex shrink-0">
               <Image
                 src={footerData.logo.src}
                 alt={footerData.logo.alt}
-                width={160}
-                height={65}
-                sizes="(max-width: 640px) 120px, (max-width: 768px) 145px, 160px"
-                className="h-auto w-28 object-contain transition-opacity duration-300 hover:opacity-80 sm:w-32 md:w-36"
+                width={320}
+                height={130}
+                sizes="(min-width: 2560px) 288px, (min-width: 1920px) 208px, (min-width: 768px) 144px, (min-width: 640px) 128px, 112px"
+                className="h-auto w-28 object-contain transition-opacity duration-300 hover:opacity-80 sm:w-32 md:w-36 min-[120rem]:w-52 min-[160rem]:w-72"
               />
             </Link>
           </motion.div>
@@ -380,10 +439,8 @@ export default function Footer() {
           <motion.button
             variants={itemVariants}
             type="button"
-            onClick={() =>
-              window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
-            }
-            className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-[10.5px] font-medium tracking-[0.1em] text-[#d0d0d5] uppercase transition-colors duration-300 hover:border-[#e2c98e] hover:text-[#e2c98e]"
+            onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}
+            className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-[10.5px] tracking-widest text-[#d0d0d5] uppercase transition-colors duration-300 hover:border-[#e2c98e] hover:text-[#e2c98e] 2xl:text-[12px] min-[120rem]:px-5 min-[120rem]:py-2.5 min-[120rem]:text-[14px] min-[160rem]:px-7 min-[160rem]:py-3.5 min-[160rem]:text-[18px]"
           >
             Back to top
             <span
@@ -399,25 +456,25 @@ export default function Footer() {
         <motion.div
           initial={reduce ? false : { scaleX: 0, opacity: 0 }}
           whileInView={reduce ? undefined : { scaleX: 1, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease, delay: 0.1 }}
-          style={{ transformOrigin: 'left' }}
-          className="mt-5 h-px w-full bg-[linear-gradient(90deg,#c9a96e,rgba(255,255,255,0.18)_40%,transparent)]"
+          viewport={VIEWPORT_ONCE}
+          transition={DIVIDER_TRANSITION}
+          style={DIVIDER_STYLE}
+          className="mt-5 h-px w-full bg-[linear-gradient(90deg,#c9a96e,rgba(255,255,255,0.18)_40%,transparent)] min-[120rem]:mt-7"
         />
 
-        {/* Explore: tabbed link directory */}
-        <section aria-label="Explore" className="mt-5">
+        {/* Explore: all links */}
+        <section aria-label="Explore" className="mt-5 min-[120rem]:mt-7">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls={`${uid}-panel`}
-            className="group mx-auto flex items-center gap-2 text-[11px] font-medium tracking-[0.12em] text-[#aeb1c0] uppercase transition-colors duration-300 hover:text-[#e2c98e]"
+            className="group mx-auto flex items-center gap-2 py-1 text-[11px] tracking-[0.12em] text-[#aeb1c0] uppercase transition-colors duration-300 hover:text-[#e2c98e] 2xl:text-[12.5px] min-[120rem]:gap-3 min-[120rem]:text-[15px] min-[160rem]:text-[19px]"
           >
-            <span className="h-px w-8 bg-current opacity-40 transition-all duration-300 group-hover:w-12" />
+            <span className="h-px w-5 bg-current opacity-40 transition-[width] duration-300 group-hover:w-12 sm:w-8" />
             {open ? 'Hide directory' : 'Explore all links'}
             <Chevron open={open} />
-            <span className="h-px w-8 bg-current opacity-40 transition-all duration-300 group-hover:w-12" />
+            <span className="h-px w-5 bg-current opacity-40 transition-[width] duration-300 group-hover:w-12 sm:w-8" />
           </button>
 
           <AnimatePresence initial={false}>
@@ -428,82 +485,40 @@ export default function Footer() {
                 initial={reduce ? false : { opacity: 0, height: 0 }}
                 animate={reduce ? undefined : { opacity: 1, height: 'auto' }}
                 exit={reduce ? undefined : { opacity: 0, height: 0 }}
-                transition={{ duration: 0.5, ease }}
+                transition={PANEL_TRANSITION}
                 className="overflow-hidden"
               >
-                {/* Tabs */}
-                <div
-                  role="tablist"
-                  aria-label="Link categories"
-                  className="mt-5 flex flex-wrap justify-center gap-1.5 sm:gap-2"
-                >
-                  {rows.map((row, i) => {
-                    const active = i === activeRow;
-                    return (
-                      <button
-                        key={row.title}
-                        role="tab"
-                        type="button"
-                        id={`${uid}-tab-${i}`}
-                        aria-selected={active}
-                        aria-controls={`${uid}-tabpanel`}
-                        onClick={() => setActiveRow(i)}
-                        className={`relative rounded-full px-4 py-1.5 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors duration-300 ${
-                          active
-                            ? 'text-[#171d4b]'
-                            : 'text-[#c7c9d4] hover:text-[#e2c98e]'
-                        }`}
+                <div className="mt-6 space-y-8 min-[120rem]:mt-8 min-[120rem]:space-y-10">
+                  {rows.map((row, rowIndex) => (
+                    <section key={rowIndex}>
+                      <motion.div
+                        variants={staggerVariants}
+                        initial={reduce ? false : 'hidden'}
+                        animate={reduce ? undefined : 'visible'}
+                        className="grid grid-cols-1 gap-3 min-[30rem]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-5 min-[120rem]:gap-6 min-[160rem]:gap-8"
                       >
-                        {active && (
-                          <motion.span
-                            layoutId={`${uid}-pill`}
-                            transition={{ duration: 0.4, ease }}
-                            className="absolute inset-0 rounded-full bg-[#e2c98e]"
-                          />
-                        )}
-                        <span className="relative">{row.title}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                        {row.columns.map((column) => (
+                          <motion.div
+                            key={column.title}
+                            variants={itemVariants}
+                            className="min-w-0 rounded-xl border border-white/[0.07] bg-white/2.5 p-4 transition-colors duration-300 hover:border-[#c9a96e]/40 hover:bg-white/4.5 min-[120rem]:p-6 min-[160rem]:p-8"
+                          >
+                            <h4 className="text-brand-gold mb-3 text-[12px] leading-snug tracking-[0.06em] uppercase sm:text-[12.5px] 2xl:text-[14px] min-[120rem]:mb-4 min-[120rem]:text-[16px] min-[160rem]:text-[20px]">
+                              {column.title}
+                            </h4>
 
-                {/* Active row */}
-                <div
-                  id={`${uid}-tabpanel`}
-                  role="tabpanel"
-                  aria-labelledby={`${uid}-tab-${activeRow}`}
-                  className="mt-6"
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.nav
-                      key={current.title}
-                      aria-label={current.title}
-                      variants={staggerVariants}
-                      initial={reduce ? false : 'hidden'}
-                      animate={reduce ? undefined : 'visible'}
-                      exit={reduce ? undefined : { opacity: 0, y: -8, transition: { duration: 0.2 } }}
-                      className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-5"
-                    >
-                      {current.columns.map((column) => (
-                        <motion.div
-                          key={column.title}
-                          variants={itemVariants}
-                          className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4 transition-colors duration-300 hover:border-[#c9a96e]/40 hover:bg-white/[0.045]"
-                        >
-                          <h4 className="mb-3 text-[12px] leading-snug font-medium tracking-[0.06em] text-brand-gold uppercase sm:text-[12.5px]">
-                            {column.title}
-                          </h4>
-                          <ul className="space-y-1">
-                            {column.items.map((item) => (
-                              <li key={item.label}>
-                                <SweepLink item={item} />
-                              </li>
-                            ))}
-                          </ul>
-                        </motion.div>
-                      ))}
-                    </motion.nav>
-                  </AnimatePresence>
+                            <ul className="space-y-1 min-[120rem]:space-y-2">
+                              {column.items.map((item) => (
+                                <li key={item.label}>
+                                  <SweepLink item={item} />
+                                </li>
+                              ))}
+                            </ul>
+                          </motion.div>
+                        ))}
+                      </motion.div>
+                    </section>
+                  ))}
                 </div>
               </motion.div>
             )}
@@ -515,26 +530,26 @@ export default function Footer() {
           variants={staggerVariants}
           initial={initial}
           whileInView={reveal}
-          viewport={{ once: true, amount: 0.15 }}
-          className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr] lg:gap-8"
+          viewport={VIEWPORT_15}
+          className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr] lg:gap-8 min-[120rem]:mt-10 min-[120rem]:gap-12"
         >
-          <motion.div variants={itemVariants}>
-            <h3 className="mb-3 flex items-center gap-3 text-[14px] font-medium tracking-[0.08em] text-[#e2c98e] uppercase sm:text-[15px]">
+          <motion.div variants={itemVariants} className="min-w-0">
+            <h3 className="mb-3 flex items-center gap-3 text-[14px] tracking-[0.08em] text-[#e2c98e] uppercase sm:text-[15px] 2xl:text-[17px] min-[120rem]:mb-4 min-[120rem]:text-[20px] min-[160rem]:text-[26px]">
               {footerData.contact.title}
-              <span className="h-px flex-1 bg-gradient-to-r from-[#c9a96e]/50 to-transparent" />
+              <span className="h-px flex-1 bg-linear-to-r from-[#c9a96e]/50 to-transparent" />
             </h3>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3 min-[120rem]:gap-4">
               {footerData.contact.details.map((detail, index) => (
                 <FooterAnchor
                   key={`${detail.label}-${index}`}
                   href={detail.href}
-                  className="group block rounded-lg border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c9a96e]/50 hover:bg-white/[0.06]"
+                  className="group block min-w-0 rounded-lg border border-white/8 bg-white/3 px-3.5 py-2.5 transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#c9a96e]/50 hover:bg-white/6 min-[120rem]:px-5 min-[120rem]:py-4 min-[160rem]:px-7 min-[160rem]:py-5"
                 >
-                  <span className="block text-[10px] tracking-[0.1em] text-[#aeb1c0] uppercase">
+                  <span className="block text-[10px] tracking-widest text-[#aeb1c0] uppercase 2xl:text-[11.5px] min-[120rem]:text-[13px] min-[160rem]:text-[16px]">
                     {detail.label}
                   </span>
-                  <span className="mt-0.5 block text-[12.5px] break-words text-[#e0e0e6] transition-colors duration-300 group-hover:text-[#f1deaa] sm:text-[13px]">
+                  <span className="mt-0.5 block text-[12.5px] wrap-anywhere text-[#e0e0e6] transition-colors duration-300 group-hover:text-[#f1deaa] sm:text-[13px] 2xl:text-[14.5px] min-[120rem]:mt-1 min-[120rem]:text-[17px] min-[160rem]:text-[21px]">
                     {detail.value}
                   </span>
                 </FooterAnchor>
@@ -542,20 +557,13 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col gap-3 lg:items-end"
-          >
-            <span className="text-[10.5px] tracking-[0.14em] text-[#aeb1c0] uppercase">
+          <motion.div variants={itemVariants} className="flex min-w-0 flex-col gap-3 lg:items-end">
+            <span className="text-[10.5px] tracking-[0.14em] text-[#aeb1c0] uppercase 2xl:text-[12px] min-[120rem]:text-[14px] min-[160rem]:text-[18px]">
               Follow us
             </span>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 min-[120rem]:gap-4">
               {footerData.socialLinks.map((social) => (
-                <MagneticSocial
-                  key={social.name}
-                  {...social}
-                  disabled={reduce}
-                />
+                <MagneticSocial key={social.name} {...social} disabled={reduce} />
               ))}
             </div>
           </motion.div>
@@ -565,21 +573,21 @@ export default function Footer() {
         <motion.div
           initial={initial}
           whileInView={reveal}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={VIEWPORT_30}
           variants={itemVariants}
-          className="mt-7 border-t border-white/15 pt-4"
+          className="mt-7 border-t border-white/15 pt-4 min-[120rem]:mt-10 min-[120rem]:pt-6"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <p className="text-[10px] tracking-[0.06em] text-[#a3a6b4] sm:text-[10.5px]">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+            <p className="text-[10px] tracking-[0.06em] text-[#a3a6b4] sm:text-[10.5px] 2xl:text-[12px] min-[120rem]:text-[14px] min-[160rem]:text-[18px]">
               {footerData.copyright}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-[120rem]:gap-x-6">
               {footerData.policies.map((item) => (
                 <FooterAnchor
                   key={item.label}
                   href={item.href}
-                  className="relative text-[10px] text-[#a3a6b4] transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#e2c98e] after:transition-transform after:duration-300 hover:text-[#e2c98e] hover:after:scale-x-100 sm:text-[11px]"
+                  className="relative text-[10px] text-[#a3a6b4] transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#e2c98e] after:transition-transform after:duration-300 hover:text-[#e2c98e] hover:after:scale-x-100 sm:text-[11px] 2xl:text-[12.5px] min-[120rem]:text-[14px] min-[160rem]:text-[18px]"
                 >
                   {item.label}
                 </FooterAnchor>

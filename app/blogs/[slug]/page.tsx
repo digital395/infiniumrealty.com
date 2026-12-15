@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import PageBanner from '@/components/common/PageBanner';
-import EnquirySection from '@/components/common/EnquirySection';
-import LeadForm from '@/components/common/LeadForm';
+import PageBanner from '@/components/commons/PageBanner';
+import EnquirySection from '@/components/commons/EnquirySection';
+import LeadForm from '@/components/commons/LeadForm';
 import ArticleBody from '@/components/section/blogs/ArticleBody';
 import RelatedPosts from '@/components/section/blogs/RelatedPosts';
 import {
@@ -13,7 +13,7 @@ import {
   getRelatedPosts,
 } from '@/data/blogs';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero3';
+import Hero from '@/components/common/innerhero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 

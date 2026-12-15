@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 
 type Props = {
   heading: string;

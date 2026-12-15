@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import useMeasure from 'react-use-measure';
 import { a, useTransition } from '@react-spring/web';
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 
 type GalleryItem = {
   id: string;

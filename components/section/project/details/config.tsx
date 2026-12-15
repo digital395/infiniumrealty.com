@@ -219,14 +219,16 @@ export default function ProjectHomes({
   return (
     <section className="w-full bg-brand-navy text-[#f4f1ea]">
       <style>{`
-        @keyframes ph-wipe {
-          from { clip-path: inset(100% 0 0 0); }
-          to   { clip-path: inset(0 0 0 0); }
-        }
-        @keyframes ph-develop {
-          from { filter: brightness(1.35) saturate(.15); }
-          to   { filter: none; }
-        }
+      @keyframes ph-color-fade {
+  from {
+    opacity: 0;
+    filter: brightness(1.25) saturate(0.15);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+  }
+}
         @keyframes ph-fade-out { from { opacity: 1; } to { opacity: 0; } }
         @keyframes ph-fade-in  { from { opacity: 0; } to { opacity: 1; } }
         @keyframes ph-float {
@@ -276,25 +278,22 @@ export default function ProjectHomes({
                   }}
                 >
                   {/* real render, painted in bottom -> top after the drawing */}
-                  <div
-                    className="ph-anim absolute inset-0"
-                    style={{
-                      animation: `ph-wipe 3.4s cubic-bezier(.45,.05,.35,1) ${t}s both`,
-                    }}
-                  >
-                    <Image
-                      src={image}
-                      alt={imageAlt}
-                      width={imageWidth}
-                      height={imageHeight}
-                      sizes="(max-width: 768px) 135vw, 65vw"
-                      className="ph-anim h-full w-full select-none drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]"
-                      style={{
-                        animation: `ph-develop 3.4s ease-out ${t}s both`,
-                      }}
-                      draggable={false}
-                    />
-                  </div>
+                <div
+  className="ph-anim absolute inset-0"
+  style={{
+    animation: `ph-color-fade 3.4s ease-out ${t}s both`,
+  }}
+>
+  <Image
+    src={image}
+    alt={imageAlt}
+    width={imageWidth}
+    height={imageHeight}
+    sizes="(max-width: 768px) 135vw, 65vw"
+    className="h-full w-full select-none drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]"
+    draggable={false}
+  />
+</div>
 
                   {/* pencil strokes: traced stroke by stroke, then fade away */}
                   {hasSketch && (

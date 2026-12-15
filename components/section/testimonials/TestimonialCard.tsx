@@ -1,4 +1,4 @@
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 
 type Props = {
   name: string;

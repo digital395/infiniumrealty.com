@@ -2,11 +2,7 @@
 
 import Image from 'next/image';
 import { type ReactNode } from 'react';
-import {
-  motion,
-  useReducedMotion,
-  type Variants,
-} from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const expoOut = [0.16, 1, 0.3, 1] as const;
@@ -137,28 +133,16 @@ const fadeUp: Variants = {
    Logo
 -------------------------------------------- */
 
-function LogoCard({
-  company,
-}: {
-  company: (typeof companies)[number];
-}) {
+function LogoCard({ company }: { company: (typeof companies)[number] }) {
   return (
-    <motion.div
-      variants={fadeUp}
-      className="flex min-w-0 flex-1 items-center justify-center"
-    >
+    <motion.div variants={fadeUp} className="flex min-w-0 flex-1 items-center justify-center">
       <Image
         src={company.src}
         alt={company.alt}
         width={260}
         height={140}
         sizes="(max-width: 640px) 50vw, 260px"
-        className="
-          h-auto w-auto
-          max-h-[68px] max-w-[145px]
-          object-contain
-          sm:max-h-[100px] sm:max-w-[230px]
-        "
+        className="h-auto max-h-[68px] w-auto max-w-[145px] object-contain sm:max-h-[100px] sm:max-w-[230px]"
       />
     </motion.div>
   );
@@ -167,11 +151,7 @@ function LogoCard({
 /* -------------------------------------------
    Connector
 -------------------------------------------- */
-function Connector({
-  reduceMotion,
-}: {
-  reduceMotion: boolean;
-}) {
+function Connector({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <motion.div
       variants={fadeUp}
@@ -202,11 +182,7 @@ function Connector({
           />
         )}
 
-        <svg
-          viewBox="0 0 32 16"
-          className="h-3 w-5 sm:h-4 sm:w-7"
-          fill="none"
-        >
+        <svg viewBox="0 0 32 16" className="h-3 w-5 sm:h-4 sm:w-7" fill="none">
           <path
             d="M16 8c-2.6-3.4-5-5-7.6-5C5.4 3 3 5.2 3 8s2.4 5 5.4 5c2.6 0 5-1.6 7.6-5Zm0 0c2.6 3.4 5 5 7.6 5 3 0 5.4-2.2 5.4-5s-2.4-5-5.4-5C21 3 18.6 4.6 16 8Z"
             stroke="#bd8b55"
@@ -233,7 +209,6 @@ export default function GroupOfCompanies() {
   return (
     <section className="relative w-full overflow-hidden bg-white px-5 py-6 lg:px-12 lg:py-10">
       <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center">
-
         {/* ===================== HEADING ===================== */}
 
         <motion.div
@@ -247,10 +222,7 @@ export default function GroupOfCompanies() {
           className="flex flex-col items-center text-center"
         >
           {/* eyebrow */}
-          <motion.div
-            variants={fadeUp}
-            className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4"
-          >
+          <motion.div variants={fadeUp} className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4">
             <span className="h-px w-7 bg-[#bd8b55] shadow-[0_0_10px_rgba(189,139,85,0.5)] sm:w-12" />
 
             <span className="text-[10px] font-semibold tracking-[0.25em] text-[#bd8b55] uppercase sm:text-[12px] sm:tracking-[0.28em]">
@@ -261,18 +233,13 @@ export default function GroupOfCompanies() {
           </motion.div>
 
           {/* heading */}
-<h2 className="font-primary text-[22px] leading-none font-normal tracking-[-0.03em] whitespace-nowrap sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]">
-  <span className="block overflow-hidden pb-[0.08em]">
-    <motion.span
-      variants={lineVariants}
-      className="block"
-    >
-      <GlassText duration={6.5}>
-        Group of Companies
-      </GlassText>
-    </motion.span>
-  </span>
-</h2>
+          <h2 className="font-primary text-[22px] leading-none font-normal tracking-[-0.03em] whitespace-nowrap sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]">
+            <span className="block overflow-hidden pb-[0.08em]">
+              <motion.span variants={lineVariants} className="block">
+                <GlassText duration={6.5}>Group of Companies</GlassText>
+              </motion.span>
+            </span>
+          </h2>
 
           {/* accent */}
           <motion.span
@@ -295,28 +262,22 @@ export default function GroupOfCompanies() {
         </motion.div>
 
         {/* ===================== LOGOS ===================== */}
-<motion.div
-  variants={headingVariants}
-  initial={reduceMotion ? false : 'hidden'}
-  whileInView="visible"
-  viewport={{
-    once: true,
-    amount: 0.25,
-  }}
-  className="
-    mt-10 flex w-fit items-center justify-center
-    gap-2
-    sm:mt-14 sm:gap-4
-    lg:mt-16
-  "
->
-  <LogoCard company={companies[0]} />
+        <motion.div
+          variants={headingVariants}
+          initial={reduceMotion ? false : 'hidden'}
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.25,
+          }}
+          className="mt-10 flex w-fit items-center justify-center gap-2 sm:mt-14 sm:gap-4 lg:mt-16"
+        >
+          <LogoCard company={companies[0]} />
 
-  <Connector reduceMotion={reduceMotion} />
+          <Connector reduceMotion={reduceMotion} />
 
-  <LogoCard company={companies[1]} />
-</motion.div>
-
+          <LogoCard company={companies[1]} />
+        </motion.div>
       </div>
     </section>
   );

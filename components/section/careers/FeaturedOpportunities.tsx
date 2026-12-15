@@ -1,4 +1,4 @@
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 import type { FeaturedItem } from '@/data/careers';
 
 type Props = { heading: string; items: FeaturedItem[] };

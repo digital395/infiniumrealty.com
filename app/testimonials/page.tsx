@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import PageBanner from '@/components/common/PageBanner';
-import StorySection from '@/components/common/StorySection';
+import PageBanner from '@/components/commons/PageBanner';
+import StorySection from '@/components/commons/StorySection';
 import MasonryGallery from '@/components/section/testimonials/MasonryGallery';
 import TestimonialsSection from '@/components/section/testimonials/TestimonialsSection';
-import EnquirySection from '@/components/common/EnquirySection';
+import EnquirySection from '@/components/commons/EnquirySection';
 import { pageContent as c } from '@/data/testimonials';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero3';
+import Hero from '@/components/common/innerhero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 // export const metadata: Metadata = {

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 import type { TeamMember } from '@/data/leadership';
 
 export default function TeamMemberCard({

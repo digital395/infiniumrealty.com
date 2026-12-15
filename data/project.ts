@@ -267,9 +267,9 @@ export const projects: Project[] = [
       eyebrow: 'THE HOMES',
       title: 'Villas and apartments,\nside by side.',
       imageAlt: 'Infinium Harmony villas and apartments',
-      image: '/images/project/harmony/configuration/building.webp',
-      sketch: '/images/project/harmony/configuration/building.webp',
-      homes: [
+     image: '/images/project/harmony/configuration/building.webp',
+      sketch: '/images/project/harmony/configuration/building-lines.svg',
+     homes: [
         { type: '3 BHK · Executive Villa', area: '2,316 sq.ft.', price: '2.37 Crs' },
         { type: '3 BHK · Signature Villa', area: '2,681 sq.ft.', price: '3.12 Crs' },
         { type: '4 BHK · Signature Villa', area: '3,716 sq.ft.', price: '4.33 Crs' },
@@ -979,9 +979,9 @@ gallery: {
     homes: {
       eyebrow: 'THE HOMES',
       title: 'A home, considered.',
-      image: '/images/project/altitude/configuration/building.png',
-      sketch: '/images/project/altitude/configuration/building.png',
-      imageAlt: 'Infinium Altitude residences',
+     image: '/images/project/altitude/configuration/building.webp',
+      sketch: '/images/project/altitude/configuration/building-lines.svg',
+     imageAlt: 'Infinium Altitude residences',
       homes: [
         { type: '2 BHK · Executive', area: '1,377 sq.ft.', price: 'Rs.1.07 Crs Onwards*' },
         { type: '3 BHK · Executive', area: '2,137 sq.ft.', price: 'Rs.1.5 Cr Onwards*' },
@@ -2336,8 +2336,8 @@ gallery: {
     homes: {
       eyebrow: 'THE HOMES',
       title: 'Sixteen villas.\nSixteen families.',
-      image: '/images/project/central16/configuration/building.webp',
-      sketch: '/images/project/central16/configuration/building.webp',
+     image: '/images/project/central16/configuration/building.webp',
+      sketch: '/images/project/central16/configuration/building-lines.svg',
       imageAlt: 'Infinium Central 16 villas',
       homes: [
         {
@@ -3006,8 +3006,8 @@ gallery: {
       eyebrow: 'THE HOMES',
       title: 'Spacious, by design.',
       image: '/images/project/crimson/configuration/building.webp',
-      sketch: '/images/project/crimson/configuration/building.webp',
-      imageAlt: 'Infinium Crimson Crest apartments',
+      sketch: '/images/project/crimson/configuration/building-lines.svg',
+     imageAlt: 'Infinium Crimson Crest apartments',
       homes: [
         { type: '2 BHK · Apartment', area: '1,225 sq.ft.', soldOut: true },
         { type: '3 BHK · Apartment', area: '1,520 sq.ft.', soldOut: true },
@@ -3895,8 +3895,8 @@ gallery: {
       eyebrow: 'THE HOMES',
       title: 'Efficiently planned.',
       image: '/images/project/sky9/configuration/building.webp',
-      sketch: '/images/project/sky9/configuration/building.webp',
-      imageAlt: 'Infinium Sky 9 apartments',
+      sketch: '/images/project/sky9/configuration/building-lines.svg',
+    imageAlt: 'Infinium Sky 9 apartments',
       homes: [
         { type: '2 BHK · Apartment', area: '827 to 1,105 sq.ft.', soldOut: true },
         { type: '3 BHK · Apartment', area: '1,375 sq.ft.', soldOut: true },

@@ -123,72 +123,67 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
       {/* =========================================================
           CONTENT
       ========================================================= */}
-      <div
-        className="relative z-10 flex h-full flex-col justify-center px-6 md:px-14"
-        style={{
-          opacity: Math.max(0, 1 - scrollY / 600),
-        }}
+   {/* =========================================================
+    CONTENT
+========================================================= */}
+<div
+  className="relative z-10 flex h-full flex-col justify-start px-6 pt-[18vh] md:justify-center md:px-14 md:pt-0"
+  style={{
+    opacity: Math.max(0, 1 - scrollY / 600),
+  }}
+>
+  <div className="max-w-3xl">
+    {/* Eyebrow */}
+    {hero.eyebrow && (
+      <p
+        className={`mb-3 text-[10px] font-bold uppercase tracking-[0.35em] text-brand-gold md:mb-4 md:text-xs ${reveal(
+          250,
+        )}`}
       >
-        <div className="max-w-3xl">
-          {/* Eyebrow */}
-          {hero.eyebrow && (
-            <p
-              className={`mb-4 text-[10px] font-bold uppercase tracking-[0.35em] text-brand-gold md:text-xs ${reveal(
-                250,
-              )}`}
-            >
-              {hero.eyebrow}
-            </p>
-          )}
+        {hero.eyebrow}
+      </p>
+    )}
 
-          {/* Main heading */}
-          {hero.title && (
-            <h1
-              className={`max-w-[850px] whitespace-pre-line text-5xl font-light leading-[0.96] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[82px] ${reveal(
-                450,
-              )}`}
-            >
-              {hero.title}
-            </h1>
-          )}
+    {/* Main heading */}
+    {hero.title && (
+      <h1
+        className={`max-w-[850px] whitespace-pre-line text-5xl font-light leading-[0.96] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl lg:text-[82px] ${reveal(
+          450,
+        )}`}
+      >
+        {hero.title}
+      </h1>
+    )}
 
-          {/* Supporting information */}
-          {(hero.location ) && (
-            <div
-              className={`mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 ${reveal(
-                650,
-              )}`}
-            >
-              {hero.location && (
-                <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/75 md:text-[10px]">
-                  {hero.location}
-                </span>
-              )}
-
-             
-            </div>
-          )}
-
-          {/* CTA */}
-          <div
-            className={`mt-9 flex flex-wrap gap-3 ${reveal(850)}`}
-          >
-            <a
-              href="#enquire"
-              className="group relative overflow-hidden rounded-full bg-brand-gold px-7 py-3.5 text-sm font-semibold text-brand-navy transition-all duration-300 hover:scale-[1.03] hover:bg-brand-gold/90"
-            >
-              <span className="relative z-10">Book a Site Visit</span>
-
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 -translate-x-full bg-white/25 transition-transform duration-700 group-hover:translate-x-full"
-              />
-            </a>
-
-          
-          </div>
-        </div>
+    {/* Supporting information */}
+    {hero.location && (
+      <div
+        className={`mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-6 ${reveal(
+          650,
+        )}`}
+      >
+        <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/75 md:text-[10px]">
+          {hero.location}
+        </span>
       </div>
+    )}
+
+    {/* CTA */}
+    <div className={`mt-6 flex flex-wrap gap-3 md:mt-9 ${reveal(850)}`}>
+      <a
+        href="#enquire"
+        className="group relative overflow-hidden rounded-full bg-brand-gold px-7 py-3.5 text-sm font-semibold text-brand-navy transition-all duration-300 hover:scale-[1.03] hover:bg-brand-gold/90"
+      >
+        <span className="relative z-10">Book a Site Visit</span>
+
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 -translate-x-full bg-white/25 transition-transform duration-700 group-hover:translate-x-full"
+        />
+      </a>
+    </div>
+  </div>
+</div>
 
       {/* =========================================================
           STATS BAR

@@ -1,4 +1,4 @@
-import PlaceholderImage from '@/components/common/PlaceholderImage';
+import PlaceholderImage from '@/components/commons/PlaceholderImage';
 import type { Value } from '@/data/leadership';
 
 type Props = { label: string; statement: string; values: Value[] };

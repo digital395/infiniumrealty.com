@@ -1,13 +1,8 @@
 export const projectOverviewData = {
   hero: {
     title: 'Our Projects',
-
-    backgroundImage: '/images/common/hero.jpg',
-    mobileBackgroundImage: '/images/common/hero.jpg',
-
     homeLabel: 'Home',
     homeHref: '/',
-
     breadcrumbs: [
       {
         label: 'Projects',

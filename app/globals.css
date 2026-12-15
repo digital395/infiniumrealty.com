@@ -14,8 +14,7 @@
 
   /* Typography */
   --font-einer: 'Einer Grotesk', sans-serif;
-    --font-top-luxury: 'Top Luxury', sans-serif;
-
+  --font-top-luxury: 'Top Luxury', sans-serif;
 }
 
 @theme inline {
@@ -28,8 +27,7 @@
 
   /* Tailwind font-primary */
   --font-primary: var(--font-einer);
-    --font-top-luxury: 'Top Luxury', sans-serif;
-
+  --font-top-luxury: 'Top Luxury', sans-serif;
 
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
@@ -145,24 +143,20 @@ body {
 }
 
 .property-hero__building {
-  animation: buildingRise 1.5s cubic-bezier(0.22, 1, 0.36, 1)
-    both;
+  animation: buildingRise 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .property-hero__arc {
   transform-origin: center;
-  animation: propertyArcReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1)
-    0.15s both;
+  animation: propertyArcReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 .property-hero__content {
-  animation: propertyContentReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1)
-    0.35s both;
+  animation: propertyContentReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 
 .property-hero__location {
-  animation: propertyLocationReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1)
-    0.65s both;
+  animation: propertyLocationReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -312,7 +306,12 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
   transform: translate3d(-120%, 0, 0);
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }

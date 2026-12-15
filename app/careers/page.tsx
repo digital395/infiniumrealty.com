@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
-import PageBanner from '@/components/common/PageBanner';
-import PageIntro from '@/components/common/PageIntro';
-import EnquirySection from '@/components/common/EnquirySection';
-import LeadForm from '@/components/common/LeadForm';
+import PageBanner from '@/components/commons/PageBanner';
+import PageIntro from '@/components/commons/PageIntro';
+import EnquirySection from '@/components/commons/EnquirySection';
+import LeadForm from '@/components/commons/LeadForm';
 import JobsSection from '@/components/section/careers/JobsSection';
 import FeaturedOpportunities from '@/components/section/careers/FeaturedOpportunities';
 import GrowWithUs from '@/components/section/careers/GrowWithUs';
 import { careersContent as c } from '@/data/careers';
 import { getJobs } from '@/lib/jobs';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero3';
+import Hero from '@/components/common/innerhero';
 
 // Re-fetch jobs at most every 30 minutes, so visitors never trigger a lookup
 // export const revalidate = 1800;
