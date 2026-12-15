@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Hairline.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Bold.woff2') format('truetype');
   font-weight: 100;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-HairlineItalic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-HairlineItalic.woff2') format('truetype');
   font-weight: 100;
   font-style: italic;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-ExtraLight.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-ExtraLight.woff2') format('truetype');
   font-weight: 200;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-ExtraLightItalic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-ExtraLightItalic.woff2') format('truetype');
   font-weight: 200;
   font-style: italic;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Thin.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Thin.woff2') format('truetype');
   font-weight: 250;
   font-style: normal;
   font-display: swap;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-ThinItalic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-ThinItalic.woff2') format('truetype');
   font-weight: 250;
   font-style: italic;
   font-display: swap;
@@ -48,7 +48,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Light.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Light.woff2') format('truetype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -56,7 +56,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-LightItalic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-LightItalic.woff2') format('truetype');
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -64,7 +64,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Regular.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Regular.woff2') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -72,7 +72,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Italic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Italic.woff2') format('truetype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -80,7 +80,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Book.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Book.woff2') format('truetype');
   font-weight: 450;
   font-style: normal;
   font-display: swap;
@@ -88,7 +88,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-BookItalic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-BookItalic.woff2') format('truetype');
   font-weight: 450;
   font-style: italic;
   font-display: swap;
@@ -96,7 +96,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Bold.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Bold.woff2') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -104,7 +104,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-BoldItalic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-BoldItalic.woff2') format('truetype');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -112,7 +112,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-Heavy.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-Heavy.woff2') format('truetype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -120,7 +120,7 @@
 
 @font-face {
   font-family: 'Einer Grotesk';
-  src: url('/font/EinerGrotesk-HeavyItalic.ttf') format('truetype');
+  src: url('/font/EinerGrotesk-HeavyItalic.woff2') format('truetype');
   font-weight: 900;
   font-style: italic;
   font-display: swap;
@@ -128,7 +128,7 @@
 
 @font-face {
   font-family: 'Top Luxury';
-  src: url('/font/top-luxury.ttf') format('truetype');
+  src: url('/font/top-luxury.woff2') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
