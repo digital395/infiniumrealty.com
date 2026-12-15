@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-// import PageBanner from '@/components/common/PageBanner';
 import StorySection from '@/components/commons/StorySection';
 import EnquirySection from '@/components/commons/EnquirySection';
 import LeadForm from '@/components/commons/LeadForm';

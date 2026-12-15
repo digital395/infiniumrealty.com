@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import PageBanner from '@/components/commons/PageBanner';
 import StorySection from '@/components/commons/StorySection';
 import MasonryGallery from '@/components/section/testimonials/MasonryGallery';
 import TestimonialsSection from '@/components/section/testimonials/TestimonialsSection';

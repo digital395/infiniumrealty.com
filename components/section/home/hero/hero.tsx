@@ -1,6 +1,16 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent as ReactMouseEvent,
+  type TouchEvent as ReactTouchEvent,
+} from 'react';
 import PropertyHeroSlide, { type PropertySlideData } from './property';
 
 type HeroSlide =
@@ -21,10 +31,90 @@ type HeroCarouselProps = {
   interval?: number;
 };
 
-export default function HeroCarousel({
-  slides,
-  interval = 5000,
-}: HeroCarouselProps) {
+/*
+ * ============================================================
+ * DESKTOP DETECTION
+ *
+ * useSyncExternalStore reads the media query synchronously, so there is no
+ * extra effect + re-render pass after mount (previously: mount as "mobile",
+ * then effect flips to desktop, then everything re-renders again).
+ * ============================================================
+ */
+
+let desktopMql: MediaQueryList | undefined;
+const getMql = () => (desktopMql ??= window.matchMedia('(min-width: 1024px)'));
+const subscribeDesktop = (notify: () => void) => {
+  const mql = getMql();
+  mql.addEventListener('change', notify);
+  return () => mql.removeEventListener('change', notify);
+};
+const useIsDesktop = () =>
+  useSyncExternalStore(
+    subscribeDesktop,
+    () => getMql().matches,
+    () => false,
+  );
+
+/* Stable key for the indicator dots (computed once per slide list) */
+function slideKey(slide: HeroSlide): string {
+  if (slide.type === 'video') return `video-${slide.src}`;
+  if (slide.type === 'banner') {
+    return `banner-${slide.desktopSrc || ''}-${slide.mobileSrc || ''}`;
+  }
+  return `property-${slide.buildingImage}`;
+}
+
+/* The image URL the browser will actually show for a banner at this breakpoint */
+function bannerSrc(
+  slide: Extract<HeroSlide, { type: 'banner' }>,
+  desktop: boolean,
+): string | undefined {
+  return desktop
+    ? slide.desktopSrc || slide.mobileSrc
+    : slide.mobileSrc || slide.desktopSrc;
+}
+
+/*
+ * ============================================================
+ * BOTTOM INDICATORS
+ * Clickable on desktop + phone.
+ * Memoised: only re-renders when the active slide changes.
+ * ============================================================
+ */
+
+const Dots = memo(function Dots({
+  keys,
+  active,
+  onSelect,
+}: {
+  keys: string[];
+  active: number;
+  onSelect: (index: number) => void;
+}) {
+  return (
+    <div className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 gap-2">
+      {keys.map((key, index) => (
+        <button
+          key={key}
+          type="button"
+          onClick={(event) => {
+            // Prevent the click from being interpreted as
+            // part of a drag gesture.
+            event.stopPropagation();
+            onSelect(index);
+          }}
+          aria-label={`Go to slide ${index + 1}`}
+          aria-current={index === active}
+          className={`h-2 rounded-full transition-[width,background-color] ${
+            index === active ? 'w-8 bg-white' : 'w-2 bg-white/50'
+          }`}
+        />
+      ))}
+    </div>
+  );
+});
+
+export default function HeroCarousel({ slides, interval = 5000 }: HeroCarouselProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -34,57 +124,51 @@ export default function HeroCarousel({
   const mouseStartX = useRef<number | null>(null);
   const isDragging = useRef(false);
 
-  const [isDesktop, setIsDesktop] = useState(false);
+  // Is the hero on screen (± 300px)? Used to pause the video when scrolled away.
+  const inViewRef = useRef(true);
+
+  const isDesktop = useIsDesktop();
   const [shouldLoad, setShouldLoad] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   /*
    * ============================================================
-   * DESKTOP DETECTION
-   * ============================================================
-   */
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 1024px)');
-
-    const update = () => {
-      setIsDesktop(mediaQuery.matches);
-    };
-
-    update();
-
-    mediaQuery.addEventListener('change', update);
-
-    return () => {
-      mediaQuery.removeEventListener('change', update);
-    };
-  }, []);
-
-  /*
-   * ============================================================
    * FILTER VIDEO ON MOBILE
+   *
+   * PERF: memoised. Before, a brand-new array was created on every render and
+   * handed to <PropertyHeroSlide slides={...}>, which made that child see
+   * "new" props on every tick.
    * ============================================================
    */
 
-  const visibleSlides = isDesktop
-    ? slides
-    : slides.filter((slide) => slide.type !== 'video');
+  const visibleSlides = useMemo(
+    () => (isDesktop ? slides : slides.filter((slide) => slide.type !== 'video')),
+    [isDesktop, slides],
+  );
+
+  const slideCount = visibleSlides.length;
+  const slideKeys = useMemo(() => visibleSlides.map(slideKey), [visibleSlides]);
 
   /*
    * ============================================================
    * KEEP ACTIVE INDEX VALID
+   *
+   * `safeIndex` is used for rendering, so there is never a frame where the
+   * index is out of range (which used to render nothing for one frame).
    * ============================================================
    */
 
+  const safeIndex = activeIndex >= slideCount ? 0 : activeIndex;
+
   useEffect(() => {
-    if (activeIndex >= visibleSlides.length) {
+    if (activeIndex >= slideCount) {
       setActiveIndex(0);
     }
-  }, [activeIndex, visibleSlides.length]);
+  }, [activeIndex, slideCount]);
 
   /*
    * ============================================================
-   * LOAD HERO WHEN NEAR VIEWPORT
+   * LOAD HERO WHEN NEAR VIEWPORT (+ pause video when it leaves the screen)
    * ============================================================
    */
 
@@ -100,9 +184,20 @@ export default function HeroCarousel({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+
         if (entry.isIntersecting) {
           setShouldLoad(true);
-          observer.disconnect();
+        }
+
+        // PERF: don't decode/play video nobody can see
+        const video = videoRef.current;
+        if (video) {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
         }
       },
       {
@@ -123,7 +218,8 @@ export default function HeroCarousel({
    * ============================================================
    */
 
-  const activeSlide = visibleSlides[activeIndex];
+  const activeSlide = visibleSlides[safeIndex];
+  const activeType = activeSlide?.type;
 
   /*
    * ============================================================
@@ -134,7 +230,7 @@ export default function HeroCarousel({
   useEffect(() => {
     if (!shouldLoad || !isDesktop) return;
 
-    if (activeSlide?.type !== 'video') {
+    if (activeType !== 'video') {
       return;
     }
 
@@ -144,7 +240,11 @@ export default function HeroCarousel({
 
     const playVideo = async () => {
       try {
-        await video.play();
+        if (inViewRef.current) {
+          await video.play();
+        } else {
+          video.pause();
+        }
       } catch {
         // Autoplay may be blocked by the browser.
       }
@@ -155,7 +255,33 @@ export default function HeroCarousel({
     return () => {
       video.pause();
     };
-  }, [activeIndex, shouldLoad, isDesktop, activeSlide?.type]);
+  }, [safeIndex, shouldLoad, isDesktop, activeType]);
+
+  /*
+   * ============================================================
+   * PRELOAD THE NEXT BANNER
+   *
+   * Only the active slide is mounted, so previously the next image started
+   * downloading *after* the slide changed, leaving a dark/blank frame until it
+   * arrived. Warming it up in the background makes the switch instant.
+   * ============================================================
+   */
+
+  useEffect(() => {
+    if (slideCount < 2) return;
+
+    const next = visibleSlides[(safeIndex + 1) % slideCount];
+
+    if (next?.type !== 'banner') return;
+
+    const src = bannerSrc(next, isDesktop);
+
+    if (!src) return;
+
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = src;
+  }, [safeIndex, slideCount, visibleSlides, isDesktop]);
 
   /*
    * ============================================================
@@ -165,11 +291,11 @@ export default function HeroCarousel({
 
   const nextSlide = useCallback(() => {
     setActiveIndex((current) => {
-      if (visibleSlides.length === 0) return 0;
+      if (slideCount === 0) return 0;
 
-      return (current + 1) % visibleSlides.length;
+      return (current + 1) % slideCount;
     });
-  }, [visibleSlides.length]);
+  }, [slideCount]);
 
   /*
    * ============================================================
@@ -179,14 +305,11 @@ export default function HeroCarousel({
 
   const previousSlide = useCallback(() => {
     setActiveIndex((current) => {
-      if (visibleSlides.length === 0) return 0;
+      if (slideCount === 0) return 0;
 
-      return (
-        (current - 1 + visibleSlides.length) %
-        visibleSlides.length
-      );
+      return (current - 1 + slideCount) % slideCount;
     });
-  }, [visibleSlides.length]);
+  }, [slideCount]);
 
   /*
    * ============================================================
@@ -198,8 +321,8 @@ export default function HeroCarousel({
    * ============================================================
    */
 
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    if (visibleSlides.length <= 1) return;
+  const handleTouchStart = (event: ReactTouchEvent<HTMLElement>) => {
+    if (slideCount <= 1) return;
 
     const touch = event.touches[0];
 
@@ -207,12 +330,8 @@ export default function HeroCarousel({
     touchStartY.current = touch.clientY;
   };
 
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    if (
-      visibleSlides.length <= 1 ||
-      touchStartX.current === null ||
-      touchStartY.current === null
-    ) {
+  const handleTouchEnd = (event: ReactTouchEvent<HTMLElement>) => {
+    if (slideCount <= 1 || touchStartX.current === null || touchStartY.current === null) {
       return;
     }
 
@@ -251,23 +370,15 @@ export default function HeroCarousel({
    * ============================================================
    */
 
-  const handleMouseDown = (
-    event: React.MouseEvent<HTMLDivElement>,
-  ) => {
-    if (visibleSlides.length <= 1) return;
+  const handleMouseDown = (event: ReactMouseEvent<HTMLElement>) => {
+    if (slideCount <= 1) return;
 
     mouseStartX.current = event.clientX;
     isDragging.current = true;
   };
 
-  const handleMouseUp = (
-    event: React.MouseEvent<HTMLDivElement>,
-  ) => {
-    if (
-      visibleSlides.length <= 1 ||
-      mouseStartX.current === null ||
-      !isDragging.current
-    ) {
+  const handleMouseUp = (event: ReactMouseEvent<HTMLElement>) => {
+    if (slideCount <= 1 || mouseStartX.current === null || !isDragging.current) {
       return;
     }
 
@@ -310,11 +421,11 @@ export default function HeroCarousel({
    */
 
   useEffect(() => {
-    if (!shouldLoad || visibleSlides.length <= 1) {
+    if (!shouldLoad || slideCount <= 1) {
       return;
     }
 
-    if (activeSlide?.type === 'video') {
+    if (activeType === 'video') {
       return;
     }
 
@@ -325,14 +436,7 @@ export default function HeroCarousel({
     return () => {
       window.clearTimeout(timer);
     };
-  }, [
-    shouldLoad,
-    activeIndex,
-    interval,
-    nextSlide,
-    visibleSlides.length,
-    activeSlide?.type,
-  ]);
+  }, [shouldLoad, safeIndex, interval, nextSlide, slideCount, activeType]);
 
   /*
    * ============================================================
@@ -340,7 +444,7 @@ export default function HeroCarousel({
    * ============================================================
    */
 
-  if (!visibleSlides.length || !activeSlide) {
+  if (!slideCount || !activeSlide) {
     return null;
   }
 
@@ -352,33 +456,33 @@ export default function HeroCarousel({
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseLeave}
-      className="relative isolate mx-auto aspect-[400/767] w-full overflow-hidden bg-black lg:aspect-[1520/750]"
+      // touch-pan-y: tells the browser horizontal swipes belong to us, so it never
+      // cancels the touch mid-swipe (which made swipes feel unreliable).
+      className="relative isolate mx-auto aspect-400/767 w-full touch-pan-y overflow-hidden bg-black lg:aspect-1520/750"
     >
       {/* ========================================================
           VIDEO
           Desktop ONLY
           ======================================================== */}
 
-      {isDesktop &&
-        shouldLoad &&
-        activeSlide.type === 'video' && (
-          <video
-            ref={videoRef}
-            key={activeSlide.src}
-            className="absolute inset-0 h-full w-full object-cover"
-            muted
-            autoPlay
-            loop
-            playsInline
-            preload="metadata"
-            controls={false}
-            disablePictureInPicture
-            controlsList="nodownload nofullscreen noremoteplayback"
-            aria-hidden="true"
-          >
-            <source src={activeSlide.src} type="video/mp4" />
-          </video>
-        )}
+      {isDesktop && shouldLoad && activeSlide.type === 'video' && (
+        <video
+          ref={videoRef}
+          key={activeSlide.src}
+          className="absolute inset-0 h-full w-full object-cover"
+          muted
+          autoPlay
+          loop
+          playsInline
+          preload="metadata"
+          controls={false}
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
+          aria-hidden="true"
+        >
+          <source src={activeSlide.src} type="video/mp4" />
+        </video>
+      )}
 
       {/* ========================================================
           BANNER
@@ -388,23 +492,24 @@ export default function HeroCarousel({
       {activeSlide.type === 'banner' && (
         <picture className="absolute inset-0 block h-full w-full">
           {activeSlide.mobileSrc && (
-            <source
-              media="(max-width: 1023px)"
-              srcSet={activeSlide.mobileSrc}
-            />
+            <source media="(max-width: 1023px)" srcSet={activeSlide.mobileSrc} />
           )}
 
           {activeSlide.desktopSrc && (
-            <source
-              media="(min-width: 1024px)"
-              srcSet={activeSlide.desktopSrc}
-            />
+            <source media="(min-width: 1024px)" srcSet={activeSlide.desktopSrc} />
           )}
 
           {(activeSlide.mobileSrc || activeSlide.desktopSrc) && (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={activeSlide.mobileSrc || activeSlide.desktopSrc}
               alt={activeSlide.alt || ''}
+              // The first slide is the LCP image: fetch it first. Later slides are
+              // already warmed by the preload effect above.
+              fetchPriority={safeIndex === 0 ? 'high' : 'auto'}
+              decoding="async"
+              // stops the browser's native image-drag from fighting the swipe/drag
+              draggable={false}
               className="h-full w-full object-cover"
             />
           )}
@@ -416,11 +521,7 @@ export default function HeroCarousel({
           ======================================================== */}
 
       {activeSlide.type === 'property' && (
-        <PropertyHeroSlide
-          slides={visibleSlides}
-          active={activeIndex}
-          slideMs={interval}
-        />
+        <PropertyHeroSlide slides={visibleSlides} active={safeIndex} slideMs={interval} />
       )}
 
       {/* ========================================================
@@ -431,44 +532,9 @@ export default function HeroCarousel({
 
       {/* ========================================================
           BOTTOM INDICATORS
-          Clickable on desktop + phone
           ======================================================== */}
 
-      {visibleSlides.length > 1 && (
-        <div className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 gap-2">
-          {visibleSlides.map((slide, index) => {
-            let key: string;
-
-            if (slide.type === 'video') {
-              key = `video-${slide.src}`;
-            } else if (slide.type === 'banner') {
-              key = `banner-${slide.desktopSrc || ''}-${slide.mobileSrc || ''}`;
-            } else {
-              key = `property-${slide.buildingImage}`;
-            }
-
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={(event) => {
-                  // Prevent the click from being interpreted as
-                  // part of a drag gesture.
-                  event.stopPropagation();
-                  setActiveIndex(index);
-                }}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={index === activeIndex}
-                className={`h-2 rounded-full transition-all ${
-                  index === activeIndex
-                    ? 'w-8 bg-white'
-                    : 'w-2 bg-white/50'
-                }`}
-              />
-            );
-          })}
-        </div>
-      )}
+      {slideCount > 1 && <Dots keys={slideKeys} active={safeIndex} onSelect={setActiveIndex} />}
     </section>
   );
 }

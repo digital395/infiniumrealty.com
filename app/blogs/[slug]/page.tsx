@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import PageBanner from '@/components/commons/PageBanner';
 import EnquirySection from '@/components/commons/EnquirySection';
 import LeadForm from '@/components/commons/LeadForm';
 import ArticleBody from '@/components/section/blogs/ArticleBody';
