@@ -173,7 +173,7 @@ export default function ProjectNeighbourhood({
     <section className="relative w-full overflow-hidden bg-white px-6 py-16 text-[#071a38] md:px-12 md:py-24 lg:px-11.5 lg:py-20.5">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -right-40 h-1054w-105nded-full bg-[#bd8b55]/8-[110px]"
+        className="h-1054w-105nded-full bg-[#bd8b55]/8-[110px] pointer-events-none absolute -top-40 -right-40"
       />
 
       <div className="relative mx-auto flex w-full max-w-380 flex-col">
