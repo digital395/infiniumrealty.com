@@ -37,7 +37,10 @@ export const awardsContent = {
       'At Infinium, thoughtful design and a customer-centric approach come together to create homes that enrich lifestyles.',
       'From natural light and ventilation to greenery and open space, we believe every detail can make daily life more meaningful.',
     ],
-    image: { src: '/images/testimonials/story.jpg', alt: 'Happy family at home' },
+    image: {
+      src: '/images/awards/Aspirational living.webp',
+      alt: 'Aspirational living',
+    },
   },
   awards: [
     {
