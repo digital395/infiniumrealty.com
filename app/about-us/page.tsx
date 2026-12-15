@@ -1,4 +1,4 @@
-import Hero from '@/components/common/innerhero';
+import Hero from '@/components/common/InnerHero/hero';
 import OurVision from '@/components/section/about/vision';
 import ContactSection from '@/components/common/cta';
 import OurStory from '@/components/section/about/about/story';

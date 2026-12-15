@@ -12,7 +12,7 @@ import {
   getRelatedPosts,
 } from '@/data/blogs';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/innerhero';
+import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 

@@ -6,7 +6,7 @@ import Nridocuments from '@/components/section/nri/document';
 import Nriprocess from '@/components/section/nri/process';
 import Nriwhy from '@/components/section/nri/why';
 import NriIntro from '@/components/section/nri/intro';
-import Hero from '@/components/common/innerhero';
+import Hero from '@/components/common/InnerHero/hero';
 
 export default function ProjectsPage() {
   const { hero, contact } = nriData;
