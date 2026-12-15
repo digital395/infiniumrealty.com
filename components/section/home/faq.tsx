@@ -399,7 +399,7 @@ export default function FaqSection({
   const stageRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#292566] text-white">
+    <section className="relative isolate overflow-hidden bg-brand-navy text-white">
       {/* ---------------------------------------------------------- */}
       {/* BACKGROUND                                                  */}
       {/* ---------------------------------------------------------- */}
