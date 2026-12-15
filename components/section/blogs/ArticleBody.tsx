@@ -15,7 +15,7 @@ export default function ArticleBody({ post }: { post: BlogPost }) {
             {post.date && <time dateTime={post.isoDate}>{post.date}</time>}
             <span>By {post.author}</span>
           </div>
-          <h1 className="mt-5 font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
+          <h1 className="mt-5 text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
             {post.title}
           </h1>
         </header>
@@ -42,7 +42,7 @@ export default function ArticleBody({ post }: { post: BlogPost }) {
           {post.sections.map((section, i) => (
             <section key={i} className="mt-10">
               {section.heading && (
-                <h2 className="font-serif text-2xl leading-snug text-[#1b2150] sm:text-3xl">
+                <h2 className="text-2xl leading-snug text-[#1b2150] sm:text-3xl">
                   {section.heading}
                 </h2>
               )}

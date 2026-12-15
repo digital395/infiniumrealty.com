@@ -12,7 +12,7 @@ export default function ContactFaq() {
           <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">
             {label}
           </p>
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl">
+          <h2 className="mt-4 text-3xl leading-tight text-[#1b2150] sm:text-4xl">
             {heading}
           </h2>
         </div>
@@ -24,7 +24,7 @@ export default function ContactFaq() {
               open={i === 0}
               className="group border-b border-[#1b2150]/20 py-5"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-[#1b2150] sm:text-xl [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg text-[#1b2150] sm:text-xl [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <ChevronDown
                   className="h-5 w-5 shrink-0 text-[#b9825a] transition-transform duration-300 group-open:rotate-180"

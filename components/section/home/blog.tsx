@@ -243,7 +243,7 @@ export default function BlogSection() {
 
                 {/* Content */}
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="font-serif text-[18px] leading-[1.35] font-medium tracking-[-0.2px] text-[#49382d] transition-colors duration-300 group-hover:text-[#b5824c] sm:text-[19px] lg:text-[20px]">
+                  <h3 className="text-[18px] leading-[1.35] font-medium tracking-[-0.2px] text-[#49382d] transition-colors duration-300 group-hover:text-[#b5824c] sm:text-[19px] lg:text-[20px]">
                     {post.title}
                   </h3>
 

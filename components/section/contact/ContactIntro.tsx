@@ -10,7 +10,7 @@ export default function ContactIntro() {
           {label}
         </p>
 
-        <h2 className="mt-6 font-sans text-3xl leading-tight font-medium tracking-wide text-[#1b2150] sm:text-4xl md:text-5xl">
+        <h2 className="mt-6 text-3xl leading-tight font-medium tracking-wide text-[#1b2150] sm:text-4xl md:text-5xl">
           {heading.map((line) => (
             <span key={line} className="block">
               {line}

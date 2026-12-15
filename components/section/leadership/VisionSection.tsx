@@ -9,7 +9,7 @@ export default function VisionSection({ label, statement, values }: Props) {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-[1fr_3fr] lg:gap-10">
           <h2 className="tracking-widest text-[#1b2150] uppercase">{label}</h2>
-          <p className="font-serif text-2xl leading-snug text-[#1b2150] sm:text-3xl lg:text-4xl">
+          <p className="text-2xl leading-snug text-[#1b2150] sm:text-3xl lg:text-4xl">
             {statement}
           </p>
         </div>
@@ -31,7 +31,7 @@ export default function VisionSection({ label, statement, values }: Props) {
                 <span className="text-[11px] tracking-widest text-[#b9825a]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-3 font-serif text-2xl text-[#1b2150]">{v.title}</h3>
+                <h3 className="mt-3 text-2xl text-[#1b2150]">{v.title}</h3>
                 <p className="mt-2 text-sm text-neutral-500">{v.description}</p>
               </div>
             </li>

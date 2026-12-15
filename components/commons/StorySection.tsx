@@ -15,7 +15,7 @@ export default function StorySection({ label, heading, subheading, paragraphs, i
         <p className="mb-2 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" /> {label}
         </p>
-        <h2 className="font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
+        <h2 className="text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
           {heading.map((l) => (
             <span key={l} className="block">
               {l}

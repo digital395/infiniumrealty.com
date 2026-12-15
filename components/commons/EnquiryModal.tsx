@@ -60,7 +60,7 @@ export default function EnquiryModalProvider({ children }: { children: ReactNode
 
             <h2
               id="enquiry-modal-title"
-              className="pr-10 font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl"
+              className="pr-10 text-3xl leading-tight text-[#1b2150] sm:text-4xl"
             >
               {enquiryContent.heading}
             </h2>

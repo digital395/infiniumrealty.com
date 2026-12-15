@@ -29,7 +29,7 @@ export default function BlogCard({ post }: Props) {
             <CardItem
               as="h3"
               translateZ={30}
-              className="line-clamp-3 w-full font-serif text-xl leading-snug text-[#1b2150]"
+              className="line-clamp-3 w-full text-xl leading-snug text-[#1b2150]"
             >
               {post.title}
             </CardItem>

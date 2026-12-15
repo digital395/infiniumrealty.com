@@ -1,17 +1,5 @@
 'use client';
 
-/* ------------------------------------------------------------------ */
-/*  components/section/project/details/gallery.tsx                     */
-/*                                                                     */
-/*  "THE ARCH GALLERY"                                                 */
-/*  Editorial index of oversized category names on the left, an arched */
-/*  "window" stage on the right (same arch language as the hero), arch */
-/*  thumbnails, a month timeline for actual site images, auto-advance  */
-/*  with a gold progress line and a full-screen viewer.                */
-/*                                                                     */
-/*  Brand tokens only: brand-navy, brand-gold, font-top-luxury.        */
-/* ------------------------------------------------------------------ */
-
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GalleryData, GalleryImage } from '@/data/project';

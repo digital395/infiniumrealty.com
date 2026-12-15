@@ -40,7 +40,7 @@ export default function TeamMemberCard({
         </div>
       </div>
 
-      <h3 className="mt-6 font-serif text-2xl leading-tight text-[#1b2150]">{name}</h3>
+      <h3 className="mt-6 text-2xl leading-tight text-[#1b2150]">{name}</h3>
       <p className="mt-2 text-[10px] font-medium tracking-[0.2em] text-[#b9825a] uppercase">
         {role}
       </p>
@@ -95,7 +95,7 @@ export default function TeamMemberCard({
               </p>
               <h3
                 id={titleId}
-                className="mt-2 font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl"
+                className="mt-2 text-3xl leading-tight text-[#1b2150] sm:text-4xl"
               >
                 {name}
               </h3>
@@ -104,7 +104,7 @@ export default function TeamMemberCard({
                 <ul className="mt-6 flex flex-wrap gap-3">
                   {highlights.map((h) => (
                     <li key={h.label} className="border border-[#1b2150]/15 px-4 py-2.5">
-                      <span className="block font-serif text-xl text-[#b9825a]">{h.value}</span>
+                      <span className="block text-xl text-[#b9825a]">{h.value}</span>
                       <span className="block text-[10px] tracking-wider text-neutral-600 uppercase">
                         {h.label}
                       </span>

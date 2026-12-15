@@ -40,7 +40,7 @@ export default function AwardCard({ title, description, image, logoTop, logoBott
         {logoTop && <Logo {...logoTop} />}
 
         <div>
-          <h3 className="font-serif text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">
+          <h3 className="text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">
             {title}
           </h3>
           {description && (

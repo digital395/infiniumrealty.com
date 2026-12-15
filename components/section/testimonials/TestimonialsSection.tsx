@@ -47,7 +47,7 @@ export default function TestimonialsSection({
           {label}
         </p>
 
-        <h2 className="font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
+        <h2 className="text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
           {heading.map((line, index) => (
             <span key={index} className="block">
               {line}

@@ -12,7 +12,7 @@ export default function OfficeMap() {
           <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">
             {label}
           </p>
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl">
+          <h2 className="mt-4 text-3xl leading-tight text-[#1b2150] sm:text-4xl">
             {heading}
           </h2>
 

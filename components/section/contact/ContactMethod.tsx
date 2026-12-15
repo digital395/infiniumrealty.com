@@ -22,7 +22,7 @@ function MethodCard({ m }: { m: ContactMethod }) {
     return (
       <div className={shell}>
         <Badge icon={m.icon} />
-        <h3 className="mt-5 font-serif text-xl text-[#1b2150]">{m.title}</h3>
+        <h3 className="mt-5 text-xl text-[#1b2150]">{m.title}</h3>
 
         <ul className="mt-3">
           {m.links.map((l) => (

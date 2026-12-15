@@ -11,7 +11,7 @@ export default function PageBanner({ title, breadcrumbs, image }: Props) {
         <div className="absolute inset-0 bg-white/50" />
       </div>
       <div className="mx-auto flex min-h-[220px] max-w-7xl flex-col items-center justify-center gap-3 px-4 py-16 text-center sm:min-h-[300px] md:py-24">
-        <h1 className="font-serif text-4xl text-[#1b2150] sm:text-5xl md:text-6xl">{title}</h1>
+        <h1 className="text-4xl text-[#1b2150] sm:text-5xl md:text-6xl">{title}</h1>
         <Breadcrumbs items={breadcrumbs} />
       </div>
     </section>

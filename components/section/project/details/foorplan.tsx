@@ -1,18 +1,5 @@
 'use client';
 
-/* ------------------------------------------------------------------ */
-/*  components/section/project/details/floor-plans.tsx                 */
-/*                                                                     */
-/*  "THE DRAWING SET"                                                  */
-/*  Plans are real drawing sheets, fanned on a circular arc (same arc  */
-/*  language as the hero + project carousel). Folder tabs switch the   */
-/*  category, a measuring-scale ruler scrubs through sheets, and the   */
-/*  caption is an architect's title block.                             */
-/*                                                                     */
-/*  Brand tokens only: brand-navy, brand-gold, font-top-luxury.        */
-/*  Re-uses .pj-rise and .pj-line from globals.css.                    */
-/* ------------------------------------------------------------------ */
-
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FloorPlan, FloorPlansData } from '@/data/project';
