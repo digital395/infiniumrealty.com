@@ -3,7 +3,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import EnquiryForm from '@/components/commons/LeadForm';
-import { enquiryContent } from '@/unused/site';
+import { enquiryContent } from '@/components/commons/site';
 
 const EnquiryModalContext = createContext<{ open: () => void } | null>(null);
 

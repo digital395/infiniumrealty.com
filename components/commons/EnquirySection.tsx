@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Mail, MapPin } from 'lucide-react';
-import { enquiryContent } from '@/unused/site';
+import { enquiryContent } from '@/components/commons/site';
 import EnquiryForm from './LeadForm';
 import { cn } from '@/lib/utils';
 

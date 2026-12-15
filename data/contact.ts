@@ -1,4 +1,4 @@
-import { enquiryContent, footerContent } from '../unused/site';
+import { enquiryContent, footerContent } from '@/components/commons/site';
 
 export type BreadcrumbItem = { label: string; href?: string };
 

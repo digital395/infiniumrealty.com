@@ -7,7 +7,7 @@ import ContactMethods from '@/components/section/contact/ContactMethod';
 import OfficeMap from '@/components/section/contact/OfficeMap';
 import ContactFaq from '@/components/section/contact/ContactFaq';
 import { contactContent } from '@/data/contact';
-import { enquiryContent, footerContent } from '@/unused/site';
+import { enquiryContent, footerContent } from '@/components/commons/site';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/innerhero';
 import ContactSection from '@/components/common/cta';
