@@ -11,7 +11,7 @@ import ProjectsSection from '@/components/section/home/project';
 // import Core from '@/components/section/home/core';
 import { HomeData } from '@/data/home';
 import HeroCoreTransition from '@/components/section/home/coretransition';
-import ProjectsReveal from '@/components/section/home/projectreveal';
+// import ProjectsReveal from '@/components/section/home/projectreveal';
 import FaqSection from '@/components/section/home/faq';
 import PromoOverlay from '@/components/common/promo';
 // import Hero from '@/components/common/hero2';
