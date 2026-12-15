@@ -13,8 +13,8 @@
   --border: #e5e7eb;
 
   /* Typography */
-  --font-einer: 'Einer Grotesk', sans-serif;
-  --font-top-luxury: 'Top Luxury', sans-serif;
+  --font-einer: 'Einer Grotesk';
+  --font-top-luxury: 'Top Luxury';
 }
 
 @theme inline {
@@ -27,7 +27,7 @@
 
   /* Tailwind font-primary */
   --font-primary: var(--font-einer);
-  --font-top-luxury: 'Top Luxury', sans-serif;
+  --font-top-luxury: 'Top Luxury';
 
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
@@ -39,7 +39,7 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
-  font-family: 'Einer Grotesk', sans-serif;
+  font-family: 'Einer Grotesk';
 }
 
 html {
@@ -57,7 +57,7 @@ body {
 
 /* Explicit utility */
 .font-primary {
-  font-family: 'Einer Grotesk', sans-serif;
+  font-family: 'Einer Grotesk';
 }
 
 *,

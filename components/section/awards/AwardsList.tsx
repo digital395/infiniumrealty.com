@@ -10,7 +10,7 @@ import { awardFrameSrc, type Award } from '@/data/awards';
 const PLACEHOLDER =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    "<svg xmlns='http://www.w3.org/2000/svg' width='568' height='455'><rect width='100%' height='100%' fill='#e5e5e5'/><text x='50%' y='50%' fill='#737373' font-family='sans-serif' font-size='18' text-anchor='middle'>AWARD IMAGE</text></svg>",
+    "<svg xmlns='http://www.w3.org/2000/svg' width='568' height='455'><rect width='100%' height='100%' fill='#e5e5e5'/><text x='50%' y='50%' fill='#737373' font-size='18' text-anchor='middle'>AWARD IMAGE</text></svg>",
   );
 
 export default function AwardsList({ awards }: { awards: Award[] }) {
