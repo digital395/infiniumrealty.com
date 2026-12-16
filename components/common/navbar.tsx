@@ -768,12 +768,13 @@ function MobileDrawer({
       exit="exit"
       className="fixed inset-y-0 right-0 z-120 flex h-dvh w-[90%] max-w-95 flex-col bg-[#142f59] shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:hidden"
     >
-      <div className="flex h-19 shrink-0 items-center justify-between border-b border-[#173c70]/10 bg-white px-5">
+      <div className="flex h-10 shrink-0 items-center justify-between border-b border-[#173c70]/10 bg-white px-5">
+        {' '}
         <Link
           href={navbarData.logo.href}
           aria-label={navbarData.logo.alt}
           onClick={onClose}
-          className="w-30"
+          className="w-20"
         >
           <Image
             src={navbarData.logo.src}
@@ -930,12 +931,13 @@ function NavbarInner() {
         }}
         className="border-brand-navy/10 fixed inset-x-0 top-0 z-100 border-b bg-white shadow-[0_8px_30px_rgba(23,60,112,0.08)]"
       >
-        <div className="mx-auto flex h-19 w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-17.5 lg:px-[3.2%] 2xl:h-[78.4px] 2xl:max-w-[1836.8px] min-[120rem]:h-[93.1px] min-[120rem]:max-w-[2181.2px] min-[160rem]:h-[116.9px] min-[160rem]:max-w-[2738.8px]">
+        <div className="mx-auto flex h-16 w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-15 lg:px-[3.2%] 2xl:h-[67.2px] 2xl:max-w-[1836.8px] min-[120rem]:h-[79.8px] min-[120rem]:max-w-[2181.2px] min-[160rem]:h-[99.9px] min-[160rem]:max-w-[2738.8px]">
+          {' '}
           <Link
             href={navbarData.logo.href}
             aria-label={navbarData.logo.alt}
             onClick={closeMenus}
-            className="relative z-10 flex w-32.5 shrink-0 items-center sm:w-37.5 lg:w-41.25 2xl:w-[184.8px] min-[120rem]:w-[219.5px] min-[160rem]:w-[275.6px]"
+            className="relative z-10 flex w-28 shrink-0 items-center sm:w-32 lg:w-35 2xl:w-[164px] min-[120rem]:w-[195px] min-[160rem]:w-[244px]"
           >
             {/* PERF: hover zoom is a CSS transform (was a framer-motion component) */}
             <div className="w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035] motion-reduce:transform-none">
@@ -950,7 +952,6 @@ function NavbarInner() {
               />
             </div>
           </Link>
-
           <div className="ml-auto flex items-center">
             <nav aria-label="Main navigation" className="hidden items-center lg:flex">
               <div className="flex items-center">
@@ -988,7 +989,7 @@ function NavbarInner() {
                     setOpenItem(null);
                   }
                 }}
-                className={`${menuButtonClass} hidden h-10 gap-3 bg-white/10 px-4 text-[14px] tracking-wide lg:flex 2xl:h-[44.8px] 2xl:gap-[13.4px] 2xl:px-[17.9px] 2xl:text-[15.7px] min-[120rem]:h-[53.2px] min-[120rem]:gap-4 min-[120rem]:px-[21.3px] min-[120rem]:text-[18.6px] min-[160rem]:h-[66.8px] min-[160rem]:gap-5 min-[160rem]:px-[26.7px] min-[160rem]:text-[23.4px]`}
+                className={`${menuButtonClass} hidden h-9 gap-2.5 bg-white/10 px-3.5 text-[13px] tracking-wide lg:flex 2xl:h-[40px] 2xl:gap-[12px] 2xl:px-[16px] 2xl:text-[14px] min-[120rem]:h-[47px] min-[120rem]:gap-3.5 min-[120rem]:px-[19px] min-[120rem]:text-[16.5px] min-[160rem]:h-[59px] min-[160rem]:gap-4 min-[160rem]:px-[23px] min-[160rem]:text-[20px]`}
               >
                 <span>MENU</span>
                 <MenuIcon open={menuOpen} />
