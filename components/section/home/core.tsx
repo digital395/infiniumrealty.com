@@ -691,7 +691,28 @@ export default function Core() {
             />
           </div>
         </div>
+<div
+  aria-hidden="true"
+  className="absolute bottom-2 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-1 text-[#F1DDA0]"
+>
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 5v14" />
+    <path d="m6 13 6 6 6-6" />
+  </svg>
 
+  <span className="text-[9px] tracking-[0.3em]">
+    SCROLL DOWN
+  </span>
+</div>
         {/* fine film grain (desktop only) */}
         <div
           aria-hidden="true"
