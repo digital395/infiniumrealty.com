@@ -388,10 +388,10 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-[#0b1c3a]/70 via-transparent to-transparent" />
-                      <span className="absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-[#f6e6cf]/95 py-1 pr-3 pl-2 text-[12px] text-[#0e2347] shadow-md shadow-black/20 backdrop-blur-sm">
+                      {/* <span className="absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-[#f6e6cf]/95 py-1 pr-3 pl-2 text-[12px] text-[#0e2347] shadow-md shadow-black/20 backdrop-blur-sm">
                         <TagIcon className="text-brand-gold h-4 w-4" />
                         {labelOf(project.category)}
-                      </span>
+                      </span> */}
                     </div>
                     <div className="flex flex-1 items-end justify-between gap-3 p-3.5">
                       <div className="min-w-0">
