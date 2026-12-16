@@ -49,6 +49,7 @@ const faqs = [
   },
 ];
 
+
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 
 /* ------------------------------------------------------------------ */
@@ -610,7 +611,7 @@ export default function FaqSection({ onContactClick }: { onContactClick?: () => 
                 px.set(0);
                 py.set(0);
               }}
-              className="relative mt-4 min-h-107.5 sm:min-h-127.5 lg:mt-2 lg:min-h-150"
+              className="relative mt-4 min-h-107.5 flex-1 sm:min-h-127.5 lg:mt-2 lg:min-h-150"
             >
               {/* HALO */}
               <motion.div
@@ -692,7 +693,7 @@ export default function FaqSection({ onContactClick }: { onContactClick?: () => 
                         y: mascotY,
                       }
                 }
-                className="absolute bottom-0 left-1/2 z-10 h-115 w-101.25 -translate-x-1/2 sm:h-135 sm:w-116.25 lg:h-155 lg:w-130"
+                className="absolute -bottom-4 left-1/2 z-10 h-115 w-101.25 -translate-x-1/2 sm:h-135 sm:w-116.25 lg:h-155 lg:w-130"
               >
                 <motion.div
                   animate={
