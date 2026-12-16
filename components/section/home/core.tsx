@@ -607,6 +607,8 @@ export default function Core() {
                       <img
                         src={b.src}
                         alt=""
+                        width={800}
+                        height={800}
                         draggable={false}
                         decoding="async"
                         className="h-full w-auto max-w-none select-none"
