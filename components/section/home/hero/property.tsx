@@ -9,7 +9,7 @@ import {
   type Variants,
 } from 'framer-motion';
 import Image, { getImageProps } from 'next/image';
-import { memo, useEffect, useId, useMemo } from 'react';
+import { memo, useEffect, useId, useMemo, useState } from 'react';
 import { Cormorant_Garamond, Great_Vibes, Inter } from 'next/font/google';
 
 export type PropertySlideData = {
@@ -91,30 +91,33 @@ const WHITE = '#FFFFFF';
 /* ================================================================
  * SCALE + LAYOUT CONSTANTS
  *
- * Everything that positions the headline lives here, so alignment can be
- * nudged in one place.
+ * Everything that sizes the headline lives here, so it can be nudged in
+ * one place.
+ *
+ * Desktop alignment uses one shared left edge (7.4%) for the script letter,
+ * the detail chips, the location and RERA.
  * ================================================================ */
 
 const DESKTOP_SCALE = 1.6;
 const MOBILE_SCALE = 0.88;
 
-const I_SIZE = 165;
-const I_TOP = -10;
-
 const EYEBROW_SIZE = 17;
-const TITLE_SIZE = 36;
+const TITLE_SIZE = 30;
 
-const TEXT_LEFT = 86;
+/*
+ * Space after the script letter, in em of the script font. Great Vibes swashes
+ * extend past the letter's own box, so this keeps them off the text.
+ */
+const LETTER_GAP = '0.18em';
 
 /*
  * One unit = 1px of the 1520px (desktop) / 400px (mobile) design, expressed in
- * container-query width. Desktop and mobile only differ by the two CSS
- * variables set on the root element, so the headline is rendered ONCE (it used
- * to be rendered twice - once per breakpoint - with the hidden copy still
- * animating).
+ * container-query width. Desktop and mobile only differ by the CSS variables
+ * set on the root element, so the headline is rendered ONCE.
  *
  *   --k   = one design pixel in cqw
  *   --cap = cap for the minimum-size floor (mobile floors are limited to 8px)
+ *   --i   = script letter size in design pixels
  */
 const u = (px: number, min = 0) =>
   min ? `max(min(${min}px, var(--cap)), calc(${px} * var(--k)))` : `calc(${px} * var(--k))`;
@@ -217,7 +220,7 @@ const chipStyle = {
   fontFamily: 'var(--font-property-sans)',
   fontSize: u(10.5, 10),
   letterSpacing: '0.15em',
-  padding: `${u(5, 3)} ${u(9, 6)}`,
+  padding: `${u(6, 4)} ${u(10, 7)}`,
   boxShadow: '0 10px 22px -12px rgba(24,34,56,0.9)',
 } as const;
 
@@ -235,6 +238,9 @@ function PropertyHeroSlide({
 
   const variants = useMemo(() => makeVariants(reduce), [reduce]);
 
+  // remembers a QR that failed to load, so no broken-image icon is shown
+  const [brokenQr, setBrokenQr] = useState<string | null>(null);
+
   const current = slides[active];
   const slide = current && isProperty(current) ? current : null;
 
@@ -250,12 +256,13 @@ function PropertyHeroSlide({
 
   const { lead, tail, firstLetter, restOfTitle } = useMemo(() => {
     const words = (eyebrow ?? '').trim().split(/\s+/);
+    const heading = (title ?? '').trim();
 
     return {
       lead: words.slice(0, -2).join(' '),
       tail: words.slice(-2).join(' '),
-      firstLetter: (title ?? '').charAt(0),
-      restOfTitle: (title ?? '').slice(1),
+      firstLetter: heading.charAt(0),
+      restOfTitle: heading.slice(1).trim(),
     };
   }, [eyebrow, title]);
 
@@ -338,7 +345,7 @@ function PropertyHeroSlide({
         (keep these literals in sync with DESKTOP_SCALE / MOBILE_SCALE above)
       */}
       <div
-        className={`${displayFont.variable} ${signatureFont.variable} ${sansFont.variable} @container absolute inset-0 overflow-hidden [--cap:8px] [--k:0.22cqw] md:[--cap:99999px] md:[--k:0.105263cqw]`}
+        className={`${displayFont.variable} ${signatureFont.variable} ${sansFont.variable} @container absolute inset-0 overflow-hidden [--cap:8px] [--i:125] [--k:0.22cqw] md:[--cap:99999px] md:[--i:165] md:[--k:0.105263cqw]`}
       >
         <div className="absolute inset-0">
           {/* ==========================================================
@@ -503,14 +510,12 @@ function PropertyHeroSlide({
               }}
               className="pointer-events-none absolute inset-x-0 top-[43%] z-4 h-[clamp(30px,8cqw,44px)] border-y border-[#FFF9ED]/45 backdrop-blur-xs md:top-[70%] md:h-[max(32px,3.2cqw)]"
             >
-              <div className="absolute inset-y-0 left-0 flex w-full items-center justify-center md:left-[11%] md:w-[37%]">
+              <div className="absolute inset-y-0 left-0 flex w-full items-center justify-center md:left-[7.4%] md:w-auto md:justify-start">
                 <span
-                  className="text-[max(10px,3cqw)] font-semibold tracking-[0.42em] whitespace-nowrap uppercase md:text-[max(10px,1.05cqw)] md:tracking-[0.5em]"
+                  className="pl-[0.42em] text-[max(10px,3cqw)] font-semibold tracking-[0.42em] whitespace-nowrap uppercase md:pl-0 md:text-[max(10px,1.05cqw)] md:tracking-[0.5em]"
                   style={{
                     fontFamily: 'var(--font-property-sans)',
                     color: NAVY,
-                    // balances the trailing letter-spacing so the text is truly centred
-                    paddingLeft: '0.5em',
                   }}
                 >
                   {slide.location}
@@ -580,133 +585,125 @@ function PropertyHeroSlide({
             >
               {/* HEADLINE (single tree for mobile + desktop) */}
 
-              <div className="absolute top-[11%] left-[9%] md:top-[23%] md:left-[11%]">
-                <div className="relative" style={{ width: u(370), height: u(170) }}>
-                  {/* LARGE SIGNATURE LETTER */}
+              {/*
+                Grid instead of fixed offsets:
+                  column 1 = script letter, column 2 = text.
+                The letter shares its baseline with the title, and the text can
+                never slide underneath it, whatever the letter or title is.
+              */}
+              <div className="absolute top-[9%] right-[4%] left-[6%] grid grid-cols-[auto_minmax(0,1fr)] items-baseline md:top-[21%] md:right-auto md:left-[7.4%] md:grid-cols-[auto_auto]">
+                {/* EYEBROW */}
 
-                  <m.span
-                    variants={variants.letter}
-                    aria-hidden
-                    className="absolute"
+                <m.p
+                  variants={variants.rise}
+                  className="col-start-2 uppercase md:whitespace-nowrap"
+                  style={{
+                    fontFamily: 'var(--font-property-sans)',
+                    fontSize: u(EYEBROW_SIZE, 11),
+                    lineHeight: 1.2,
+                    letterSpacing: '0.04em',
+                    color: NAVY,
+                    fontWeight: 400,
+                    marginBottom: u(6),
+                  }}
+                >
+                  {lead && <span className="font-light">{lead} </span>}
+
+                  <span style={{ color: NAVY_DEEP, fontWeight: 700 }}>{tail}</span>
+                </m.p>
+
+                {/* LARGE SIGNATURE LETTER */}
+
+                <m.span
+                  variants={variants.letter}
+                  aria-hidden
+                  className="col-start-1 row-start-2"
+                  style={{
+                    fontFamily: 'var(--font-property-script)',
+                    fontSize: 'calc(var(--i) * var(--k))',
+                    // zero height: the big letter doesn't push the rows apart
+                    lineHeight: 0,
+                    paddingRight: LETTER_GAP,
+                    color: GOLD,
+                    textShadow: '0 8px 32px rgba(24,34,56,0.18)',
+                  }}
+                >
+                  {firstLetter}
+                </m.span>
+
+                {/* MAIN TITLE */}
+
+                <span
+                  className="col-start-2 row-start-2 block overflow-hidden md:whitespace-nowrap"
+                  style={{ paddingBottom: u(7), paddingRight: u(10) }}
+                >
+                  <m.h1
+                    variants={variants.titleReveal}
+                    aria-label={slide.title}
+                    className="text-balance"
                     style={{
-                      left: 0,
-                      top: u(I_TOP),
-                      fontFamily: 'var(--font-property-script)',
-                      fontSize: u(I_SIZE),
-                      lineHeight: 0.78,
-                      color: GOLD,
-                      textShadow: '0 8px 32px rgba(24,34,56,0.18)',
-                      zIndex: 2,
-                    }}
-                  >
-                    {firstLetter}
-                  </m.span>
-
-                  {/* EYEBROW */}
-
-                  <m.p
-                    variants={variants.rise}
-                    className="absolute whitespace-nowrap uppercase"
-                    style={{
-                      left: u(TEXT_LEFT),
-                      top: u(46),
-                      fontFamily: 'var(--font-property-sans)',
-                      fontSize: u(EYEBROW_SIZE, 11),
-                      lineHeight: 1,
-                      letterSpacing: '0.04em',
-                      color: NAVY,
+                      fontFamily: 'var(--font-property-display)',
+                      fontSize: u(TITLE_SIZE, 20),
+                      lineHeight: 1.05,
+                      letterSpacing: '0.015em',
+                      color: WHITE,
                       fontWeight: 400,
+                      textTransform: 'uppercase',
+                      textShadow: '0 3px 26px rgba(16,24,39,0.45)',
                     }}
                   >
-                    {lead && <span className="font-light">{lead} </span>}
+                    <span aria-hidden>{restOfTitle}</span>
+                  </m.h1>
+                </span>
 
-                    <span style={{ color: NAVY_DEEP, fontWeight: 700 }}>{tail}</span>
-                  </m.p>
+                {/* GOLD ACCENT LINE */}
 
-                  {/* MAIN TITLE */}
+                <m.div
+                  variants={variants.rise}
+                  className="col-start-2"
+                  style={{
+                    marginTop: u(6),
+                    width: u(54),
+                    height: u(2),
+                    background: `linear-gradient(90deg, ${GOLD}, ${GOLD_LIGHT})`,
+                  }}
+                />
 
-                  <span
-                    className="absolute block overflow-hidden whitespace-nowrap"
-                    style={{
-                      left: u(TEXT_LEFT - 2),
-                      top: u(70),
-                      paddingBottom: u(7),
-                      paddingRight: u(10),
-                    }}
-                  >
-                    <m.h1
-                      variants={variants.titleReveal}
-                      aria-label={slide.title}
+                {/* PROPERTY DETAILS (same left edge as the script letter) */}
+
+                <m.div
+                  variants={variants.rise}
+                  className="col-span-2 flex flex-wrap items-center"
+                  style={{ marginTop: u(26), gap: u(10, 6) }}
+                >
+                  {slide.configuration && (
+                    <span className={chipClass} style={chipStyle}>
+                      {slide.configuration}
+                    </span>
+                  )}
+
+                  {slide.bhk && (
+                    <span
+                      className="whitespace-nowrap lining-nums"
                       style={{
                         fontFamily: 'var(--font-property-display)',
-                        fontSize: u(TITLE_SIZE, 20),
-                        lineHeight: 0.95,
-                        letterSpacing: '0.015em',
-                        color: WHITE,
-                        fontWeight: 400,
-                        textTransform: 'uppercase',
-                        textShadow: '0 3px 26px rgba(16,24,39,0.28)',
+                        fontSize: u(16, 13),
+                        lineHeight: 1,
+                        letterSpacing: '0.03em',
+                        color: CREAM,
+                        fontWeight: 600,
                       }}
                     >
-                      <span aria-hidden>{restOfTitle}</span>
-                    </m.h1>
-                  </span>
+                      {slide.bhk}
+                    </span>
+                  )}
 
-                  {/* GOLD ACCENT LINE */}
-
-                  <m.div
-                    variants={variants.rise}
-                    className="absolute"
-                    style={{
-                      left: u(TEXT_LEFT),
-                      top: u(118),
-                      width: u(54),
-                      height: u(2),
-                      background: `linear-gradient(90deg, ${GOLD}, ${GOLD_LIGHT})`,
-                    }}
-                  />
-
-                  {/* PROPERTY DETAILS */}
-
-                  <m.div
-                    variants={variants.rise}
-                    className="absolute flex items-center"
-                    style={{
-                      left: u(-8),
-                      top: u(137),
-                      width: u(370),
-                      gap: u(10, 4),
-                    }}
-                  >
-                    {slide.configuration && (
-                      <span className={chipClass} style={chipStyle}>
-                        {slide.configuration}
-                      </span>
-                    )}
-
-                    {slide.bhk && (
-                      <span
-                        className="whitespace-nowrap"
-                        style={{
-                          fontFamily: 'var(--font-property-display)',
-                          fontSize: u(15, 12),
-                          lineHeight: 1,
-                          letterSpacing: '0.03em',
-                          color: CREAM,
-                          fontWeight: 600,
-                        }}
-                      >
-                        {slide.bhk}
-                      </span>
-                    )}
-
-                    {slide.apartmentType && (
-                      <span className={chipClass} style={chipStyle}>
-                        {slide.apartmentType}
-                      </span>
-                    )}
-                  </m.div>
-                </div>
+                  {slide.apartmentType && (
+                    <span className={chipClass} style={chipStyle}>
+                      {slide.apartmentType}
+                    </span>
+                  )}
+                </m.div>
               </div>
 
               {/* ======================================================
@@ -718,13 +715,14 @@ function PropertyHeroSlide({
                   variants={variants.rise}
                   className="pointer-events-auto absolute right-[4%] bottom-[5%] flex items-center gap-2.5 rounded-md bg-[#FFF9ED]/85 px-2.5 py-1.5 text-[#182238] backdrop-blur-md md:right-auto md:bottom-[7%] md:left-[7.4%] md:gap-[0.9cqw] md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none"
                 >
-                  {slide.reraQr && (
+                  {slide.reraQr && slide.reraQr !== brokenQr && (
                     <>
                       <Image
                         src={slide.reraQr}
                         alt="RERA QR code"
                         width={64}
                         height={64}
+                        onError={() => setBrokenQr(slide.reraQr ?? null)}
                         className="h-9 w-9 md:h-[max(42px,3.1cqw)] md:w-[max(42px,3.1cqw)]"
                       />
 
