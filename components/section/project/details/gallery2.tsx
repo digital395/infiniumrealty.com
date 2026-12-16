@@ -115,7 +115,7 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={item.title ?? label}
-      className="bg-brand-navy fixed inset-0 z-[100] flex flex-col text-white"
+      className="bg-brand-navy fixed inset-0 z-100 flex flex-col text-white"
     >
       <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-4">

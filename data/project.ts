@@ -132,6 +132,13 @@ export type Project = {
     location?: string;
     // visualLabel?: string;
     bhkText?: string;
+    logo?: string;
+    reraNumber?: string;
+    brochureUrl?: string;
+    highlightsUrl?: string; // optional - anchor (#highlights), page link or PDF
+    walkthroughVideoUrl?: string; // YouTube link
+    topReasonsVideoUrl?: string; // YouTube link
+    modelHouseVideoUrl?: string;
   };
 
   overview?: {
@@ -158,7 +165,7 @@ export type Project = {
     imageHeight?: number;
     homes: ProjectHome[];
     brochureLabel?: string;
-    brochureHref?: string;
+    brochureUrl?: string;
   };
 
   /** Spread straight into <ProjectSpecifications {...specifications} /> */
@@ -247,6 +254,9 @@ export const projects: Project[] = [
       location: 'OFF AVINASHI ROAD · COIMBATORE',
       // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '3 BHK apartments & 3, 4 BHK villas',
+      logo: '/logo/harmony.png',
+      brochureUrl: '/brochure/harmony.pdf',
+      reraNumber: 'TNRERA/11/BLG/0373/2026',
     },
 
     overview: {
@@ -277,7 +287,7 @@ export const projects: Project[] = [
         { type: '3 BHK · Apartment Grande', area: '1,764 sq.ft.', price: '1.37 Crs' },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: '/brochure/harmony.pdf',
+      brochureUrl: '/brochure/harmony.pdf',
     },
 
     specifications: {
@@ -873,6 +883,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     gallery: {
       eyebrow: 'GALLERY',
       title: 'A closer look.',
@@ -984,6 +995,10 @@ export const projects: Project[] = [
       location: 'GANAPATHY · SATHY ROAD',
       // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2, 3, 3.5 & 4 BHK apartments',
+      logo: '/logo/altitude.png',
+      brochureUrl: '/brochure/altitude.pdf',
+      reraNumber: 'TNRERA/11/BLG/0060/2026',
+      walkthroughVideoUrl: 'https://youtu.be/RTPme1XSwyc',
     },
 
     overview: {
@@ -1013,7 +1028,7 @@ export const projects: Project[] = [
         { type: '4 BHK · Signature', area: '3,332 sq.ft.', price: 'Rs.2.83 Cr Onwards*' },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: '/brochure/altitude.pdf',
+      brochureUrl: '/brochure/altitude.pdf',
     },
 
     amenities: {
@@ -1400,6 +1415,12 @@ export const projects: Project[] = [
       location: 'SARAVANAMPATTI · COIMBATORE',
       // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2 & 3 BHK apartments · 3 & 4 BHK villas',
+      logo: '/logo/lotusmeadows.png',
+      reraNumber: 'TN/11/Building/0241/2025',
+      walkthroughVideoUrl: 'https://youtu.be/GHRNjkMfec0?si=lH6MbS7p2-d4BC8a',
+      brochureUrl: '/brochure/lotusmeadows.pdf',
+      topReasonsVideoUrl: 'https://youtu.be/AV05jyE_8PU',
+      modelHouseVideoUrl: 'https://youtu.be/XoAAWNjV8gU',
     },
 
     overview: {
@@ -1429,7 +1450,7 @@ export const projects: Project[] = [
         { type: '3 BHK · Apartment', area: '2,431 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: 'brochure/lotusmeadows.pdf',
+      brochureUrl: 'brochure/lotusmeadows.pdf',
     },
 
     specifications: {
@@ -1695,6 +1716,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     amenities: {
       eyebrow: 'LIFESTYLE & AMENITIES',
       title: 'Made for every moment.',
@@ -1853,6 +1875,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     floorPlans: {
       eyebrow: 'FLOOR PLANS',
       title: 'Villas, apartments\nand the clubhouse.',
@@ -2075,6 +2098,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     gallery: {
       eyebrow: 'GALLERY',
       title: 'A closer look.',
@@ -2348,6 +2372,11 @@ export const projects: Project[] = [
       location: 'RAMANATHAPURAM · TRICHY ROAD',
       // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '4 BHK ultra luxurious villas',
+      brochureUrl: '/brochure/central16.pdf',
+      highlightsUrl: 'https://youtu.be/hbAu859RSXI?feature=shared',
+      logo:"/logo/central16.png",
+      reraNumber: 'TN/11/building/00261/2023',
+      walkthroughVideoUrl: 'https://www.youtube.com/watch?v=FIgmQ9HRPxQ',
     },
 
     overview: {
@@ -2379,7 +2408,7 @@ export const projects: Project[] = [
         },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: '/brochure/central16.pdf',
+      brochureUrl: '/brochure/central16.pdf',
     },
 
     specifications: {
@@ -2626,6 +2655,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     floorPlans: {
       eyebrow: 'FLOOR PLANS',
       title: 'Sixteen villas,\nplanned in detail.',
@@ -2770,6 +2800,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     gallery: {
       eyebrow: 'GALLERY',
       title: 'A closer look.',
@@ -3017,6 +3048,12 @@ export const projects: Project[] = [
       location: 'PEELAMEDU · COIMBATORE',
       // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2 & 3 BHK apartments',
+      logo: '/logo/crimson.png',
+      reraNumber: 'TN/11/Building/0478/2024',
+      walkthroughVideoUrl: 'https://www.youtube.com/watch?v=wOT_hFWXJZE',
+      brochureUrl: '/brochure/crimson.pdf',
+      topReasonsVideoUrl: 'https://www.youtube.com/watch?v=Xc8ySsp_Psk',
+      modelHouseVideoUrl: 'https://www.youtube.com/watch?v=k7zHCA1nJEo',
     },
 
     overview: {
@@ -3044,7 +3081,7 @@ export const projects: Project[] = [
         { type: '3 BHK · Apartment', area: '1,520 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: '/brochure/crimson.pdf',
+      brochureUrl: '/brochure/crimson.pdf',
     },
 
     specifications: {
@@ -3197,6 +3234,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     amenities: {
       eyebrow: 'LIFESTYLE & AMENITIES',
       title: 'A clubhouse, and then some.',
@@ -3356,6 +3394,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     floorPlans: {
       eyebrow: 'FLOOR PLANS',
       title: 'A higher standard,\nfloor by floor.',
@@ -3499,6 +3538,7 @@ export const projects: Project[] = [
         },
       ],
     },
+
     gallery: {
       eyebrow: 'GALLERY',
       title: 'A closer look.',
@@ -3903,6 +3943,12 @@ export const projects: Project[] = [
       location: 'GOLDWINS · AVINASHI ROAD',
       // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2 & 3 BHK apartments · Sold out',
+      logo: '/logo/sky9.png',
+      reraNumber: 'TN/11/Building/0515/2024',
+      brochureUrl: '/brochure/sky9.pdf',
+      modelHouseVideoUrl: 'https://www.youtube.com/watch?v=VI0f2fNY2Ug',
+      topReasonsVideoUrl: 'https://www.youtube.com/watch?v=I_KSJn4h_yg',
+      walkthroughVideoUrl: 'https://www.youtube.com/watch?v=wYwBb8rxVRA',
     },
 
     overview: {
@@ -3930,7 +3976,7 @@ export const projects: Project[] = [
         { type: '3 BHK · Apartment', area: '1,375 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: '/brochure/sky-9.pdf',
+      brochureUrl: '/brochure/sky-9.pdf',
     },
 
     specifications: {

@@ -1,7 +1,14 @@
 'use client';
 
+'use client';
+
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { isLeadValid } from '@/utils/LeadVerification';
+
+const loadPopup = () => import('@/components/common/popup');
+const EnquiryModal = dynamic(loadPopup, { ssr: false });
 
 export interface ProjectHome {
   type: string;
@@ -33,8 +40,12 @@ export interface ProjectHomesProps {
   imageHeight?: number;
   homes: ProjectHome[];
   brochureLabel?: string;
-  brochureHref?: string;
+  brochureUrl?: string;
+    projectName?: string;
+
 }
+
+
 
 const LABEL = 'text-[8px] font-medium tracking-[0.18em] text-white/60 uppercase md:text-[9px]';
 const VALUE = 'text-[11px] font-light tracking-[0.01em] text-white/90 md:text-[14px]';
@@ -84,8 +95,9 @@ export default function ProjectHomes({
   imageWidth = 1800,
   imageHeight = 1241,
   homes,
-  brochureLabel = 'DOWNLOAD PROJECT BROCHURE ↗',
-  brochureHref = '#',
+   brochureLabel = 'DOWNLOAD PROJECT BROCHURE ↗',
+  brochureUrl,
+  projectName = '',
 }: ProjectHomesProps) {
   const [mounted, setMounted] = useState(false);
   const [inView, setInView] = useState(false);
@@ -114,7 +126,20 @@ export default function ProjectHomes({
     io.observe(el);
     return () => io.disconnect();
   }, []);
+const [enquiryOpen, setEnquiryOpen] = useState(false);
 
+const handleBrochureClick = () => {
+  if (!brochureUrl) return;
+
+  if (isLeadValid()) {
+    // Lead already submitted within the last 24 hours
+    window.open(brochureUrl, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  // Collect the lead first
+  setEnquiryOpen(true);
+};
   // Load the sketch SVG inline and make every stroke draw itself
   useEffect(() => {
     if (!inView || !sketch) return;
@@ -212,6 +237,7 @@ export default function ProjectHomes({
       : 'drop-shadow(0 0 1px rgba(244,241,234,.35))';
 
   return (
+    <>
     <section className="bg-brand-navy w-full text-[#f4f1ea]">
       <style>{`
       @keyframes ph-color-fade {
@@ -378,15 +404,31 @@ export default function ProjectHomes({
             className={`mt-10 md:mt-auto md:pt-16 ${reveal(900).className}`}
             style={reveal(900).style}
           >
-            <a
-              href={brochureHref}
-              className="inline-flex items-center text-[8px] font-medium tracking-[0.2em] text-white/75 uppercase transition-colors duration-300 hover:text-white md:text-[9px]"
-            >
-              {brochureLabel}
-            </a>
+            {/* Brochure */}
+<div
+  className={`mt-10 md:mt-auto md:pt-16 ${reveal(900).className}`}
+  style={reveal(900).style}
+>
+  <button
+    type="button"
+    onClick={handleBrochureClick}
+    disabled={!brochureUrl}
+    className="inline-flex cursor-pointer items-center text-[8px] font-medium tracking-[0.2em] text-white/75 uppercase transition-colors duration-300 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 md:text-[9px]"
+  >
+    {brochureLabel}
+  </button>
+</div>
           </div>
         </div>
       </div>
     </section>
+    <EnquiryModal
+        open={enquiryOpen}
+        onClose={() => setEnquiryOpen(false)}
+        isDownload
+        brochureUrl={brochureUrl}
+        // projectName={projectName}
+      />
+      </>
   );
 }
