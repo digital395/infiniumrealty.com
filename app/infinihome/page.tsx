@@ -3,6 +3,7 @@ import About from '@/components/section/infinihomes/about';
 import { InfiniHomeData } from '@/data/infinihome';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/InnerHero/hero';
+import VideoSection from '@/components/section/home/video';
 
 export default function AboutUs() {
   const { hero, contact, about } = InfiniHomeData;
@@ -12,6 +13,7 @@ export default function AboutUs() {
       <Hero {...hero} />
       {/* <PageHero data={InfiniHomeData.hero} /> */}
       <About data={about} />
+      <VideoSection />
       <ContactSection data={contact} />
     </main>
   );
