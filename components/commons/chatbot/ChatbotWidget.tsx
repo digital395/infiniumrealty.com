@@ -68,7 +68,10 @@ export default function ChatbotWidget({
     if (!open) return;
 
     const onPointerDown = (e: PointerEvent) => {
-      if (widgetRef.current && !widgetRef.current.contains(e.target as Node)) {
+      if (
+        widgetRef.current &&
+        !widgetRef.current.contains(e.target as Node)
+      ) {
         setOpen(false);
       }
     };
@@ -91,13 +94,14 @@ export default function ChatbotWidget({
       ref={widgetRef}
       className="pointer-events-none fixed inset-x-0 bottom-0 z-9999 flex w-full flex-col items-end px-2 pb-0 sm:right-0 sm:left-auto sm:w-auto sm:px-3"
     >
+      {/* Chat Window */}
       <AnimatePresence>
         {open && (
           <ChatWindow
-            title="Mr. House"
-            subtitle="Online & ready to help"
+            title={title}
+            subtitle={subtitle}
             mascot={mascot}
-            placeholder="Ask Mr. House..."
+            placeholder={placeholder}
             messages={messages}
             typing={typing}
             quickReplies={quickReplies}
@@ -108,18 +112,23 @@ export default function ChatbotWidget({
         )}
       </AnimatePresence>
 
-      <ChatLauncher
-        mascot={mascot}
-        teaser={teaser}
-        open={open}
-        isLarge={isLarge}
-        showTeaser={showTeaser}
-        onToggle={toggle}
-        onDismissTeaser={() => {
-          setShowTeaser(false);
-          setIsLarge(false);
-        }}
-      />
+      {/* Launcher ONLY when chat is closed */}
+      <AnimatePresence>
+        {!open && (
+          <ChatLauncher
+            mascot={mascot}
+            teaser={teaser}
+            open={open}
+            isLarge={isLarge}
+            showTeaser={showTeaser}
+            onToggle={toggle}
+            onDismissTeaser={() => {
+              setShowTeaser(false);
+              setIsLarge(false);
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

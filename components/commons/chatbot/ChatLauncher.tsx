@@ -102,8 +102,8 @@ export function ChatLauncher({
         animate={{
           opacity: 1,
           y: 0,
-          width: isLarge ? 158 : 130,
-          height: isLarge ? 178 : 130,
+          width: isLarge ? 190 : 170,
+          height: isLarge ? 215 : 170,
         }}
         transition={{
           opacity: { duration: 0.4 },
