@@ -9,6 +9,7 @@ import { leadershipContent as c } from '@/data/leadership';
 import Hero from '@/components/common/InnerHero/hero';
 import { InfiniHomeData } from '@/data/infinihome';
 import ContactSection from '@/components/common/cta';
+import OurVision from '@/components/section/about/vision';
 
 // export const metadata: Metadata = {
 //   title: "Leadership | Top Real Estate Company in Coimbatore",
@@ -24,7 +25,8 @@ export default function LeadershipPage() {
       <Hero {...c.hero} />
       <TeamSection {...c.team} />
       <CareersBar {...c.careers} />
-      <VisionSection {...c.vision} />
+      <OurVision />
+      {/* <VisionSection {...c.vision} /> */}
       <ContactSection data={contact} />
     </main>
   );
