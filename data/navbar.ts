@@ -1,4 +1,22 @@
 // data/navbar.ts
+export type ProjectCategoryId = 'residential' | 'commercial' | 'active-living' | 'all';
+
+export type MenuProject = {
+  readonly label: string;
+  readonly location: string;
+  readonly category: Exclude<ProjectCategoryId, 'all'>;
+  readonly type?: 'Apartments' | 'Villas';
+  readonly image: string;
+  readonly href?: string;
+};
+
+export type MenuFeatured = {
+  readonly label: string;
+  readonly tag: string;
+  readonly meta: string;
+  readonly image: string;
+  readonly href: string;
+};
 
 export type NavItem = {
   readonly label: string;
@@ -23,9 +41,6 @@ export const navbarData = {
     height: 58,
   },
 
-  /*
-   * ONLY these items stay directly visible in the navbar.
-   */
   navigation: [
     {
       label: 'Home',
@@ -117,9 +132,6 @@ export const navbarData = {
     },
   ] satisfies readonly NavItem[],
 
-  /*
-   * These items are deliberately INSIDE the MENU overlay.
-   */
   menuNavigation: [
     {
       label: 'Testimonial',
@@ -139,12 +151,6 @@ export const navbarData = {
     },
   ] satisfies readonly NavItem[],
 
-  /*
-   * These are the two project cards shown in the large menu.
-   *
-   * Change only the image paths if your project images are stored
-   * somewhere else.
-   */
   featuredProjects: [
     {
       label: 'Harmony',
@@ -155,7 +161,7 @@ export const navbarData = {
     {
       label: 'Altitude',
       location: 'Ganapathy, Coimbatore',
-      image: '/images/common/navbar/altitude.jpeg',
+      image: '/images/common/navbar/altitude.webp',
       href: '/projects/infinium-altitude-apartments',
     },
   ] satisfies readonly FeaturedProject[],
@@ -173,4 +179,42 @@ export const navbarData = {
     closeDropdown: 'Hide navigation options',
     visitItem: 'Visit navigation item',
   },
+projectsMenu: {
+  title: 'Explore Our Projects',
+  initialCount: 3,
+  categories: [
+    { id: 'residential', label: 'Residential', 
+      // subTypes: ['Apartments', 'Villas']
+     },
+    { id: 'commercial', label: 'Commercial' },
+    { id: 'active-living', label: 'Active Living' },
+    { id: 'all', label: 'All Projects' },
+  ] as const satisfies readonly {
+    id: ProjectCategoryId;
+    label: string;
+    subTypes?: readonly ('Apartments' | 'Villas')[];
+  }[],
+
+  // Commercial has no entries yet, so the menu shows "Coming soon" for it.
+  projects: [
+    { label: 'Altitude', location: 'Ganapathy', category: 'residential', type: 'Apartments', image: '/images/common/navbar/altitude.webp', href: '/projects/infinium-altitude-apartments' },
+    { label: 'Harmony', location: 'Avinashi Road', category: 'residential', type: 'Apartments', image: '/images/common/navbar/harmony.webp', href: '/projects/infinium-harmony' },
+    { label: 'Lotus Meadows', location: 'Saravanampatti', category: 'residential', type: 'Apartments', image: '/images/common/navbar/lotusmeadows.webp', href: '/projects/infinium-lotus-meadows' },
+    { label: 'Central 16', location: 'Ramanathapuram', category: 'residential', type: 'Villas', image: '/images/common/navbar/central16.webp', href: '/projects/4bhk-villas-for-sale-coimbatore-central-16' },
+    { label: 'Crimson Crest', location: 'Peelamedu', category: 'residential', type: 'Apartments', image: '/images/common/navbar/crimson.webp', href: '/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore' },
+    { label: 'Sky 9', location: 'Goldwins', category: 'residential', type: 'Apartments', image: '/images/common/navbar/sky9.webp', href: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore' },
+    { label: 'Onelife', location: 'Vedapatti', category: 'active-living', image: '/images/common/navbar/onelife.webp', href: 'https://onelifehomes.com/vedapatti/' },
+  ] as readonly MenuProject[],
+
+ discover: {
+  title: 'Discover',
+  subtitle: 'Our Projects',
+  
+  location: 'in Coimbatore',
+    cta: 'Explore All Project',
+
+  href: '/projects',
+  image: '/images/common/navbar/overview.webp',
+},
+},
 };

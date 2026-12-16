@@ -18,11 +18,13 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import { navbarData, type FeaturedProject, type NavItem } from '@/data/navbar';
+import {
+  navbarData,
+  type FeaturedProject,
+  type NavItem,
+  type ProjectCategoryId,
+} from '@/data/navbar';
 
-// Loaded only when someone first opens the enquiry form.
-// PERF: the chunk is also warmed up the first time the menu opens (the Enquire
-// button lives inside the menu), so the modal appears instantly on click.
 const loadPopup = () => import('@/components/common/popup');
 const EnquiryModal = dynamic(loadPopup, { ssr: false });
 
@@ -116,8 +118,347 @@ function SmartLink({
   );
 }
 
-// PERF: the chevron rotation is a CSS transform transition (GPU, no JS per frame)
-// instead of a framer-motion component. Same 0.25s, same easing.
+const iconProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.5,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const;
+
+function PinIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={`text-brand-gold shrink-0 ${className}`} {...iconProps} strokeWidth={1.6}>
+      <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </svg>
+  );
+}
+
+function BuildingIcon({ className = 'h-6 w-6' }: { className?: string }) {
+  return (
+    <svg className={className} {...iconProps}>
+      <rect x="4" y="3" width="10" height="18" rx="1" />
+      <path d="M14 9h5a1 1 0 0 1 1 1v11H14M7.5 7h3M7.5 11h3M7.5 15h3M17 13h1M17 17h1M10 21v-3" />
+    </svg>
+  );
+}
+
+function StoreIcon({ className = 'h-6 w-6' }: { className?: string }) {
+  return (
+    <svg className={className} {...iconProps}>
+      <path d="M4 9 5.5 4h13L20 9M4 9v1.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 6 0 2.5 2.5 0 0 0 5 0V9M4 9h16M5.5 13v8h13v-8M10 21v-5h4v5" />
+    </svg>
+  );
+}
+
+function PeopleIcon({ className = 'h-6 w-6' }: { className?: string }) {
+  return (
+    <svg className={className} {...iconProps}>
+      <circle cx="8.5" cy="8" r="3" />
+      <circle cx="16.5" cy="9" r="2.5" />
+      <path d="M3 20c0-3.3 2.5-5.5 5.5-5.5S14 16.7 14 20M15 15c.5-.2 1-.3 1.5-.3 2.5 0 4.5 1.8 4.5 4.8" />
+    </svg>
+  );
+}
+
+function LayersIcon({ className = 'h-6 w-6' }: { className?: string }) {
+  return (
+    <svg className={className} {...iconProps}>
+      <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12.5l9 5 9-5M3 16.5l9 5 9-5" />
+    </svg>
+  );
+}
+
+const categoryIcons: Record<ProjectCategoryId, (p: { className?: string }) => ReactNode> = {
+  residential: BuildingIcon,
+  commercial: StoreIcon,
+  'active-living': PeopleIcon,
+  all: LayersIcon,
+};
+
+const tagIcons: Record<string, (p: { className?: string }) => ReactNode> = {
+  Residential: BuildingIcon,
+  Commercial: StoreIcon,
+  'Active Living': PeopleIcon,
+};
+
+function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
+  const { title, categories, projects, initialCount, discover } = navbarData.projectsMenu;
+  const [active, setActive] = useState<ProjectCategoryId>('residential');
+  const [location, setLocation] = useState<string | null>(null);
+
+  const labelOf = (id: ProjectCategoryId) => categories.find((c) => c.id === id)?.label ?? '';
+  const countOf = (id: ProjectCategoryId) =>
+    id === 'all' ? projects.length : projects.filter((p) => p.category === id).length;
+
+  const selectCategory = (id: ProjectCategoryId) => {
+    setActive(id);
+    setLocation(null);
+  };
+
+  const list = active === 'all' ? projects : projects.filter((p) => p.category === active);
+  const locations = [...new Set(list.map((p) => p.location))];
+
+  // A few cards at first; every project of the location once one is picked.
+  const shown = location
+    ? list.filter((p) => p.location === location)
+    : list.slice(0, initialCount);
+
+  return (
+    <div className="bg-brand-navy relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/40">
+      {/* soft glow, purely decorative */}
+      <div
+        aria-hidden="true"
+        className="bg-brand-gold/10 pointer-events-none absolute -top-32 left-1/3 h-72 w-72 rounded-full blur-3xl"
+      />
+
+      <div className="relative grid grid-cols-[230px_250px_1fr] items-stretch px-8 py-8 xl:grid-cols-[260px_270px_1fr] 2xl:grid-cols-[270px_280px_1fr_300px]">
+        {/* 1. Categories */}
+        <div className="min-w-0 pr-6">
+          <h3 className="mb-5 text-[20px] text-white">{title}</h3>
+          <ul className="flex flex-col gap-1.5">
+            {categories.map((cat) => {
+              const isActive = active === cat.id;
+              const Icon = categoryIcons[cat.id];
+              return (
+                <li key={cat.id}>
+                  <button
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => selectCategory(cat.id)}
+                    className={`group focus-visible:ring-brand-gold relative flex w-full items-center gap-4 overflow-hidden rounded-xl px-4 py-3.5 text-left text-[17px] transition-all duration-300 outline-none focus-visible:ring-2 ${
+                      isActive
+                        ? 'bg-linear-to-r from-white/20 to-white/5 text-white shadow-lg shadow-black/20'
+                        : 'text-white/85 hover:bg-white/8 hover:text-[#e8bd88]'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`bg-brand-gold absolute inset-y-2 left-0 w-1 rounded-r-full transition-transform duration-300 ${
+                        isActive ? 'scale-y-100' : 'scale-y-0'
+                      }`}
+                    />
+                    <Icon
+                      className={`h-6 w-6 shrink-0 transition-colors duration-300 ${
+                        isActive ? 'text-brand-gold' : 'text-white/80 group-hover:text-[#e8bd88]'
+                      }`}
+                    />
+                    <span className="flex-1">{cat.label}</span>
+                    <span
+                      className={`min-w-6 rounded-full px-2 py-0.5 text-center text-[11px] transition-colors duration-300 ${
+                        isActive ? 'bg-brand-gold text-white' : 'bg-white/10 text-white/70'
+                      }`}
+                    >
+                      {countOf(cat.id)}
+                    </span>
+                    <ArrowIcon
+                      className={`transition-all duration-300 ${
+                        isActive
+                          ? 'text-brand-gold translate-x-0.5'
+                          : 'text-white/60 group-hover:translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* 2. Locations: buttons that filter, they do not navigate */}
+        <div className="min-w-0 border-l border-white/10 px-6">
+          <div className="mb-6 flex items-start gap-3">
+            <span className="bg-brand-gold/15 mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
+              <PinIcon className="h-6 w-6" />
+            </span>
+            <div>
+              <p className="text-[14px] text-white/75">Our Projects in</p>
+              <p className="text-[28px] leading-tight text-white">Coimbatore</p>
+              <span className="from-brand-gold mt-2 block h-0.5 w-14 rounded-full bg-linear-to-r to-transparent" />
+            </div>
+          </div>
+
+          <p className="mb-3 text-[15px] text-white/90">Explore by Location</p>
+
+          {locations.length === 0 ? (
+            <p className="text-[14px] text-white/60">Locations will appear here soon.</p>
+          ) : (
+            <m.ul
+              key={active}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3, ease }}
+              className="flex flex-col gap-2.5"
+            >
+              {locations.map((loc) => {
+                const selected = location === loc;
+                const n = list.filter((p) => p.location === loc).length;
+                return (
+                  <li key={loc}>
+                    <button
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setLocation(selected ? null : loc)}
+                      className={`group focus-visible:ring-brand-gold flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[15px] text-white ring-1 transition-all duration-300 outline-none focus-visible:ring-2 ${
+                        selected
+                          ? 'bg-brand-gold/25 ring-brand-gold/70 shadow-md shadow-black/20'
+                          : 'bg-white/[0.06] ring-white/5 hover:bg-white/12 hover:text-[#e8bd88] hover:ring-white/20'
+                      }`}
+                    >
+                      <PinIcon />
+                      <span className="min-w-0 flex-1 truncate">{loc}</span>
+                      {n > 1 && (
+                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-white/70">
+                          {n}
+                        </span>
+                      )}
+                      <ArrowIcon
+                        className={`shrink-0 transition-transform duration-300 ${
+                          selected ? 'text-brand-gold translate-x-0.5' : 'group-hover:translate-x-1'
+                        }`}
+                      />
+                    </button>
+                  </li>
+                );
+              })}
+            </m.ul>
+          )}
+        </div>
+
+        {/* 3. Featured projects: only these cards navigate */}
+        <div className="min-w-0 border-l border-white/10 px-6">
+          <div className="mb-6 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="bg-brand-gold/15 flex h-11 w-11 items-center justify-center rounded-full">
+                <svg className="text-brand-gold h-6 w-6" {...iconProps}>
+                  <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8L12 3Z" />
+                </svg>
+              </span>
+              <h3 className="text-[22px] text-white">
+                {location ? `Projects in ${location}` : 'Featured Projects'}
+              </h3>
+            </div>
+            {location && (
+              <button
+                type="button"
+                onClick={() => setLocation(null)}
+                className="text-[13px] text-white/70 underline-offset-4 transition-colors outline-none hover:text-[#e8bd88] hover:underline focus-visible:text-[#e8bd88]"
+              >
+                Clear filter
+              </button>
+            )}
+          </div>
+
+          {shown.length === 0 ? (
+            <div className="flex h-60 items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/[0.03] text-center">
+              <div>
+                <span className="bg-brand-gold/15 mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full">
+                  <BuildingIcon className="text-brand-gold h-6 w-6" />
+                </span>
+                <p className="text-[20px] text-white">{labelOf(active)} projects</p>
+                <p className="mt-1 text-[14px] text-white/60">Coming soon</p>
+              </div>
+            </div>
+          ) : (
+            <m.div
+              key={`${active}-${location ?? 'all'}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease }}
+              className="grid max-h-100 grid-cols-2 gap-4 overflow-y-auto overscroll-contain pb-1 xl:grid-cols-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20"
+            >
+              {shown.map((project) => {
+                const TagIcon = tagIcons[labelOf(project.category)] ?? BuildingIcon;
+                return (
+                  <SmartLink
+                    key={project.label}
+                    href={project.href}
+                    onClick={onClose}
+                    className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/[0.06] ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
+                  >
+                    <div className="relative aspect-4/3 overflow-hidden bg-brand-navy">
+                      <Image
+                        src={project.image}
+                        alt={project.label}
+                        fill
+                        sizes="240px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-[#0b1c3a]/70 via-transparent to-transparent" />
+                      <span className="absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-[#f6e6cf]/95 py-1 pr-3 pl-2 text-[12px] text-[#0e2347] shadow-md shadow-black/20 backdrop-blur-sm">
+                        <TagIcon className="text-brand-gold h-4 w-4" />
+                        {labelOf(project.category)}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 items-end justify-between gap-3 p-3.5">
+                      <div className="min-w-0">
+                        <p className="truncate text-[19px] leading-tight text-white transition-colors duration-300 group-hover:text-[#e8bd88]">
+                          {project.label}
+                        </p>
+                        <p className="mt-1 truncate text-[12px] leading-snug text-white/75">
+                          {project.type ?? labelOf(project.category)} | {project.location}
+                        </p>
+                      </div>
+                      <span className="group-hover:bg-brand-gold flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1">
+                        <ArrowIcon />
+                      </span>
+                    </div>
+                  </SmartLink>
+                );
+              })}
+            </m.div>
+          )}
+        </div>
+
+        {/* 4. Discover panel (2xl and up) */}
+    {/* 4. Discover panel */}
+<div className="group/discover relative ml-2 hidden self-stretch overflow-hidden rounded-2xl ring-1 ring-white/10 2xl:block">
+  <Image
+    src={discover.image}
+    alt=""
+    fill
+    sizes="300px"
+    className="object-cover transition-transform duration-1000 group-hover/discover:scale-105"
+  />
+
+  {/* Navy shade */}
+  <div className="absolute inset-0 bg-linear-to-r from-brand-navy/95 via-brand-navy/65 to-brand-navy/20" />
+  <div className="absolute inset-0 bg-linear-to-t from-brand-navy/90 via-brand-navy/20 to-transparent" />
+
+  <div className="relative flex h-full flex-col justify-between p-6">
+    <div>
+      <h3 className="text-[32px] leading-[1.15] text-white">
+        {discover.title}
+      </h3>
+
+      <h3 className="text-[32px] leading-[1.15] text-white">
+        {discover.subtitle}
+      </h3>
+      <h3 className="text-[32px] leading-[1.15] text-white">
+        {discover.location}
+      </h3>
+
+      <span className="from-brand-gold mt-4 block h-0.5 w-14 rounded-full bg-linear-to-r to-transparent" />
+    </div>
+
+    <SmartLink
+      href={discover.href}
+      onClick={onClose}
+      className="group/cta inline-flex items-center justify-center gap-2 self-start rounded-xl bg-brand-gold px-4 py-2.5 text-[14px] text-brand-navy shadow-lg shadow-black/30 transition-all duration-300 hover:bg-white"
+    >
+      {discover.cta}
+      <ArrowIcon className="transition-transform duration-300 group-hover/cta:translate-x-1" />
+    </SmartLink>
+  </div>
+</div>
+      </div>
+    </div>
+  );
+}
+
 function ChevronIcon({ open }: { open: boolean }) {
   return (
     <svg
@@ -194,7 +535,6 @@ function EnquiryButton({ onEnquiry, className }: { onEnquiry: () => void; classN
   );
 }
 
-// PERF: memoised, so typing in the search box doesn't re-render every card/image
 const FeaturedCard = memo(function FeaturedCard({
   project,
   onClose,
@@ -298,8 +638,6 @@ function SearchBox({
     </form>
   );
 }
-
-/* --------------------------- Desktop navigation -------------------------- */
 
 type ItemProps = {
   item: NavItem;
@@ -408,39 +746,9 @@ function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: Ite
           <m.div
             key="mega"
             {...motionProps}
-            className="bg-brand-navy absolute top-full left-1/2 z-110 hidden w-[min(1050px,calc(100vw-48px))] -translate-x-1/2 border-t border-white/10 shadow-2xl shadow-black/20 lg:block 2xl:w-[min(1180px,calc(100vw-48px))] min-[120rem]:w-[min(1400px,calc(100vw-48px))] min-[160rem]:w-[min(1750px,calc(100vw-48px))]"
+            className="absolute top-full left-1/2 z-110 hidden w-[min(1640px,calc(100vw-48px))] -translate-x-1/2 pt-3 lg:block"
           >
-            <div className="grid grid-cols-3 gap-0 px-8 py-7 2xl:px-[35.8px] 2xl:py-[31.4px] min-[120rem]:px-[42.6px] min-[120rem]:py-[37.2px] min-[160rem]:px-[53.4px] min-[160rem]:py-[46.8px]">
-              {item.children.map((category, index) => (
-                <div
-                  key={category.label}
-                  className={`min-w-0 ${index > 0 ? 'border-l border-white/10 pl-8 2xl:pl-[35.8px] min-[120rem]:pl-[42.6px] min-[160rem]:pl-[53.4px]' : ''} ${index < (item.children?.length ?? 0) - 1 ? 'pr-8 2xl:pr-[35.8px] min-[120rem]:pr-[42.6px] min-[160rem]:pr-[53.4px]' : ''}`}
-                >
-                  <div className="mb-5 flex items-center gap-3 2xl:mb-[22.4px] 2xl:gap-[13.4px] min-[120rem]:mb-[26.6px] min-[120rem]:gap-4 min-[160rem]:mb-[33.4px] min-[160rem]:gap-5">
-                    <span className="bg-brand-gold h-0.5 w-6 shrink-0 2xl:h-[2.2px] 2xl:w-[26.9px] min-[120rem]:h-[2.7px] min-[120rem]:w-[31.9px] min-[160rem]:h-[3.3px] min-[160rem]:w-[40.1px]" />
-                    <h3 className="text-brand-gold text-[16px] whitespace-nowrap">
-                      {category.label}
-                    </h3>
-                  </div>
-                  <ul className="space-y-3.5 2xl:space-y-[15.7px] min-[120rem]:space-y-[18.6px] min-[160rem]:space-y-[23.4px]">
-                    {category.children?.map((project) => (
-                      <li key={project.label}>
-                        <SmartLink
-                          href={project.href}
-                          onClick={onClose}
-                          className="group hover:text-brand-gold flex items-center gap-3 text-[15px] leading-none whitespace-nowrap text-white/95 transition-all duration-200 hover:translate-x-1 2xl:gap-[13.4px] min-[120rem]:gap-4 min-[160rem]:gap-5"
-                        >
-                          <span className="whitespace-nowrap">{project.label}</span>
-                          {project.href && (
-                            <ArrowIcon className="text-brand-gold shrink-0 opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" />
-                          )}
-                        </SmartLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <ProjectsMegaMenu onClose={onClose} />
           </m.div>
         )}
       </AnimatePresence>
@@ -449,8 +757,6 @@ function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: Ite
 }
 
 const DesktopItem = memo(DesktopItemBase);
-
-/* ------------------------------- Drawers --------------------------------- */
 
 type DrawerProps = {
   onClose: () => void;
@@ -522,8 +828,6 @@ function SearchResults({ query, onClose }: { query: string; onClose: () => void 
   );
 }
 
-// PERF: the quick-links / featured-projects block is memoised, so typing in the
-// search box (which re-renders the drawer) no longer re-renders all of this.
 const DesktopDrawerDefault = memo(function DesktopDrawerDefault({
   onClose,
   onEnquiry,
@@ -839,8 +1143,6 @@ function MobileDrawer({
     </m.aside>
   );
 }
-
-/* -------------------------------- Navbar --------------------------------- */
 
 function NavbarInner() {
   const reduce = useReducedMotion() ?? false;

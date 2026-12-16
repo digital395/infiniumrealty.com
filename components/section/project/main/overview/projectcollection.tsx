@@ -221,10 +221,11 @@ function ProjectCard({
             className="border-brand-gold/80 pointer-events-none absolute inset-5 scale-[0.97] border opacity-0 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:scale-100 group-hover/media:opacity-100 sm:inset-6 2xl:inset-[26.9px] min-[120rem]:inset-[31.9px] min-[160rem]:inset-[40.1px]"
           />
 
-          <div className="bg-background/95 absolute top-5 left-5 px-4 py-2.5 sm:top-6 sm:left-6 2xl:top-[26.9px] 2xl:left-[26.9px] 2xl:px-[17.9px] 2xl:py-[11.2px] min-[120rem]:top-[31.9px] min-[120rem]:left-[31.9px] min-[120rem]:px-[21.3px] min-[120rem]:py-[13.3px] min-[160rem]:top-[40.1px] min-[160rem]:left-[40.1px] min-[160rem]:px-[26.7px] min-[160rem]:py-[16.7px]">
+          <div className="absolute top-5 left-5 rounded-full bg-white/40 px-4 py-2.5 backdrop-blur-sm sm:top-6 sm:left-6 2xl:top-[26.9px] 2xl:left-[26.9px] 2xl:px-[17.9px] 2xl:py-[11.2px] min-[120rem]:top-[31.9px] min-[120rem]:left-[31.9px] min-[120rem]:px-[21.3px] min-[120rem]:py-[13.3px] min-[160rem]:top-[40.1px] min-[160rem]:left-[40.1px] min-[160rem]:px-[26.7px] min-[160rem]:py-[16.7px]">
+            {' '}
             <div className="flex items-center gap-2.5 2xl:gap-[11.2px] min-[120rem]:gap-[13.3px] min-[160rem]:gap-[16.7px]">
-              <span className="bg-brand-gold h-1.5-w-1.5ounded-full min-[120rem]:h-20rem]:h-[10px] min-min-[120rem]:w-2-[160rem]:w-[10px] 2xl:h-[6.7px] 2xl:w-[6.7px]" />
-              <span className="font-secondary text-brand-navy text-[9px] font-medium tracking-[0.14em] uppercase sm:text-[10px] 2xl:text-[11.2px] min-[120rem]:text-[13.3px] min-[160rem]:text-[16.7px]">
+              <span className="bg-brand-gold h-1.5 w-1.5 rounded-full 2xl:h-[6.7px] 2xl:w-[6.7px] min-[120rem]:h-[10px] min-[120rem]:w-[10px] min-[160rem]:h-[10px] min-[160rem]:w-[10px]" />{' '}
+              <span className="text-brand-navy text-[9px] font-medium tracking-[0.14em] uppercase sm:text-[10px] 2xl:text-[11.2px] min-[120rem]:text-[13.3px] min-[160rem]:text-[16.7px]">
                 {project.propertyType}
               </span>
             </div>
@@ -368,7 +369,7 @@ function Collection({ data }: ProjectCollectionProps) {
         >
           <div className="flex items-center gap-4 2xl:gap-[17.9px] min-[120rem]:gap-[21.3px] min-[160rem]:gap-[26.7px]">
             <span className="bg-brand-gold h-px w-11 2xl:w-[49.3px] min-[120rem]:w-[58.5px] min-[160rem]:w-[73.5px]" />
-            <span className="font-secondary text-brand-navy text-[10px] font-medium tracking-[0.18em] uppercase sm:text-[11px] lg:text-[12px] 2xl:text-[13.4px] min-[120rem]:text-[16px] min-[160rem]:text-[20px]">
+            <span className="text-brand-navy text-[10px] font-medium tracking-[0.18em] uppercase sm:text-[11px] lg:text-[12px] 2xl:text-[13.4px] min-[120rem]:text-[16px] min-[160rem]:text-[20px]">
               {data.eyebrow}
             </span>
           </div>
@@ -378,7 +379,7 @@ function Collection({ data }: ProjectCollectionProps) {
           </h2>
           <div className="bg-brand-gold h-0.5-[70px] mt-5 sm:w-22.5 2xl:mt-[22.4px] 2xl:h-[2.2px] 2xl:w-[100.8px] min-[120rem]:mt-[26.6px] min-[120rem]:h-[2.7px] min-[120rem]:w-[119.7px] min-[160rem]:mt-[33.4px] min-[160rem]:h-[3.3px] min-[160rem]:w-[150.3px]" />
 
-          <p className="font-secondary max-w-180t-[13px] mt-5 leading-[1.8] text-[#4e5564] sm:text-[14px] lg:text-[15px] xl:text-[16px] 2xl:mt-[22.4px] 2xl:max-w-[806.4px] 2xl:text-[17.9px] min-[120rem]:mt-[26.6px] min-[120rem]:max-w-[957.6px] min-[120rem]:text-[21.3px] min-[160rem]:mt-[33.4px] min-[160rem]:max-w-[1202.4px] min-[160rem]:text-[26.7px]">
+          <p className="max-w-180t-[13px] mt-5 leading-[1.8] text-[#4e5564] sm:text-[14px] lg:text-[15px] xl:text-[16px] 2xl:mt-[22.4px] 2xl:max-w-[806.4px] 2xl:text-[17.9px] min-[120rem]:mt-[26.6px] min-[120rem]:max-w-[957.6px] min-[120rem]:text-[21.3px] min-[160rem]:mt-[33.4px] min-[160rem]:max-w-[1202.4px] min-[160rem]:text-[26.7px]">
             {data.description}
           </p>
         </m.header>
