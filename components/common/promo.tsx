@@ -158,7 +158,9 @@ export default function PromoOverlay({
         <div className="perspective-[700px] min-[160rem]:perspective-distant">
           <div
             className={`transition-[transform,opacity] duration-300 ease-out ${
-              flipping ? 'transform-[rotateY(88deg)] opacity-0' : 'transform-[rotateY(0deg)] opacity-100'
+              flipping
+                ? 'transform-[rotateY(88deg)] opacity-0'
+                : 'transform-[rotateY(0deg)] opacity-100'
             }`}
           >
             <div className="relative origin-top animate-[promo-sway_7s_ease-in-out_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">

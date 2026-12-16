@@ -8,8 +8,7 @@ import Core from './core';
 import AboutInfinium from './about';
 gsap.registerPlugin(ScrollTrigger);
 export default function HeroCoreTransition() {
-
-// export default function HeroCoreTransition({ children }: { children: ReactNode }) {
+  // export default function HeroCoreTransition({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   // const projectsLayerRef = useRef<HTMLDivElement>(null);
@@ -22,7 +21,7 @@ export default function HeroCoreTransition() {
     // const inner = projectsInnerRef.current;
     // if (!wrap || !heroBox || !layer || !inner) return;
 
-    if (!wrap || !heroBox ) return;
+    if (!wrap || !heroBox) return;
 
     const ctx = gsap.context(() => {
       const q = <T extends Element>(sel: string) => wrap.querySelector<T>(sel);
@@ -648,8 +647,7 @@ export default function HeroCoreTransition() {
           transformOrigin: '50% 50%',
         }}
       >
-                           <AboutInfinium />
-
+        <AboutInfinium />
       </div>
 
       {/* ==================================================

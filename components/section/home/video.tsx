@@ -173,10 +173,7 @@ function PlayButton({ reduceMotion }: { reduceMotion: boolean }) {
         }}
       >
         <defs>
-          <path
-            id="play-ring"
-            d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
-          />
+          <path id="play-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
         </defs>
 
         <text
@@ -185,29 +182,12 @@ function PlayButton({ reduceMotion }: { reduceMotion: boolean }) {
           letterSpacing="5.2"
           style={{ textTransform: 'uppercase', fontWeight: 500 }}
         >
-          <textPath href="#play-ring">
-            Watch the film • Watch the film •
-          </textPath>
+          <textPath href="#play-ring">Watch the film • Watch the film •</textPath>
         </text>
       </motion.svg>
 
       {/* play disc */}
-      <span
-        className="
-          relative flex h-16 w-16 items-center justify-center
-          rounded-full
-          border border-white/50
-          bg-white/15
-          text-white
-          shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-8px_18px_rgba(255,255,255,0.08),0_18px_50px_rgba(0,0,0,0.35)]
-          backdrop-blur-xl
-          transition-all duration-500
-          group-hover:scale-110
-          group-hover:bg-white
-          group-hover:text-[#27344b]
-          sm:h-20 sm:w-20
-        "
-      >
+      <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/50 bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-8px_18px_rgba(255,255,255,0.08),0_18px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-all duration-500 group-hover:scale-110 group-hover:bg-white group-hover:text-[#27344b] sm:h-20 sm:w-20">
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
@@ -261,13 +241,13 @@ export default function VideoSection() {
       {/* ambient light */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -left-40 top-10 h-1054w-105nded-full bg-[#bb8753]/[0.07] blur-[110px]"
+        className="h-1054w-105nded-full pointer-events-none absolute top-10 -left-40 bg-[#bb8753]/[0.07] blur-[110px]"
         animate={reduceMotion ? undefined : { x: [0, 60, 0], y: [0, 30, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-40 top-1/2 h-105 w-105 rounded-full bg-[#27344b]/6 blur-[120px]"
+        className="pointer-events-none absolute top-1/2 -right-40 h-105 w-105 rounded-full bg-[#27344b]/6 blur-[120px]"
         animate={reduceMotion ? undefined : { x: [0, -60, 0], y: [0, -30, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
       />
@@ -291,35 +271,26 @@ export default function VideoSection() {
           </motion.div>
 
           {/* big glass heading */}
-<h2 className="font-primary text-[22px] leading-none font-normal tracking-[-0.03em] whitespace-nowrap sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]">
-  <motion.span variants={lineVariants}>
-    <GlassText duration={7}>
-      Experience the <span className="italic">Infinium</span> Difference
-    </GlassText>
-  </motion.span>
-</h2>
+          <h2 className="font-primary text-[22px] leading-none font-normal tracking-[-0.03em] whitespace-nowrap sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]">
+            <motion.span variants={lineVariants}>
+              <GlassText duration={7}>
+                Experience the <span className="italic">Infinium</span> Difference
+              </GlassText>
+            </motion.span>
+          </h2>
         </motion.div>
 
         {/* =====================  VIDEO FRAME  ===================== */}
         <div ref={frameRef} className="relative mx-auto w-full max-w-7xl">
           {/* glow under the frame */}
-        <div
-  aria-hidden
-  className="pointer-events-none absolute inset-x-[8%] -bottom-8 h-24 rounded-full bg-[#27344b]/30 blur-3xl"
-/>
-        <motion.div
-  style={reduceMotion ? undefined : { scale, borderRadius: radius }}
-  className="
-    relative aspect-video w-full overflow-hidden
-    rounded-2xl
-    bg-black
-    shadow-[0_8px_24px_-14px_rgba(10,20,50,0.22)]
-    ring-1 ring-black/10
-    will-change-transform
-    sm:rounded-[20px]
-    sm:shadow-[0_18px_45px_-22px_rgba(10,20,50,0.28)]
-  "
->
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-[8%] -bottom-8 h-24 rounded-full bg-[#27344b]/30 blur-3xl"
+          />
+          <motion.div
+            style={reduceMotion ? undefined : { scale, borderRadius: radius }}
+            className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-[0_8px_24px_-14px_rgba(10,20,50,0.22)] ring-1 ring-black/10 will-change-transform sm:rounded-[20px] sm:shadow-[0_18px_45px_-22px_rgba(10,20,50,0.28)]"
+          >
             <AnimatePresence mode="wait">
               {!isPlaying ? (
                 <motion.button
@@ -358,7 +329,12 @@ export default function VideoSection() {
                       aria-hidden
                       className="pointer-events-none absolute inset-y-0 left-[-30%] w-[20%] skew-x-[-18deg] bg-linear-to-r from-transparent via-white/[0.14] to-transparent blur-lg"
                       animate={{ x: ['0%', '800%'] }}
-                      transition={{ duration: 6, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
+                      transition={{
+                        duration: 6,
+                        repeat: Infinity,
+                        repeatDelay: 2,
+                        ease: 'easeInOut',
+                      }}
                     />
                   )}
 
@@ -371,19 +347,18 @@ export default function VideoSection() {
                   </motion.span>
 
                   {/* glass chips */}
-                 {/* Desktop-only labels */}
-<div className="hidden sm:block">
-
-  <div className="absolute right-7 bottom-7">
-    <Chip className="flex items-center gap-2">
-      <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e6c48f] opacity-70" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e6c48f]" />
-      </span>
-      Play
-    </Chip>
-  </div>
-</div>
+                  {/* Desktop-only labels */}
+                  <div className="hidden sm:block">
+                    <div className="absolute right-7 bottom-7">
+                      <Chip className="flex items-center gap-2">
+                        <span className="relative flex h-2 w-2">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e6c48f] opacity-70" />
+                          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e6c48f]" />
+                        </span>
+                        Play
+                      </Chip>
+                    </div>
+                  </div>
                 </motion.button>
               ) : (
                 <motion.div
