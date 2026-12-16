@@ -227,6 +227,7 @@ export default function EnquiryModal({
                     <ContactForm
                       isDownload={isDownload}
                       brochureUrl={brochureUrl}
+                      projectName={projectName}
                       onSuccess={onClose}
                     />
                   </div>

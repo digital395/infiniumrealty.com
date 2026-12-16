@@ -10,6 +10,7 @@ import {
   type Variants,
 } from 'framer-motion';
 import { ArrowRight, CheckCircle2, ChevronDown, Check } from 'lucide-react';
+import { saveLeadVerification } from '@/utils/LeadVerification';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -370,12 +371,14 @@ const SubmitButton = memo(function SubmitButton({
 type ContactFormProps = {
   isDownload?: boolean;
   brochureUrl?: string;
+  projectName?: string;
   onSuccess?: () => void;
 };
 
 export default function ContactForm({
   isDownload = false,
   brochureUrl,
+  projectName,
   onSuccess,
 }: ContactFormProps) {
   const shouldReduceMotion = !!useReducedMotion();
@@ -383,7 +386,7 @@ export default function ContactForm({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [project, setProject] = useState('');
+  const [project, setProject] = useState(projectName ?? '');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -399,7 +402,11 @@ export default function ContactForm({
   const handlePhone = useCallback((value: string) => setPhone(value), []);
   const handleProject = useCallback((value: string) => setProject(value), []);
   const handleMessage = useCallback((value: string) => setMessage(value), []);
-
+  useEffect(() => {
+    if (isDownload && projectName) {
+      setProject(projectName);
+    }
+  }, [isDownload, projectName]);
   // Validation (cheap, regexes are hoisted)
   const isNameValid = NAME_FULL.test(name.trim());
   const isPhoneValid = PHONE_FULL.test(phone);
@@ -436,6 +443,7 @@ export default function ContactForm({
       // don't blow up if the server answers with a non-JSON error page
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data?.message || 'Something went wrong');
+      saveLeadVerification();
 
       setName('');
       setEmail('');
