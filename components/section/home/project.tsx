@@ -341,41 +341,49 @@ export default function ProjectsSection() {
       Mobile: separate section
       Desktop: overlay on image
   ================================================== */}
-      <div className="relative z-20 w-full rounded-none border border-white/20 border-t-white/30 bg-white/12 p-3 text-white shadow-[0_20px_55px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl [text-shadow:0_1px_3px_rgba(0,0,0,0.65)] sm:absolute sm:right-3 sm:bottom-3 sm:left-auto sm:w-[min(330px,45%)] sm:rounded-[7px] md:right-4 md:bottom-4 lg:w-[30%] lg:max-w-87.5">
+  <div className="relative z-20 w-full rounded-none border border-white/20 border-t-white/30 bg-white/12 p-3 text-white shadow-[0_20px_55px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:absolute sm:right-3 sm:bottom-3 sm:left-auto sm:w-[min(330px,45%)] sm:rounded-[7px] md:right-4 md:bottom-4 lg:w-[30%] lg:max-w-87.5">
   {/* Gold corner accent */}
   <span className="absolute top-0 right-0 h-0.5 w-10 bg-[#bb8753]" />
   <span className="absolute top-0 right-0 h-6 w-px bg-[#bb8753]/50" />
 
-  {/* Name + Price */}
+  {/* Project Name */}
   <div className="flex items-start justify-between gap-2">
-    <h3 className="min-w-0 text-[16px] leading-tight font-semibold tracking-[-0.2px] text-white md:text-[18px]">
+    <h3 className="min-w-0 text-[16px] leading-tight tracking-[-0.2px] text-white sm:text-[17px] md:text-[19px] lg:text-[16px]">
       {currentProject.name}
     </h3>
-    <span className="shrink-0 rounded-[3px] bg-[#e2c98e] px-2 py-0.5 text-[13px] leading-snug font-bold text-[#27344b] [text-shadow:none] md:text-[14px]">
-      {currentProject.price}
-    </span>
+    {(currentProject.status === 'COMPLETED' || currentProject.price) && (
+  <span className="shrink-0 rounded-[3px] bg-brand-gold px-2 py-0.5 text-[13px] leading-snug font-bold text-white md:text-[14px]">
+    {currentProject.status === 'COMPLETED' ? 'SOLD OUT' : currentProject.price}
+  </span>
+)}
+  </div>
+
+  {/* Gold Divider */}
+  <div className="mt-1.5 flex items-center gap-1">
+    <div className="h-px w-6 bg-[#bb8753]" />
+    <div className="h-0.75 w-0.75 rounded-full bg-[#bb8753]" />
   </div>
 
   {/* Tagline */}
-  <p className="mt-1 line-clamp-1 text-[12px] leading-snug font-medium text-[#f0dcab] md:text-[13px]">
+  {/* <p className="mt-1.5 line-clamp-1 text-[12px] leading-snug text-white md:text-[13px]">
     {currentProject.tagline}
-  </p>
+  </p> */}
 
   {/* Description */}
-  <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-white/95">
+  <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug tracking-wide text-white/80">
     {currentProject.description}
   </p>
 
   {/* Location + Amenities */}
-  <div className="mt-1.5 flex items-center gap-2 border-t border-white/20 pt-1.5 text-[11px] font-medium text-white md:text-[12px]">
+  <div className="mt-1.5 flex items-center gap-2 border-t border-b border-white/10 py-1.5 text-[11px] text-white/80 md:text-[12px]">
     <span className="flex shrink-0 items-center gap-1">
-      <MapPin size={12} className="shrink-0 text-[#e2c98e]" />
+      <MapPin size={12} className="shrink-0 text-[#bb8753]" />
       {currentProject.location}
     </span>
 
     {currentProject.amenities && (
       <>
-        <span className="h-3 w-px shrink-0 bg-white/40" />
+        <span className="h-4 w-px shrink-0 bg-white/20" />
         <span className="min-w-0 truncate">{currentProject.amenities}</span>
       </>
     )}
@@ -386,7 +394,7 @@ export default function ProjectsSection() {
     <button
       type="button"
       onClick={() => handleBrochureClick(currentProject)}
-      className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-transparent px-1 text-center text-[11px] font-semibold tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753]"
+      className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-transparent px-1 text-center text-[11px] tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753]"
     >
       View Brochure
       <ArrowUpRight
@@ -397,7 +405,7 @@ export default function ProjectsSection() {
 
     <a
       href={currentProject.link}
-      className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-[#bb8753] px-1 text-center text-[11px] font-semibold tracking-wide text-white uppercase transition-all duration-300 [text-shadow:none] hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)]"
+      className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-[#bb8753] px-1 text-center text-[11px] tracking-wide text-white uppercase transition-all duration-300 hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)]"
     >
       Explore Project
       <ArrowUpRight
@@ -407,6 +415,7 @@ export default function ProjectsSection() {
     </a>
   </div>
 </div>
+
 
             </div>
 
