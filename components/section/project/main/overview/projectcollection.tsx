@@ -224,7 +224,7 @@ function ProjectCard({
           <div className="absolute top-5 left-5 rounded-full bg-white/40 px-4 py-2.5 backdrop-blur-sm sm:top-6 sm:left-6 2xl:top-[26.9px] 2xl:left-[26.9px] 2xl:px-[17.9px] 2xl:py-[11.2px] min-[120rem]:top-[31.9px] min-[120rem]:left-[31.9px] min-[120rem]:px-[21.3px] min-[120rem]:py-[13.3px] min-[160rem]:top-[40.1px] min-[160rem]:left-[40.1px] min-[160rem]:px-[26.7px] min-[160rem]:py-[16.7px]">
             {' '}
             <div className="flex items-center gap-2.5 2xl:gap-[11.2px] min-[120rem]:gap-[13.3px] min-[160rem]:gap-[16.7px]">
-              <span className="bg-brand-gold h-1.5 w-1.5 rounded-full 2xl:h-[6.7px] 2xl:w-[6.7px] min-[120rem]:h-[10px] min-[120rem]:w-[10px] min-[160rem]:h-[10px] min-[160rem]:w-[10px]" />{' '}
+              <span className="bg-brand-gold h-1.5 w-1.5 rounded-full 2xl:h-[6.7px] 2xl:w-[6.7px] min-[120rem]:h-2.5 min-[120rem]:w-2.5 min-[160rem]:h-2.5 min-[160rem]:w-2.5" />{' '}
               <span className="text-brand-navy text-[9px] font-medium tracking-[0.14em] uppercase sm:text-[10px] 2xl:text-[11.2px] min-[120rem]:text-[13.3px] min-[160rem]:text-[16.7px]">
                 {project.propertyType}
               </span>

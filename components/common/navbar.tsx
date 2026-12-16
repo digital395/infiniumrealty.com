@@ -305,7 +305,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                       className={`group focus-visible:ring-brand-gold flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[15px] text-white ring-1 transition-all duration-300 outline-none focus-visible:ring-2 ${
                         selected
                           ? 'bg-brand-gold/25 ring-brand-gold/70 shadow-md shadow-black/20'
-                          : 'bg-white/[0.06] ring-white/5 hover:bg-white/12 hover:text-[#e8bd88] hover:ring-white/20'
+                          : 'bg-white/6 ring-white/5 hover:bg-white/12 hover:text-[#e8bd88] hover:ring-white/20'
                       }`}
                     >
                       <PinIcon />
@@ -353,7 +353,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
           </div>
 
           {shown.length === 0 ? (
-            <div className="flex h-60 items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/[0.03] text-center">
+            <div className="flex h-60 items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/3 text-center">
               <div>
                 <span className="bg-brand-gold/15 mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full">
                   <BuildingIcon className="text-brand-gold h-6 w-6" />
@@ -377,7 +377,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                     key={project.label}
                     href={project.href}
                     onClick={onClose}
-                    className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/[0.06] ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
+                    className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
                   >
                     <div className="relative aspect-4/3 overflow-hidden bg-brand-navy">
                       <Image
