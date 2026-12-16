@@ -1,15 +1,63 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import type { CSSProperties, ReactNode } from 'react';
 
-type VisionItem = {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
+const clip: CSSProperties = {
+  WebkitBackgroundClip: 'text',
+  backgroundClip: 'text',
+  WebkitTextFillColor: 'transparent',
 };
 
-const visionItems: VisionItem[] = [
+function GlassText({
+  children,
+  duration = 6,
+  animateShine = true,
+}: {
+  children: ReactNode;
+  duration?: number;
+  animateShine?: boolean;
+}) {
+  return (
+    <span className="relative isolate inline-block">
+      {/* brand navy body */}
+      <span
+        className="relative inline-block pb-[0.1em]"
+        style={{
+          ...clip,
+          color: '#0B1F3A',
+          backgroundColor: '#0B1F3A',
+          filter:
+            'drop-shadow(0 1px 0 rgba(255,255,255,0.15)) drop-shadow(0 10px 20px rgba(11,31,58,0.22))',
+        }}
+      >
+        {children}
+      </span>
+
+      {/* moving gold shine */}
+      {animateShine && (
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 inline-block pb-[0.1em]"
+          style={{
+            ...clip,
+            backgroundImage:
+              'linear-gradient(105deg, transparent 0%, transparent 38%, rgba(187,135,83,0.15) 43%, rgba(187,135,83,0.9) 48%, rgba(255,226,170,1) 50%, rgba(187,135,83,0.8) 52%, rgba(187,135,83,0.15) 57%, transparent 62%, transparent 100%)',
+            backgroundSize: '280% 100%',
+            backgroundRepeat: 'no-repeat',
+          }}
+          initial={{ backgroundPosition: '120% 50%' }}
+          animate={{ backgroundPosition: ['120% 50%', '-120% 50%'] }}
+          transition={{ duration, repeat: Infinity, ease: 'linear' }}
+        >
+          {children}
+        </motion.span>
+      )}
+    </span>
+  );
+}
+
+const visionItems = [
   {
     id: '01',
     title: 'Transparency',
@@ -41,162 +89,64 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function OurVision() {
   const shouldReduceMotion = useReducedMotion();
 
+  const reveal = (delay = 0) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: { duration: 0.8, delay, ease },
+  });
+
   return (
-    <section className="w-full overflow-hidden bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-[5.5%] lg:py-18">
+    <section className="w-full overflow-hidden bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-[5.5%] lg:py-24">
       <div className="mx-auto w-full max-w-360">
-        {/* --------------------------------
-            TOP CONTENT
-        --------------------------------- */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[20%_1fr] lg:gap-8">
-          {/* Small Label */}
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 10,
-                  }
-            }
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.3,
-            }}
-            transition={{
-              duration: 0.7,
-              ease,
-            }}
-            className="pt-1 lg:pt-2"
-          >
-            <p className="font-secondary text-[9px] font-medium tracking-[0.18em] text-[#5c5260] uppercase sm:text-[10px]">
+        {/* Label + vision statement */}
+        <motion.div {...reveal()} className="mx-auto max-w-275 text-center">
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-[#bb8753]" />
+            <p className="font-secondary text-[12px] font-medium tracking-[0.25em] text-[#bb8753] uppercase sm:text-[14px]">
               Our Vision
             </p>
-          </motion.div>
-
-          {/* Vision Statement */}
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 20,
-                  }
-            }
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.25,
-            }}
-            transition={{
-              duration: 0.9,
-              ease,
-            }}
-          >
-            <h2 className="text-[28px] leading-[1.12] font-normal tracking-[-0.4px] text-[#26304b] sm:text-[34px] md:text-[40px] lg:text-[42px] xl:text-[46px]">
-              To create value for all our customers and stakeholders, across our passionate journey
-              of delivering vibrant living spaces, thereby enriching people's lifestyles at every
-              given opportunity.
-            </h2>
-          </motion.div>
-        </div>
-
-        {/* --------------------------------
-            VALUES
-        --------------------------------- */}
-        <div className="mt-12 sm:mt-14 lg:mt-16">
-          {/* Mobile horizontal scroll */}
-          <div className="-mx-5 scrollbar-none overflow-x-auto px-5 [-ms-overflow-style:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-            <div className="flex w-max gap-5 lg:grid lg:w-full lg:grid-cols-4 lg:gap-10">
-              {visionItems.map((item, index) => (
-                <VisionCard
-                  key={item.id}
-                  item={item}
-                  index={index}
-                  shouldReduceMotion={shouldReduceMotion}
-                />
-              ))}
-            </div>
+            <span className="h-px w-10 bg-[#bb8753]" />
           </div>
-        </div>
+
+          <h2 className="text-[22px] leading-none font-normal tracking-[-0.03em] sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]">
+            <GlassText animateShine={!shouldReduceMotion} duration={8}>
+              Vibrant spaces. Richer lives. Lasting value.{' '}
+            </GlassText>
+          </h2>
+        </motion.div>
+
+        {/* Values */}
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
+          {visionItems.map((item, index) => (
+            <motion.li key={item.id} {...reveal(index * 0.1)} className="h-full">
+              <div className="group relative flex h-full flex-col overflow-hidden rounded-tl-[48px] rounded-tr-xl rounded-br-[48px] rounded-bl-xl border border-[#27344b]/10 bg-[#faf7f2] p-6 transition-all duration-500 hover:-translate-y-2 hover:bg-[#172344] hover:shadow-[0_30px_50px_-25px_rgba(11,31,58,0.6)] lg:p-8">
+                {/* Large number */}
+                <span className="pointer-events-none absolute top-3 right-5 text-[64px] leading-none font-light text-[#bb8753]/25 transition-colors duration-500 group-hover:text-[#e2c98e]/40">
+                  {item.id}
+                </span>
+
+                <div className="flex h-18 w-18 items-center justify-center rounded-full bg-white shadow-[0_10px_25px_-12px_rgba(11,31,58,0.35)]">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-11 w-11 object-contain transition-transform duration-500 group-hover:scale-110"
+                  />
+                </div>
+
+                <h3 className="mt-8 text-[21px] leading-tight font-normal text-[#18213f] transition-colors duration-500 group-hover:text-white">
+                  {item.title}
+                </h3>
+                <span className="mt-4 block h-0.5 w-10 bg-[#bb8753] transition-all duration-500 group-hover:w-20" />
+                <p className="font-secondary mt-4 text-[14px] leading-[1.6] text-[#5f6472] transition-colors duration-500 group-hover:text-white/80">
+                  {item.description}
+                </p>
+              </div>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
-  );
-}
-
-function VisionCard({
-  item,
-  index,
-  shouldReduceMotion,
-}: {
-  item: VisionItem;
-  index: number;
-  shouldReduceMotion: boolean | null;
-}) {
-  return (
-    <motion.article
-      initial={
-        shouldReduceMotion
-          ? false
-          : {
-              opacity: 0,
-              y: 25,
-            }
-      }
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.2,
-      }}
-      transition={{
-        duration: 0.7,
-        delay: index * 0.08,
-        ease,
-      }}
-      className="w-[72vw] max-w-77.5 shrink-0 lg:w-auto lg:max-w-none"
-    >
-      {/* Icon */}
-      <div className="flex h-31.25 items-center justify-center sm:h-33.75 lg:h-36.25">
-        <img
-          src={item.icon}
-          alt=""
-          aria-hidden="true"
-          className="h-20.5 w-20.5 object-contain sm:h-23 sm:w-23 lg:h-26.25 lg:w-26.25"
-        />
-      </div>
-
-      {/* Divider */}
-      <div className="h-px w-full bg-[#8d8b8b]" />
-
-      {/* Content */}
-      <div className="pt-5 lg:pt-5">
-        {/* Number */}
-        <p className="font-secondary text-[8px] font-medium tracking-[0.12em] text-[#c7a77d]">
-          {item.id}
-        </p>
-
-        {/* Title */}
-        <h3
-          className={`mt-3 text-[20px] leading-none font-normal text-[#465066] sm:text-[21px] lg:text-[22px] ${index === 2 ? 'text-[#18213f]' : ''} `}
-        >
-          {item.title}
-        </h3>
-
-        {/* Description */}
-        <p className="font-secondary mt-5 max-w-65 text-[10px] leading-[1.4] text-[#c1b8b1] sm:text-[11px]">
-          {item.description}
-        </p>
-      </div>
-    </motion.article>
   );
 }

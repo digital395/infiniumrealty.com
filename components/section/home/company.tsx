@@ -233,7 +233,7 @@ export default function GroupOfCompanies() {
           </motion.div>
 
           {/* heading */}
-          <h2 className="font-primary text-[22px] leading-none font-normal tracking-[-0.03em] whitespace-nowrap sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]">
+          <h2 className="text-[22px] leading-none font-normal tracking-[-0.03em] whitespace-nowrap sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]">
             <span className="block overflow-hidden pb-[0.08em]">
               <motion.span variants={lineVariants} className="block">
                 <GlassText duration={6.5}>Group of Companies</GlassText>
