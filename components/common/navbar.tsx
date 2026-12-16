@@ -937,7 +937,7 @@ function NavbarInner() {
             href={navbarData.logo.href}
             aria-label={navbarData.logo.alt}
             onClick={closeMenus}
-            className="relative z-10 flex w-28 shrink-0 items-center sm:w-32 lg:w-35 2xl:w-[164px] min-[120rem]:w-[195px] min-[160rem]:w-[244px]"
+            className="relative z-10 flex w-28 shrink-0 items-center sm:w-32 lg:w-35 2xl:w-41 min-[120rem]:w-48.75 min-[160rem]:w-61"
           >
             {/* PERF: hover zoom is a CSS transform (was a framer-motion component) */}
             <div className="w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035] motion-reduce:transform-none">
@@ -989,7 +989,7 @@ function NavbarInner() {
                     setOpenItem(null);
                   }
                 }}
-                className={`${menuButtonClass} hidden h-9 gap-2.5 bg-white/10 px-3.5 text-[13px] tracking-wide lg:flex 2xl:h-[40px] 2xl:gap-[12px] 2xl:px-[16px] 2xl:text-[14px] min-[120rem]:h-[47px] min-[120rem]:gap-3.5 min-[120rem]:px-[19px] min-[120rem]:text-[16.5px] min-[160rem]:h-[59px] min-[160rem]:gap-4 min-[160rem]:px-[23px] min-[160rem]:text-[20px]`}
+                className={`${menuButtonClass} hidden h-9 gap-2.5 bg-white/10 px-3.5 text-[13px] tracking-wide lg:flex 2xl:h-10 2xl:gap-3 2xl:px-4 2xl:text-[14px] min-[120rem]:h-11.75 min-[120rem]:gap-3.5 min-[120rem]:px-4.75 min-[120rem]:text-[16.5px] min-[160rem]:h-14.75 min-[160rem]:gap-4 min-[160rem]:px-5.75 min-[160rem]:text-[20px]`}
               >
                 <span>MENU</span>
                 <MenuIcon open={menuOpen} />
