@@ -3,24 +3,26 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Hero from './hero/hero';
+// import Hero from './hero/hero';
 import Core from './core';
-
+import AboutInfinium from './about';
 gsap.registerPlugin(ScrollTrigger);
+export default function HeroCoreTransition() {
 
-export default function HeroCoreTransition({ children }: { children: ReactNode }) {
+// export default function HeroCoreTransition({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
-  const projectsLayerRef = useRef<HTMLDivElement>(null);
-  const projectsInnerRef = useRef<HTMLDivElement>(null);
+  // const projectsLayerRef = useRef<HTMLDivElement>(null);
+  // const projectsInnerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
     const heroBox = heroRef.current;
-    const layer = projectsLayerRef.current;
-    const inner = projectsInnerRef.current;
+    // const layer = projectsLayerRef.current;
+    // const inner = projectsInnerRef.current;
+    // if (!wrap || !heroBox || !layer || !inner) return;
 
-    if (!wrap || !heroBox || !layer || !inner) return;
+    if (!wrap || !heroBox ) return;
 
     const ctx = gsap.context(() => {
       const q = <T extends Element>(sel: string) => wrap.querySelector<T>(sel);
@@ -74,7 +76,7 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
       // HELPERS
       // --------------------------------------------------
 
-      const overflow = () => Math.max(0, inner.offsetHeight - layer.offsetHeight);
+      // const overflow = () => Math.max(0, inner.offsetHeight - layer.offsetHeight);
 
       // --------------------------------------------------
       // CURTAIN
@@ -102,31 +104,31 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
       // PROJECT CENTER LINE
       // --------------------------------------------------
 
-      const LINE_H = 2;
+      // const LINE_H = 2;
 
-      const box = {
-        w: 0,
-        h: LINE_H,
-        r: LINE_H / 2,
-      };
+      // const box = {
+      //   w: 0,
+      //   h: LINE_H,
+      //   r: LINE_H / 2,
+      // };
 
-      const applyBox = () => {
-        const vw = layer.offsetWidth;
-        const vh = layer.offsetHeight;
+      // const applyBox = () => {
+      //   const vw = layer.offsetWidth;
+      //   const vh = layer.offsetHeight;
 
-        const x = Math.max(0, (vw - box.w) / 2);
-        const y = Math.max(0, (vh - box.h) / 2);
+      //   const x = Math.max(0, (vw - box.w) / 2);
+      //   const y = Math.max(0, (vh - box.h) / 2);
 
-        layer.style.clipPath = `inset(
-          ${y}px
-          ${x}px
-          ${y}px
-          ${x}px
-          round ${box.r}px
-        )`;
-      };
+      //   layer.style.clipPath = `inset(
+      //     ${y}px
+      //     ${x}px
+      //     ${y}px
+      //     ${x}px
+      //     round ${box.r}px
+      //   )`;
+      // };
 
-      applyBox();
+      // applyBox();
 
       // --------------------------------------------------
       // INITIAL STATES
@@ -221,12 +223,12 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         force3D: true,
       });
 
-      gsap.set(inner, {
-        scale: 1.7,
-        y: 0,
-        transformOrigin: `50% ${window.innerHeight / 2}px`,
-        force3D: true,
-      });
+      // gsap.set(inner, {
+      //   scale: 1.7,
+      //   y: 0,
+      //   transformOrigin: `50% ${window.innerHeight / 2}px`,
+      //   force3D: true,
+      // });
 
       // --------------------------------------------------
       // MAIN SCROLL TIMELINE
@@ -493,131 +495,131 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
       // CORE FADE
       // ==================================================
 
-      const FADE_START = 2.8;
-      const FADE_DURATION = 0.5;
+      // const FADE_START = 2.8;
+      // const FADE_DURATION = 0.5;
 
-      tl.to(
-        content,
-        {
-          opacity: 0,
-          y: -24,
-          filter: 'blur(8px)',
-          duration: FADE_DURATION,
-          ease: 'power2.inOut',
-        },
-        FADE_START,
-      );
+      // tl.to(
+      //   content,
+      //   {
+      //     opacity: 0,
+      //     y: -24,
+      //     filter: 'blur(8px)',
+      //     duration: FADE_DURATION,
+      //     ease: 'power2.inOut',
+      //   },
+      //   FADE_START,
+      // );
 
-      tl.to(
-        infinity,
-        {
-          opacity: 0,
-          scale: 1.25,
-          duration: FADE_DURATION,
-          ease: 'power2.inOut',
-        },
-        FADE_START,
-      );
+      // tl.to(
+      //   infinity,
+      //   {
+      //     opacity: 0,
+      //     scale: 1.25,
+      //     duration: FADE_DURATION,
+      //     ease: 'power2.inOut',
+      //   },
+      //   FADE_START,
+      // );
 
-      tl.to(
-        sky,
-        {
-          opacity: 0,
-          y: 40,
-          duration: FADE_DURATION,
-          ease: 'power2.inOut',
-        },
-        FADE_START,
-      );
+      // tl.to(
+      //   sky,
+      //   {
+      //     opacity: 0,
+      //     y: 40,
+      //     duration: FADE_DURATION,
+      //     ease: 'power2.inOut',
+      //   },
+      //   FADE_START,
+      // );
 
-      tl.to(
-        frame,
-        {
-          opacity: 0,
-          duration: FADE_DURATION,
-          ease: 'power2.inOut',
-        },
-        FADE_START,
-      );
+      // tl.to(
+      //   frame,
+      //   {
+      //     opacity: 0,
+      //     duration: FADE_DURATION,
+      //     ease: 'power2.inOut',
+      //   },
+      //   FADE_START,
+      // );
 
-      tl.to(
-        glow,
-        {
-          opacity: 0,
-          duration: FADE_DURATION,
-          ease: 'power2.inOut',
-        },
-        FADE_START,
-      );
+      // tl.to(
+      //   glow,
+      //   {
+      //     opacity: 0,
+      //     duration: FADE_DURATION,
+      //     ease: 'power2.inOut',
+      //   },
+      //   FADE_START,
+      // );
 
       // ==================================================
       // PHASE 7
       // PROJECTS REVEAL
       // ==================================================
 
-      const LINE_START = FADE_START + FADE_DURATION;
+      // const LINE_START = FADE_START + FADE_DURATION;
 
-      // Horizontal line expands
-      tl.to(
-        box,
-        {
-          w: () => layer.offsetWidth,
+      // // Horizontal line expands
+      // tl.to(
+      //   box,
+      //   {
+      //     w: () => layer.offsetWidth,
 
-          duration: 0.5,
+      //     duration: 0.5,
 
-          ease: 'power2.out',
+      //     ease: 'power2.out',
 
-          onUpdate: applyBox,
-        },
-        LINE_START,
-      );
+      //     onUpdate: applyBox,
+      //   },
+      //   LINE_START,
+      // );
 
-      // Vertical expansion
-      tl.to(
-        box,
-        {
-          h: () => layer.offsetHeight,
+      // // Vertical expansion
+      // tl.to(
+      //   box,
+      //   {
+      //     h: () => layer.offsetHeight,
 
-          r: 0,
+      //     r: 0,
 
-          duration: 0.8,
+      //     duration: 0.8,
 
-          ease: 'power3.inOut',
+      //     ease: 'power3.inOut',
 
-          onUpdate: applyBox,
-        },
-        LINE_START + 0.5,
-      );
+      //     onUpdate: applyBox,
+      //   },
+      //   LINE_START + 0.5,
+      // );
 
-      // Projects scale into place
-      tl.to(
-        inner,
-        {
-          scale: 1,
+      // // Projects scale into place
+      // tl.to(
+      //   inner,
+      //   {
+      //     scale: 1,
 
-          duration: 0.8,
+      //     duration: 0.8,
 
-          ease: 'power2.out',
-        },
-        LINE_START + 0.5,
-      );
+      //     ease: 'power2.out',
+      //   },
+      //   LINE_START + 0.5,
+      // );
 
       // ==================================================
       // PHASE 8
       // PROJECTS SCROLL
       // ==================================================
 
-      tl.to(
-        inner,
-        {
-          y: () => -overflow(),
+      // tl.to(
+      //   inner,
+      //   {
+      //     y: () => -overflow(),
 
-          duration: 1,
+      //     duration: 1,
 
-          ease: 'none',
-        },
-        LINE_START + 1.3,
-      );
+      //     ease: 'none',
+      //   },
+      //   LINE_START + 1.3,
+      // );
 
       // --------------------------------------------------
       // REFRESH
@@ -646,126 +648,8 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
           transformOrigin: '50% 50%',
         }}
       >
-        <Hero
-          slides={[
-            {
-              type: 'video',
-              src: '/videos/hero.mp4',
-            },
+                           <AboutInfinium />
 
-            {
-              type: 'property',
-
-              backgroundImage: '/images/home/hero/bg.webp',
-
-              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
-
-              buildingImage: '/images/home/hero/altitude.webp',
-
-              eyebrow: "THE SKY ISN'T THE LIMIT",
-
-              title: "T'S THE SETTING",
-
-              configuration: 'PREMIUM',
-
-              bhk: '2, 3, 3.5 & 4 BHK',
-
-              apartmentType: 'APARTMENTS',
-
-              location: 'GANAPATHY',
-
-              rera: 'TN/11/Building/0366/2024',
-
-              reraUrl: 'www.rera.tn.gov.in',
-
-              reraQr: '/images/home/hero/reraqr/altitude.webp',
-            },
-
-            {
-              type: 'property',
-
-              backgroundImage: '/images/home/hero/bg.webp',
-
-              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
-
-              buildingImage: '/images/home/hero/central16.webp',
-
-              eyebrow: 'A RARER KIND OF ADDRESS.',
-
-              title: 'A MORE PERSONAL KIND OF LIVING.',
-
-              configuration: 'EXCLUSIVE',
-
-              bhk: '4 BHK',
-
-              apartmentType: 'MEDITERRANEAN-INSPIRED VILLAS',
-
-              location: 'RAMANATHAPURAM | COIMBATORE',
-
-              rera: 'TN/11/building/00261/2023',
-
-              reraUrl: 'https://www.rera.tn.gov.in/',
-
-              reraQr: '/images/home/hero/reraqr/central16.webp',
-            },
-
-            {
-              type: 'property',
-
-              backgroundImage: '/images/home/hero/bg.webp',
-
-              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
-
-              buildingImage: '/images/home/hero/lotusmeadows.webp',
-
-              eyebrow: 'MORE ROOM TO GROW.',
-
-              title: 'MORE REASONS TO BELONG.',
-
-              configuration: '',
-
-              bhk: '3 & 4 BHK',
-
-              apartmentType: 'LIFESTYLE VILLAS',
-
-              location: 'SARAVANAMPATTI | COIMBATORE',
-
-              rera: 'TN/11/Building/0241/2025',
-
-              reraUrl: 'https://www.rera.tn.gov.in/',
-
-              reraQr: '/images/home/hero/reraqr/lotusmeadows.webp',
-            },
-
-            {
-              type: 'property',
-
-              backgroundImage: '/images/home/hero/bg.webp',
-
-              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
-
-              buildingImage: '/images/home/hero/harmony.webp',
-
-              eyebrow: 'TWO WAYS TO LIVE.',
-
-              title: 'ONE BEAUTIFULLY BALANCED ADDRESS.',
-
-              configuration: 'PREMIUM',
-
-              bhk: '3 BHK APARTMENTS',
-
-              apartmentType: '3 & 4 BHK VILLAS',
-
-              location: 'OFF AVINASHI ROAD | COIMBATORE',
-
-              rera: 'TNRERA/11/BLG/0373/2026',
-
-              reraUrl: 'https://www.rera.tn.gov.in/',
-
-              reraQr: '/images/home/hero/reraqr/harmony.webp',
-            },
-          ]}
-        />
       </div>
 
       {/* ==================================================
@@ -778,7 +662,7 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
           PROJECTS
       ================================================== */}
 
-      <div
+      {/* <div
         ref={projectsLayerRef}
         className="absolute inset-0 z-40 overflow-hidden bg-white"
         style={{
@@ -788,7 +672,7 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         <div ref={projectsInnerRef} className="absolute top-0 left-0 w-full will-change-transform">
           {children}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
