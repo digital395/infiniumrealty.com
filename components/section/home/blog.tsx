@@ -3,9 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { type ReactNode } from 'react';
-
+import { ArrowUpRight, CalendarDays } from 'lucide-react';
 import { octoberBlogDetails } from '@/data/blogs/octoberBlogDetails';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -185,66 +184,51 @@ export default function BlogSection() {
           viewport={{ once: true, amount: 0.1 }}
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
         >
-          {latestPosts.map((post, index) => (
-            <motion.article
-              key={post.slug}
-              variants={cardVariants}
-              whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-              transition={{
-                duration: 0.3,
-                ease: 'easeInOut',
-              }}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e9ddd1] bg-[#fffdfb] shadow-[0_6px_20px_rgba(65,45,30,0.05)] transition-shadow duration-500 hover:shadow-[0_14px_30px_rgba(65,45,30,0.1)]"
-            >
-              <Link
-                href={`/blog/${post.slug}`}
-                aria-label={`Read ${post.title}`}
-                className="flex h-full flex-col outline-none focus-visible:ring-2 focus-visible:ring-[#bd8b55] focus-visible:ring-inset"
-              >
-                {/* Image */}
-                <div className="relative aspect-[1.55/1] w-full overflow-hidden bg-[#e5d9ce]">
-                  <Image
-                    src={post.heroImage}
-                    alt={post.heroAlt || post.title}
-                    fill
-                    priority={index === 0}
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
+       {latestPosts.map((post, index) => (
+  <motion.article
+    key={post.slug}
+    variants={cardVariants}
+    whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+    transition={{ duration: 0.3, ease: 'easeInOut' }}
+    className="group relative overflow-hidden rounded-2xl border border-[#e9ddd1] bg-[#e5d9ce] shadow-[0_6px_20px_rgba(65,45,30,0.05)] transition-shadow duration-500 hover:shadow-[0_14px_30px_rgba(65,45,30,0.15)]"
+  >
+    <Link
+      href={`/blog/${post.slug}`}
+      aria-label={`Read ${post.title}`}
+      className="relative block aspect-[1.35/1] w-full outline-none focus-visible:ring-2 focus-visible:ring-[#bd8b55] focus-visible:ring-inset"
+    >
+      <Image
+        src={post.heroImage}
+        alt={post.heroAlt || post.title}
+        fill
+        priority={index === 0}
+        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      />
 
-                  <div className="absolute inset-0 bg-linear-to-t from-[#211811]/40 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
-                </div>
+      {/* soft shade so the badges stay readable on any image */}
+      <div className="absolute inset-0 bg-linear-to-t from-[#211811]/50 via-transparent to-[#211811]/20 opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
-                {/* Content */}
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="text-[18px] leading-[1.35] font-medium tracking-[-0.2px] text-[#49382d] transition-colors duration-300 group-hover:text-[#b5824c] sm:text-[19px] lg:text-[20px]">
-                    {post.title}
-                  </h3>
+      {/* Date badge */}
+      <time
+        dateTime={post.date}
+        className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/45 px-3 py-1 text-[11px] font-medium tracking-wide text-[#49382d] shadow-md shadow-black/15 backdrop-blur-sm sm:top-4 sm:left-4 sm:text-[12px]"
+      >
+        <CalendarDays size={13} strokeWidth={1.8} className="text-[#bd8b55]" />
+        {new Date(post.date).toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        })}
+      </time>
 
-                  {/* Date + Read More */}
-                  <div className="mt-4 flex items-center justify-between border-t border-[#eee5dc] pt-4">
-                    <div className="flex flex-col">
-                      <span className="text-[10px] font-medium tracking-wide text-[#a39488]">
-                        {new Date(post.date).toLocaleDateString('en-IN', {
-                          day: '2-digit',
-                          month: 'short',
-                          year: 'numeric',
-                        })}
-                      </span>
-
-                      <span className="mt-0.5 text-[12px] font-semibold tracking-wide text-[#8a7563] transition-colors duration-300 group-hover:text-[#bd8b55] sm:text-[13px]">
-                        Read Article
-                      </span>
-                    </div>
-
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e9ded3] bg-white text-[#bd8b55] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#bd8b55] group-hover:bg-[#bd8b55] group-hover:text-white">
-                      <ArrowUpRight size={16} strokeWidth={1.7} />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </motion.article>
-          ))}
+      {/* Arrow */}
+      <span className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#bd8b55] shadow-md shadow-black/15 transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#bd8b55] group-hover:text-white sm:right-4 sm:bottom-4">
+        <ArrowUpRight size={16} strokeWidth={1.8} />
+      </span>
+    </Link>
+  </motion.article>
+))}
         </motion.div>
       </div>
     </section>

@@ -341,75 +341,73 @@ export default function ProjectsSection() {
       Mobile: separate section
       Desktop: overlay on image
   ================================================== */}
-              <div className="relative z-20 w-full rounded-none border border-white/20 border-t-white/30 bg-white/12 p-3 text-white shadow-[0_20px_55px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:absolute sm:right-3 sm:bottom-3 sm:left-auto sm:w-[min(330px,45%)] sm:rounded-[7px] sm:border-white/20 sm:bg-white/12 sm:p-3 md:right-4 md:bottom-4 lg:w-[30%] lg:max-w-87.5">
-                {/* Gold corner accent */}
-                <span className="absolute top-0 right-0 h-0.5 w-10 bg-[#bb8753]" />
-                <span className="absolute top-0 right-0 h-6 w-px bg-[#bb8753]/50" />
+      <div className="relative z-20 w-full rounded-none border border-white/20 border-t-white/30 bg-white/12 p-3 text-white shadow-[0_20px_55px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl [text-shadow:0_1px_3px_rgba(0,0,0,0.65)] sm:absolute sm:right-3 sm:bottom-3 sm:left-auto sm:w-[min(330px,45%)] sm:rounded-[7px] md:right-4 md:bottom-4 lg:w-[30%] lg:max-w-87.5">
+  {/* Gold corner accent */}
+  <span className="absolute top-0 right-0 h-0.5 w-10 bg-[#bb8753]" />
+  <span className="absolute top-0 right-0 h-6 w-px bg-[#bb8753]/50" />
 
-                {/* Project Name */}
-                <h3 className="text-[14px] leading-tight tracking-[-0.2px] text-white sm:text-[17px] md:text-[19px] lg:text-[21px]">
-                  {currentProject.name}
-                </h3>
+  {/* Name + Price */}
+  <div className="flex items-start justify-between gap-2">
+    <h3 className="min-w-0 text-[16px] leading-tight font-semibold tracking-[-0.2px] text-white md:text-[18px]">
+      {currentProject.name}
+    </h3>
+    <span className="shrink-0 rounded-[3px] bg-[#e2c98e] px-2 py-0.5 text-[13px] leading-snug font-bold text-[#27344b] [text-shadow:none] md:text-[14px]">
+      {currentProject.price}
+    </span>
+  </div>
 
-                {/* Gold Divider */}
-                <div className="mt-1.5 flex items-center gap-1">
-                  <div className="h-px w-6 bg-[#bb8753]" />
-                  <div className="h-0.75 w-0.75 rounded-full bg-[#bb8753]" />
-                </div>
+  {/* Tagline */}
+  <p className="mt-1 line-clamp-1 text-[12px] leading-snug font-medium text-[#f0dcab] md:text-[13px]">
+    {currentProject.tagline}
+  </p>
 
-                {/* Tagline */}
-                <p className="mt-1.5 text-[12px] leading-snug text-white/90 sm:text-[11px] md:text-xs">
-                  {currentProject.tagline}
-                </p>
+  {/* Description */}
+  <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-white/95">
+    {currentProject.description}
+  </p>
 
-                {/* Description */}
-                <p className="mt-1 text-[12px] leading-snug tracking-wide text-white/70 sm:text-[9px] md:text-[10px]">
-                  {currentProject.description}
-                </p>
-                <p className="mt-2 text-[16px] font-semibold tracking-wide text-[#e2c98e] sm:text-[18px] lg:text-[20px]">
-                  {currentProject.price}
-                </p>
-                {/* Features */}
-                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-b border-white/10 py-2 text-[12px] text-white/80 sm:text-[9px] md:text-[10px]">
-                  <span className="flex items-center gap-1">
-                    <MapPin size={12} className="shrink-0 text-[#bb8753]" />
-                    {currentProject.location}
-                  </span>
+  {/* Location + Amenities */}
+  <div className="mt-1.5 flex items-center gap-2 border-t border-white/20 pt-1.5 text-[11px] font-medium text-white md:text-[12px]">
+    <span className="flex shrink-0 items-center gap-1">
+      <MapPin size={12} className="shrink-0 text-[#e2c98e]" />
+      {currentProject.location}
+    </span>
 
-                  {currentProject.amenities && (
-                    <>
-                      <span className="h-5 w-px bg-white/20" />
-                      <span className="text-white/70">{currentProject.amenities}</span>
-                    </>
-                  )}
-                </div>
+    {currentProject.amenities && (
+      <>
+        <span className="h-3 w-px shrink-0 bg-white/40" />
+        <span className="min-w-0 truncate">{currentProject.amenities}</span>
+      </>
+    )}
+  </div>
 
-                {/* Action Buttons */}
-                <div className="mt-2 grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleBrochureClick(currentProject)}
-                    className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-transparent px-1 text-center text-[12px] tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753] sm:text-[8px]"
-                  >
-                    View Brochure
-                    <ArrowUpRight
-                      size={12}
-                      className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
-                    />
-                  </button>
+  {/* Action Buttons */}
+  <div className="mt-2 grid grid-cols-2 gap-1.5">
+    <button
+      type="button"
+      onClick={() => handleBrochureClick(currentProject)}
+      className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-transparent px-1 text-center text-[11px] font-semibold tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753]"
+    >
+      View Brochure
+      <ArrowUpRight
+        size={12}
+        className="shrink-0 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+      />
+    </button>
 
-                  <a
-                    href={currentProject.link}
-                    className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-[#bb8753] px-1 text-center text-[12px] tracking-wide text-white uppercase transition-all duration-300 hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)] sm:text-[8px]"
-                  >
-                    Explore Project
-                    <ArrowUpRight
-                      size={12}
-                      className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
-                    />
-                  </a>
-                </div>
-              </div>
+    <a
+      href={currentProject.link}
+      className="group/button flex min-h-8 items-center justify-center gap-1 border border-[#bb8753] bg-[#bb8753] px-1 text-center text-[11px] font-semibold tracking-wide text-white uppercase transition-all duration-300 [text-shadow:none] hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)]"
+    >
+      Explore Project
+      <ArrowUpRight
+        size={12}
+        className="shrink-0 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+      />
+    </a>
+  </div>
+</div>
+
             </div>
 
             {/* =====================================================
