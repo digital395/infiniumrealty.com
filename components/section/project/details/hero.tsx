@@ -127,7 +127,7 @@ function GoldFx() {
     <>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[3px] rounded-full border border-white/35 transition-colors duration-500 group-hover:border-white/65"
+        className="pointer-events-none absolute inset-0.75 rounded-full border border-white/35 transition-colors duration-500 group-hover:border-white/65"
       />
       <span
         aria-hidden="true"
@@ -462,7 +462,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
                       </p>
                     </div>
 
-                    <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] xl:mx-0 xl:snap-none xl:overflow-visible xl:px-0 [&::-webkit-scrollbar]:hidden">
+                    <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 scrollbar-none xl:mx-0 xl:snap-none xl:overflow-visible xl:px-0 [&::-webkit-scrollbar]:hidden">
                       {videos.map((video) => (
                         <button
                           key={video.label}
