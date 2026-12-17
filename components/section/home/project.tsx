@@ -23,12 +23,16 @@ const projects = [
     image: '/images/home/overview/altitude.webp',
     brochure: '/brochure/altitude.pdf',
     link: '/projects/infinium-altitude-apartments',
+        salesforceName: 'Infinium Altitude',
+
   },
   {
     id: 2,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM LOTUS MEADOWS',
     price: '₹99 Lacs onwards',
+        salesforceName: 'Infinium Lotus Meadows - Apartment',
+
     tagline: 'Life & Serenity in Full Bloom.',
     description: '2 & 3 BHK Apartments',
     location: 'Saravanampatti',
@@ -43,6 +47,8 @@ const projects = [
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM CENTRAL 16',
     price: '₹5.5 Cr onwards',
+        salesforceName: 'Infinium Central 16',
+
     tagline: 'A Privilege Called Home.',
     description: '4 BHK Luxury Villas',
     location: 'Ramanathapuram',
@@ -56,6 +62,8 @@ const projects = [
     id: 4,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM LOTUS MEADOWS VILLAS',
+        salesforceName: 'Infinium Lotus Meadows - Villa',
+
     price: '₹2.59 Cr onwards',
     tagline: 'Life & Serenity in Full Bloom.',
     description: '3 & 4 BHK Villas',
@@ -71,6 +79,8 @@ const projects = [
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM HARMONY VILLAS',
     price: '₹2.40 Cr onwards',
+        salesforceName: 'Infinium Harmony Villa',
+
     tagline: 'Where Life Finds Its Own Rhythm.',
     description: '3 & 4 BHK Villas',
     location: 'Off Avinashi Road, opp. Reeds World School',
@@ -84,6 +94,8 @@ const projects = [
     id: 6,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM HARMONY APARTMENTS',
+        salesforceName: 'Infinium Harmony Apartment',
+
     price: '₹1.10 Cr onwards',
     tagline: 'Where Life Finds Its Own Rhythm.',
     description: '3 BHK Apartments',
@@ -104,6 +116,8 @@ const projects = [
     tagline: 'A Legacy of Elevated Living.',
     description: '2 & 3 BHK Apartments',
     location: 'Peelamedu, Coimbatore',
+        salesforceName: 'Infinium Crimson Crest',
+
     amenities: '40+ Lifestyle Amenities',
     status: 'COMPLETED',
     image: '/images/home/overview/crimson.webp',
@@ -137,18 +151,16 @@ export default function ProjectsSection() {
     setEnquiryOpen(false);
   };
 
-  const handleBrochureClick = (project: (typeof projects)[number]) => {
-    if (isLeadValid()) {
-      // Already submitted within the last 24 hours
-      window.open(project.brochure, '_blank', 'noopener,noreferrer');
-      return;
-    }
+ const handleBrochureClick = (project: (typeof projects)[number]) => {
+  if (isLeadValid()) {
+    window.open(project.brochure, '_blank', 'noopener,noreferrer');
+    return;
+  }
 
-    // Need to collect lead first
-    setSelectedBrochure(project.brochure);
-    setSelectedProjectName(project.name);
-    setEnquiryOpen(true);
-  };
+  setSelectedBrochure(project.brochure);
+  setSelectedProjectName(project.salesforceName ?? '');
+  setEnquiryOpen(true);
+};
   const [activeIndex, setActiveIndex] = useState(0);
 
   const filteredProjects =
