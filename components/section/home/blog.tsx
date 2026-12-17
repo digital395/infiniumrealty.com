@@ -193,7 +193,7 @@ export default function BlogSection() {
               className="group relative overflow-hidden rounded-2xl border border-[#e9ddd1] bg-[#e5d9ce] shadow-[0_6px_20px_rgba(65,45,30,0.05)] transition-shadow duration-500 hover:shadow-[0_14px_30px_rgba(65,45,30,0.15)]"
             >
               <Link
-                href={`/blog/${post.slug}`}
+                href={`/blogs/${post.slug}`}
                 aria-label={`Read ${post.title}`}
                 className="relative block aspect-[1.35/1] w-full outline-none focus-visible:ring-2 focus-visible:ring-[#bd8b55] focus-visible:ring-inset"
               >
