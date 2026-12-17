@@ -32,12 +32,18 @@ const containerProps = {
 };
 
 const projects = [
-  { name: 'Harmony', location: 'Avinashi Road' },
-  { name: 'Onelife', location: 'Vedapatti' },
-  { name: 'Altitude', location: 'Ganapathy' },
-  { name: 'Lotus Meadows', location: 'Saravanampatti' },
-  { name: 'Central 16', location: 'Ramanathapuram' },
-].map((p) => ({ ...p, label: `${p.name} – ${p.location}` }));
+  { name: 'Infinium Altitude', location: 'Ganapathy' },
+  { name: 'Infinium Central 16', location: 'Ramanathapuram' },
+  { name: 'Infinium Harmony Apartment', location: 'Avinashi Road' },
+  { name: 'Infinium Harmony Villa', location: 'Avinashi Road' },
+  { name: 'Infinium Lotus Meadows - Apartment', location: 'Saravanampatti' },
+  { name: 'Infinium Lotus Meadows - Villa', location: 'Saravanampatti' },
+  { name: 'Infinium Onelife', location: 'Vedapatti' },
+  { name: 'Infinium Crimson Crest', location: 'Peelamedu' },
+].map((p) => ({
+  ...p,
+  label: p.location ? `${p.name} – ${p.location}` : p.name,
+}));
 
 const NAME_CHARS = /^[A-Za-z ]*$/;
 const NAME_FULL = /^[A-Za-z ]+$/;
@@ -432,12 +438,13 @@ export default function ContactForm({
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone,
-          message: finalMessage,
-        }),
+       body: JSON.stringify({
+  name: name.trim(),
+  email: email.trim(),
+  phone,
+  project,
+  message: message.trim(),
+}),
       });
 
       // don't blow up if the server answers with a non-JSON error page
