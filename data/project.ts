@@ -127,6 +127,8 @@ export type Project = {
 
   hero?: {
     bannerImage: string;
+    mobileBannerImage?: string;
+    desktopBannerImage?: string;
     eyebrow?: string;
     title?: string;
     location?: string;
@@ -249,6 +251,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/harmony/hero/hero.webp',
+      desktopBannerImage: '/images/project/harmony/hero/hero.webp',
+      mobileBannerImage: '/images/project/harmony/hero/hero-phone.png',
       eyebrow: 'INFINIUM HARMONY / ONGOING',
       title: 'Where life finds\nits own rhythm.',
       location: 'OFF AVINASHI ROAD · COIMBATORE',
@@ -990,6 +994,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/altitude/hero/hero.webp',
+      desktopBannerImage: '/images/project/altitude/hero/hero.webp',
+      mobileBannerImage: '/images/project/altitude/hero/hero-mobile.png',
       eyebrow: 'INFINIUM ALTITUDE / ONGOING',
       title: 'Rise above.\nLive elevated.',
       location: 'GANAPATHY · SATHY ROAD',
@@ -1410,6 +1416,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/lotusmeadows/hero/hero.webp',
+      desktopBannerImage: '/images/project/lotusmeadows/hero/hero.webp',
+      mobileBannerImage:'/images/project/lotusmeadows/hero/hero-mobile.png',
       eyebrow: 'INFINIUM LOTUS MEADOWS / ONGOING',
       title: 'Life & serenity\nin full bloom.',
       location: 'SARAVANAMPATTI · COIMBATORE',
@@ -2367,6 +2375,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/central16/hero/hero.webp',
+      desktopBannerImage: '/images/project/central16/hero/hero.webp',
+      mobileBannerImage: '/images/project/central16/hero/hero-mobile.png',
       eyebrow: 'INFINIUM CENTRAL 16 / ONGOING',
       title: 'Live where\nlegends were made.',
       location: 'RAMANATHAPURAM · TRICHY ROAD',
@@ -2374,7 +2384,7 @@ export const projects: Project[] = [
       bhkText: '4 BHK ultra luxurious villas',
       brochureUrl: '/brochure/central16.pdf',
       highlightsUrl: 'https://youtu.be/hbAu859RSXI?feature=shared',
-      logo:"/logo/central16.png",
+      logo: '/logo/central16.png',
       reraNumber: 'TN/11/building/00261/2023',
       walkthroughVideoUrl: 'https://www.youtube.com/watch?v=FIgmQ9HRPxQ',
     },
@@ -3043,6 +3053,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/crimson/hero/hero.webp',
+       desktopBannerImage: '/images/project/crimson/hero/hero.webp',
+        mobileBannerImage: '/images/project/crimson/hero/hero-mobile.png',
       eyebrow: 'INFINIUM CRIMSON CREST / COMPLETED',
       title: 'Elevate to an\nastounding lifestyle.',
       location: 'PEELAMEDU · COIMBATORE',
@@ -3938,6 +3950,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/sky9/hero/hero.webp',
+       desktopBannerImage: '/images/project/sky9/hero/hero.webp',
+        mobileBannerImage: '/images/project/sky9/hero/hero-mobile.png',
       eyebrow: 'INFINIUM SKY 9 / COMPLETED',
       title: 'Your every\nwish, granted.',
       location: 'GOLDWINS · AVINASHI ROAD',
