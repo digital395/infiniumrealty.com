@@ -149,6 +149,14 @@ export const navbarData = {
       label: 'Careers',
       href: '/careers',
     },
+     {
+      label: 'Privacy Policy',
+      href: '/privacy-policy',
+    },
+     {
+      label: 'Terms & Conditions',
+      href: '/terms-and-conditions',
+    },
   ] satisfies readonly NavItem[],
 
   featuredProjects: [
