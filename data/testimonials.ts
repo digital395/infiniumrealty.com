@@ -1,0 +1,130 @@
+export const pageContent = {
+  title: 'Testimonials',
+
+  hero: {
+    title: 'Testimonials',
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Testimonials',
+        href: '/testimonials',
+      },
+    ],
+  },
+  story: {
+    label: 'Our Story',
+    heading: ['Every Home Has a Story. Every Story Begins with Trust.'],
+    subheading: 'Aspirational living. Sustainable thinking. Vibrant spaces.',
+    paragraphs: [
+      "At Infinium, we believe a home is more than just a structure. It's a place where aspirations find meaning, relationships grow, and lifelong memories are created.",
+      'With thoughtfully designed spaces, quality craftsmanship, modern amenities, and a commitment to comfortable living, we create homes that bring lasting value to everyday life.',
+      'Discover the experiences of our homeowners and hear what makes their journey with Infinium special.',
+    ],
+    image: {
+      src: '/images/testimonials/story.jpg' as string | undefined,
+      alt: 'Happy family at home',
+    },
+  },
+  gallery: {
+    title: 'LIFE AT INFINIUM',
+    description:
+      'Take a glimpse into the lives and moments of the families who have made Infinium their home.',
+    // ratio = width / height
+    images: [
+      {
+        id: 'v1',
+        src: 'https://img.youtube.com/vi/_prSuuaMaa4/maxresdefault.jpg',
+        alt: 'Infinium homeowner testimonial video 1',
+        ratio: 0.5625,
+        videoUrl: 'https://www.youtube.com/shorts/_prSuuaMaa4',
+      },
+      {
+        id: 'v2',
+        src: 'https://img.youtube.com/vi/oh1Wf3oLaIE/maxresdefault.jpg',
+        alt: 'Infinium homeowner testimonial video 2',
+        ratio: 0.5625,
+        videoUrl: 'https://www.youtube.com/shorts/oh1Wf3oLaIE',
+      },
+      {
+        id: 'v3',
+        src: 'https://img.youtube.com/vi/XIFTprCYft0/maxresdefault.jpg',
+        alt: 'Infinium homeowner testimonial video 3',
+        ratio: 0.5625,
+        videoUrl: 'https://www.youtube.com/shorts/XIFTprCYft0',
+      },
+      {
+        id: 'v4',
+        src: 'https://img.youtube.com/vi/0KSZ3cJO3hE/maxresdefault.jpg',
+        alt: 'Infinium homeowner testimonial video 4',
+        ratio: 0.5625,
+        videoUrl: 'https://www.youtube.com/shorts/0KSZ3cJO3hE',
+      },
+      {
+        id: 'v5',
+        src: 'https://img.youtube.com/vi/zSz1MpK4xtU/maxresdefault.jpg',
+        alt: 'Infinium homeowner testimonial video 5',
+        ratio: 0.5625,
+        videoUrl: 'https://www.youtube.com/shorts/zSz1MpK4xtU',
+      },
+    ],
+  },
+  testimonials: {
+    label: 'Our Story',
+    heading: ['WORDS FROM OUR HOMEOWNERS'],
+    items: [
+      {
+        id: 't1',
+        name: 'Vignesh Manickam',
+        location: 'Homeowner',
+        avatar: undefined as string | undefined,
+        quote:
+          'As an avid real estate enthusiast, this project, particularly its location, is fantastic. The people at the site office are quite pleasant.',
+      },
+      {
+        id: 't2',
+        name: 'Ravichandran Aravind',
+        location: 'Homeowner',
+        avatar: undefined as string | undefined,
+        quote:
+          'Infinium Central 16 is a gated community area with all premium individual villas, with all nearby amenities.',
+      },
+      {
+        id: 't3',
+        name: 'Aarti Vijay Kumar',
+        location: 'Homeowner',
+        avatar: undefined as string | undefined,
+        quote:
+          'One of its best. People with great knowledge worked by understanding our preferences, and the paperwork was easy. They made our dream home easier to achieve.',
+      },
+      {
+        id: 't4',
+        name: 'Shanthi Jayaraj',
+        location: 'Homeowner',
+        avatar: undefined as string | undefined,
+        quote:
+          'Great location and the building is near Nehru Nagar residential area. KMCH Hospital, Broadway Mall, Terns Restaurant, and Chaitanya School are in close proximity.',
+      },
+      {
+        id: 't5',
+        name: 'Kiruba Nandam',
+        location: 'Homeowner',
+        avatar: undefined as string | undefined,
+        quote:
+          'The finishing touches show their dedication to quality. The team worked diligently to meet our standards. The crew was on time, hardworking, and professional. The work quality exceeded our expectations.',
+      },
+    ],
+  },
+  enquiry: {
+    heading: 'Let Our Team Help Plan Your Perfect Stay',
+    description:
+      'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
+    address: 'No. 1733/1, 2nd Floor, Trichy Rd, Olympus, Ramanathapuram, Coimbatore 641 045',
+    email: 'sales@infiniumrealty.com',
+  },
+};
