@@ -69,23 +69,6 @@ const PlayIcon = ({ className = 'h-3 w-3' }: { className?: string }) => (
   </svg>
 );
 
-const DownloadIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    className="h-4 w-4 shrink-0"
-  >
-    <path d="M12 3v12" />
-    <path d="m7 11 5 5 5-5" />
-    <path d="M5 21h14" />
-  </svg>
-);
-
 const HighlightIcon = () => (
   <svg
     viewBox="0 0 24 24"
@@ -117,9 +100,10 @@ const PinIcon = () => (
   </svg>
 );
 
-/* One premium gold button style, shared by all three CTAs */
+/* One premium gold button style, shared by all CTAs.
+   Phone: compact (h-11, 10px). sm and up: original size (h-14, 11px). */
 const goldBtn =
-  'group relative inline-flex h-14 cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[linear-gradient(135deg,#e6c08f_0%,#bb8753_48%,#97683a_100%)] text-[11px] font-semibold tracking-[0.22em] whitespace-nowrap text-white uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_18px_40px_-14px_rgba(187,135,83,0.75)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_22px_46px_-12px_rgba(187,135,83,0.95)] active:translate-y-0';
+  'group relative inline-flex h-11 w-fit cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[linear-gradient(135deg,#e6c08f_0%,#bb8753_48%,#97683a_100%)] text-[10px] font-semibold tracking-[0.16em] whitespace-nowrap text-white uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_14px_30px_-14px_rgba(187,135,83,0.75)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_22px_46px_-12px_rgba(187,135,83,0.95)] active:translate-y-0 sm:h-14 sm:text-[11px] sm:tracking-[0.22em] sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_18px_40px_-14px_rgba(187,135,83,0.75)]';
 
 /* Inner hairline + shimmer sweep (place inside any gold button) */
 function GoldFx() {
@@ -127,7 +111,7 @@ function GoldFx() {
     <>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0.75 rounded-full border border-white/35 transition-colors duration-500 group-hover:border-white/65"
+        className="pointer-events-none absolute inset-0.5 rounded-full border border-white/35 transition-colors duration-500 group-hover:border-white/65 sm:inset-0.75"
       />
       <span
         aria-hidden="true"
@@ -218,9 +202,11 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
 
   const stats = project.overview?.stats?.slice(0, 3) ?? [];
   const cleanTitle = hero.title?.replace(/\n/g, ' ') || 'Project';
+  const hasHighlights = Boolean(hero.highlightsUrl);
   const isExternalHighlights = hero.highlightsUrl ? /^https?:\/\//.test(hero.highlightsUrl) : false;
-  const hasSecondary = Boolean(hero.brochureUrl || hero.highlightsUrl);
-  const bothSecondary = Boolean(hero.brochureUrl && hero.highlightsUrl);
+  const highlightsLinkProps = isExternalHighlights
+    ? { target: '_blank', rel: 'noopener noreferrer' }
+    : {};
 
   /* Art-directed, optimised banner (mobile vs desktop) */
   const common = { alt: cleanTitle, fill: true, priority: true, sizes: '100vw', quality: 80 };
@@ -240,7 +226,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
     .map((v) => ({ ...v, id: getYoutubeId(v.url) }))
     .filter((v): v is typeof v & { id: string } => Boolean(v.id));
 
-  const hasRight = hasSecondary || videos.length > 0;
+  const hasRight = hasHighlights || videos.length > 0;
 
   return (
     <>
@@ -369,38 +355,48 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
           </div>
 
           {/* ---------- Bottom row ---------- */}
-          <div className="flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between xl:gap-10">
-            {/* LEFT: Book a Site Visit + stats */}
+          <div className="flex flex-col gap-6 sm:gap-7 xl:flex-row xl:items-end xl:justify-between xl:gap-10">
+            {/* LEFT: CTAs + stats */}
             <div
-              className={`flex w-full max-w-xl flex-col gap-5 ${revealClass}`}
+              className={`flex w-full max-w-xl flex-col gap-4 sm:gap-5 ${revealClass}`}
               style={delay(850)}
             >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-  <button
-    type="button"
-    onClick={handleSiteVisitClick}
-    onMouseEnter={loadPopup}
-    className={`${goldBtn} w-full px-9 sm:w-fit`}
-  >
-    <GoldFx />
-    <span className={btnText}>Book a Site Visit</span>
-  </button>
+              {/* CTA row: compact + content-sized on phone, original on sm+ */}
+              <div className="flex flex-row flex-wrap items-center gap-2 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={handleSiteVisitClick}
+                  onMouseEnter={loadPopup}
+                  className={`${goldBtn} px-5 sm:px-9`}
+                >
+                  <GoldFx />
+                  <span className={btnText}>Book a Site Visit</span>
+                </button>
 
-  {hero.brochureUrl && (
-    <button
-      type="button"
-      onClick={handleBrochureClick}
-      onMouseEnter={loadPopup}
-      className={`${goldBtn} w-full px-8 sm:w-fit`}
-    >
-      <GoldFx />
-      <span className={btnText}>
-        {/* <DownloadIcon /> */}
-        Brochure
-      </span>
-    </button>
-  )}
-</div>
+                {hero.brochureUrl && (
+                  <button
+                    type="button"
+                    onClick={handleBrochureClick}
+                    onMouseEnter={loadPopup}
+                    className={`${goldBtn} px-5 sm:px-8`}
+                  >
+                    <GoldFx />
+                    <span className={btnText}>Brochure</span>
+                  </button>
+                )}
+
+                {/* Phone only: Highlights joins this row (sm+ keeps it in the right column) */}
+                {hasHighlights && (
+                  <a
+                    href={hero.highlightsUrl}
+                    {...highlightsLinkProps}
+                    className={`${goldBtn} px-5 sm:hidden`}
+                  >
+                    <GoldFx />
+                    <span className={btnText}>Highlights</span>
+                  </a>
+                )}
+              </div>
 
               {/* Stats (glass box, equal columns) */}
               {stats.length > 0 && (
@@ -422,34 +418,27 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
               )}
             </div>
 
-            {/* RIGHT: Brochure + Highlights (gold) with the videos */}
+            {/* RIGHT: Highlights (sm+) with the videos */}
             {hasRight && (
               <div
-                className={`flex w-full flex-col gap-6 xl:mr-24 xl:w-auto xl:items-end ${revealClass}`}
+                className={`flex w-full flex-col gap-6 xl:mr-24 xl:w-auto xl:items-end ${
+                  videos.length === 0 ? 'max-sm:hidden' : ''
+                } ${revealClass}`}
                 style={delay(1000)}
               >
-                {hasSecondary && (
-                  <div
-                    className={`grid w-full gap-3 sm:w-auto sm:grid-flow-col ${
-                      bothSecondary ? 'grid-cols-2' : 'grid-cols-1'
-                    }`}
-                  >
-                 
-                    {hero.highlightsUrl && (
-                      <a
-                        href={hero.highlightsUrl}
-                        {...(isExternalHighlights
-                          ? { target: '_blank', rel: 'noopener noreferrer' }
-                          : {})}
-                        className={`${goldBtn} px-4 sm:px-8`}
-                      >
-                        <GoldFx />
-                        <span className={btnText}>
-                          <HighlightIcon />
-                          Highlights
-                        </span>
-                      </a>
-                    )}
+                {hasHighlights && (
+                  <div className="hidden sm:block">
+                    <a
+                      href={hero.highlightsUrl}
+                      {...highlightsLinkProps}
+                      className={`${goldBtn} px-8`}
+                    >
+                      <GoldFx />
+                      <span className={btnText}>
+                        <HighlightIcon />
+                        Highlights
+                      </span>
+                    </a>
                   </div>
                 )}
 
@@ -462,7 +451,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
                       </p>
                     </div>
 
-                    <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 scrollbar-none xl:mx-0 xl:snap-none xl:overflow-visible xl:px-0 [&::-webkit-scrollbar]:hidden">
+                    <div className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 xl:mx-0 xl:snap-none xl:overflow-visible xl:px-0 [&::-webkit-scrollbar]:hidden">
                       {videos.map((video) => (
                         <button
                           key={video.label}
