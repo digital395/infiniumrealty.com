@@ -24,8 +24,8 @@ export const InfiniHomeData = {
       lineThree: 'Endlessly yours.',
     },
 
-    intro:
-      "At Infinium Developers, we believe a home is more than a structure. It is a space where your life unfolds. That is why we don't just build homes. We craft Infinihomes.",
+    // intro:
+    //   "At Infinium Developers, we believe a home is more than a structure. It is a space where your life unfolds. That is why we don't just build homes. We craft Infinihomes.",
 
     image: '/infinihome.png',
 
