@@ -4,20 +4,35 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
 import {
   memo,
   useCallback,
   useDeferredValue,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import type { IconType } from 'react-icons';
+import {
+  FaArrowRight,
+  FaBars,
+  FaBuilding,
+  FaChevronDown,
+  FaLayerGroup,
+  FaLocationDot,
+  FaMagnifyingGlass,
+  FaStar,
+  FaStore,
+  FaUserGroup,
+  FaXmark,
+} from 'react-icons/fa6';
 import {
   navbarData,
   type FeaturedProject,
@@ -28,36 +43,61 @@ import {
 const loadPopup = () => import('@/components/common/popup');
 const EnquiryModal = dynamic(loadPopup, { ssr: false });
 
-const ease = [0.22, 1, 0.36, 1] as const;
+/*
+ * All motion is plain CSS (transform + opacity only), so framer-motion is no
+ * longer loaded by the navbar. That removes its JS from the critical path,
+ * which is what Lighthouse measures as Total Blocking Time.
+ */
+const NAV_CSS = `
+.nv-backdrop{opacity:0;transition:opacity .3s ease}
+.nv-backdrop[data-show="true"]{opacity:1}
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease } },
-};
+.nv-drawer{transform:translate3d(100%,0,0);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.nv-drawer[data-show="true"]{transform:none}
 
-const drawerVariants = {
-  hidden: { x: '100%' },
-  visible: {
-    x: 0,
-    transition: { duration: 0.4, ease, staggerChildren: 0.04, delayChildren: 0.12 },
-  },
-  exit: { x: '100%', transition: { duration: 0.3, ease } },
-};
+.nv-item{opacity:0;transform:translate3d(0,8px,0);transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1)}
+.nv-drawer[data-show="true"] .nv-item{opacity:1;transform:none;transition-delay:calc(var(--i,0)*40ms + 120ms)}
 
-const dropdownVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease } },
-  exit: { opacity: 0, y: 6, transition: { duration: 0.18, ease } },
-};
+.nv-pop{opacity:0;transform:translate3d(0,10px,0);transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1)}
+.nv-pop[data-show="true"]{opacity:1;transform:none}
 
-// PERF: built once instead of on every render of every nav item
-const dropdownMotion = {
-  variants: dropdownVariants,
-  initial: 'hidden',
-  animate: 'visible',
-  exit: 'exit',
-} as const;
-const dropdownMotionReduced = { ...dropdownMotion, transition: { duration: 0 } } as const;
+@keyframes nv-in-x{from{opacity:0;transform:translate3d(-8px,0,0)}to{opacity:1;transform:none}}
+@keyframes nv-in-y{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.nv-in-x{animation:nv-in-x .3s cubic-bezier(.22,1,.36,1)}
+.nv-in-y{animation:nv-in-y .3s cubic-bezier(.22,1,.36,1)}
+
+@media (prefers-reduced-motion:reduce){
+  .nv-backdrop,.nv-drawer,.nv-item,.nv-pop{transition:none!important}
+  .nv-in-x,.nv-in-y{animation:none!important}
+}
+`;
+
+const idx = (n: number) => ({ '--i': n }) as CSSProperties;
+
+/** Keeps an element mounted while its CSS exit transition plays. */
+function usePresence(open: boolean, ms: number) {
+  const [mounted, setMounted] = useState(false);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      let id2 = 0;
+      const id1 = requestAnimationFrame(() => {
+        id2 = requestAnimationFrame(() => setShown(true));
+      });
+      return () => {
+        cancelAnimationFrame(id1);
+        cancelAnimationFrame(id2);
+      };
+    }
+    setShown(false);
+    const t = window.setTimeout(() => setMounted(false), ms);
+    return () => window.clearTimeout(t);
+  }, [open, ms]);
+
+  return { mounted, shown };
+}
 
 const navLinkClass =
   'group relative flex items-center whitespace-nowrap py-3 text-[15px] xl:text-[16px] text-[#173c70] transition-colors duration-300 hover:text-[#c18a45] 2xl:py-[13.4px] min-[120rem]:py-[16px] min-[160rem]:py-[20px] 2xl:text-[17.9px] min-[120rem]:text-[21.3px] min-[160rem]:text-[26.7px]';
@@ -118,72 +158,54 @@ function SmartLink({
   );
 }
 
-const iconProps = {
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.5,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const;
+/* ------------------------- Icons (react-icons/fa6) ------------------------ */
 
-function PinIcon({ className = 'h-5 w-5' }: { className?: string }) {
-  return (
-    <svg className={`text-brand-gold shrink-0 ${className}`} {...iconProps} strokeWidth={1.6}>
-      <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </svg>
-  );
+function PinIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return <FaLocationDot aria-hidden="true" className={`text-brand-gold shrink-0 ${className}`} />;
 }
 
-function BuildingIcon({ className = 'h-6 w-6' }: { className?: string }) {
-  return (
-    <svg className={className} {...iconProps}>
-      <rect x="4" y="3" width="10" height="18" rx="1" />
-      <path d="M14 9h5a1 1 0 0 1 1 1v11H14M7.5 7h3M7.5 11h3M7.5 15h3M17 13h1M17 17h1M10 21v-3" />
-    </svg>
-  );
+function BuildingIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return <FaBuilding aria-hidden="true" className={className} />;
 }
 
-function StoreIcon({ className = 'h-6 w-6' }: { className?: string }) {
-  return (
-    <svg className={className} {...iconProps}>
-      <path d="M4 9 5.5 4h13L20 9M4 9v1.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 6 0 2.5 2.5 0 0 0 5 0V9M4 9h16M5.5 13v8h13v-8M10 21v-5h4v5" />
-    </svg>
-  );
-}
-
-function PeopleIcon({ className = 'h-6 w-6' }: { className?: string }) {
-  return (
-    <svg className={className} {...iconProps}>
-      <circle cx="8.5" cy="8" r="3" />
-      <circle cx="16.5" cy="9" r="2.5" />
-      <path d="M3 20c0-3.3 2.5-5.5 5.5-5.5S14 16.7 14 20M15 15c.5-.2 1-.3 1.5-.3 2.5 0 4.5 1.8 4.5 4.8" />
-    </svg>
-  );
-}
-
-function LayersIcon({ className = 'h-6 w-6' }: { className?: string }) {
-  return (
-    <svg className={className} {...iconProps}>
-      <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12.5l9 5 9-5M3 16.5l9 5 9-5" />
-    </svg>
-  );
-}
-
-const categoryIcons: Record<ProjectCategoryId, (p: { className?: string }) => ReactNode> = {
-  residential: BuildingIcon,
-  commercial: StoreIcon,
-  'active-living': PeopleIcon,
-  all: LayersIcon,
+const categoryIcons: Record<ProjectCategoryId, IconType> = {
+  residential: FaBuilding,
+  commercial: FaStore,
+  'active-living': FaUserGroup,
+  all: FaLayerGroup,
 };
 
-const tagIcons: Record<string, (p: { className?: string }) => ReactNode> = {
-  Residential: BuildingIcon,
-  Commercial: StoreIcon,
-  'Active Living': PeopleIcon,
-};
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <FaChevronDown
+      aria-hidden="true"
+      className={`h-3.5 w-3.5 shrink-0 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] 2xl:h-3.75 2xl:w-3.75 min-[120rem]:h-4.5 min-[120rem]:w-4.5 min-[160rem]:h-5.5 min-[160rem]:w-5.5 ${
+        open ? 'rotate-180' : 'rotate-0'
+      }`}
+    />
+  );
+}
+
+function ArrowIcon({ className = '' }: { className?: string }) {
+  return (
+    <FaArrowRight
+      aria-hidden="true"
+      className={`h-4 w-4 ${className} 2xl:h-[17.9px] 2xl:w-[17.9px] min-[120rem]:h-[21.3px] min-[120rem]:w-[21.3px] min-[160rem]:h-[26.7px] min-[160rem]:w-[26.7px]`}
+    />
+  );
+}
+
+function MenuIcon({ open }: { open: boolean }) {
+  const cls =
+    'h-[18px] w-[18px] 2xl:h-[20px] 2xl:w-[20px] min-[120rem]:h-[24px] min-[120rem]:w-[24px] min-[160rem]:h-[30px] min-[160rem]:w-[30px]';
+  return open ? (
+    <FaXmark aria-hidden="true" className={cls} />
+  ) : (
+    <FaBars aria-hidden="true" className={cls} />
+  );
+}
+
+/* ----------------------------- Mega menu --------------------------------- */
 
 function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
   const { title, categories, projects, initialCount, discover } = navbarData.projectsMenu;
@@ -199,8 +221,11 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
     setLocation(null);
   };
 
-  const list = active === 'all' ? projects : projects.filter((p) => p.category === active);
-  const locations = [...new Set(list.map((p) => p.location))];
+  const list = useMemo(
+    () => (active === 'all' ? projects : projects.filter((p) => p.category === active)),
+    [active, projects],
+  );
+  const locations = useMemo(() => [...new Set(list.map((p) => p.location))], [list]);
 
   // A few cards at first; every project of the location once one is picked.
   const shown = location
@@ -229,7 +254,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => selectCategory(cat.id)}
-                    className={`group focus-visible:ring-brand-gold relative flex w-full items-center gap-4 overflow-hidden rounded-xl px-4 py-3.5 text-left text-[17px] transition-all duration-300 outline-none focus-visible:ring-2 ${
+                    className={`group focus-visible:ring-brand-gold relative flex w-full items-center gap-4 overflow-hidden rounded-xl px-4 py-3.5 text-left text-[17px] transition-colors duration-300 outline-none focus-visible:ring-2 ${
                       isActive
                         ? 'bg-linear-to-r from-white/20 to-white/5 text-white shadow-lg shadow-black/20'
                         : 'text-white/85 hover:bg-white/8 hover:text-[#e8bd88]'
@@ -242,7 +267,8 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                       }`}
                     />
                     <Icon
-                      className={`h-6 w-6 shrink-0 transition-colors duration-300 ${
+                      aria-hidden="true"
+                      className={`h-5 w-5 shrink-0 transition-colors duration-300 ${
                         isActive ? 'text-brand-gold' : 'text-white/80 group-hover:text-[#e8bd88]'
                       }`}
                     />
@@ -255,7 +281,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                       {countOf(cat.id)}
                     </span>
                     <ArrowIcon
-                      className={`transition-all duration-300 ${
+                      className={`transition-[transform,color] duration-300 ${
                         isActive
                           ? 'text-brand-gold translate-x-0.5'
                           : 'text-white/60 group-hover:translate-x-1'
@@ -272,7 +298,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
         <div className="min-w-0 border-l border-white/10 px-6">
           <div className="mb-6 flex items-start gap-3">
             <span className="bg-brand-gold/15 mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
-              <PinIcon className="h-6 w-6" />
+              <PinIcon className="h-5 w-5" />
             </span>
             <div>
               <p className="text-[14px] text-white/75">Our Projects in</p>
@@ -286,13 +312,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
           {locations.length === 0 ? (
             <p className="text-[14px] text-white/60">Locations will appear here soon.</p>
           ) : (
-            <m.ul
-              key={active}
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, ease }}
-              className="flex flex-col gap-2.5"
-            >
+            <ul key={active} className="nv-in-x flex flex-col gap-2.5">
               {locations.map((loc) => {
                 const selected = location === loc;
                 const n = list.filter((p) => p.location === loc).length;
@@ -302,7 +322,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setLocation(selected ? null : loc)}
-                      className={`group focus-visible:ring-brand-gold flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[15px] text-white ring-1 transition-all duration-300 outline-none focus-visible:ring-2 ${
+                      className={`group focus-visible:ring-brand-gold flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-[15px] text-white ring-1 transition-colors duration-300 outline-none focus-visible:ring-2 ${
                         selected
                           ? 'bg-brand-gold/25 ring-brand-gold/70 shadow-md shadow-black/20'
                           : 'bg-white/6 ring-white/5 hover:bg-white/12 hover:text-[#e8bd88] hover:ring-white/20'
@@ -324,7 +344,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                   </li>
                 );
               })}
-            </m.ul>
+            </ul>
           )}
         </div>
 
@@ -333,9 +353,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
           <div className="mb-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="bg-brand-gold/15 flex h-11 w-11 items-center justify-center rounded-full">
-                <svg className="text-brand-gold h-6 w-6" {...iconProps}>
-                  <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8L12 3Z" />
-                </svg>
+                <FaStar aria-hidden="true" className="text-brand-gold h-5 w-5" />
               </span>
               <h3 className="text-[22px] text-white">
                 {location ? `Projects in ${location}` : 'Featured Projects'}
@@ -356,65 +374,54 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
             <div className="flex h-60 items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/3 text-center">
               <div>
                 <span className="bg-brand-gold/15 mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full">
-                  <BuildingIcon className="text-brand-gold h-6 w-6" />
+                  <BuildingIcon className="text-brand-gold h-5 w-5" />
                 </span>
                 <p className="text-[20px] text-white">{labelOf(active)} projects</p>
                 <p className="mt-1 text-[14px] text-white/60">Coming soon</p>
               </div>
             </div>
           ) : (
-            <m.div
+            <div
               key={`${active}-${location ?? 'all'}`}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, ease }}
-              className="grid max-h-100 grid-cols-2 gap-4 overflow-y-auto overscroll-contain pb-1 xl:grid-cols-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20"
+              className="nv-in-y grid max-h-100 grid-cols-2 gap-4 overflow-y-auto overscroll-contain pb-1 xl:grid-cols-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20"
             >
-              {shown.map((project) => {
-                const TagIcon = tagIcons[labelOf(project.category)] ?? BuildingIcon;
-                return (
-                  <SmartLink
-                    key={project.label}
-                    href={project.href}
-                    onClick={onClose}
-                    className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
-                  >
-                    <div className="bg-brand-navy relative aspect-4/3 overflow-hidden">
-                      <Image
-                        src={project.image}
-                        alt={project.label}
-                        fill
-                        sizes="240px"
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-linear-to-t from-[#0b1c3a]/70 via-transparent to-transparent" />
-                      {/* <span className="absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-[#f6e6cf]/95 py-1 pr-3 pl-2 text-[12px] text-[#0e2347] shadow-md shadow-black/20 backdrop-blur-sm">
-                        <TagIcon className="text-brand-gold h-4 w-4" />
-                        {labelOf(project.category)}
-                      </span> */}
+              {shown.map((project) => (
+                <SmartLink
+                  key={project.label}
+                  href={project.href}
+                  onClick={onClose}
+                  className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10 transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
+                >
+                  <div className="bg-brand-navy relative aspect-4/3 overflow-hidden">
+                    <Image
+                      src={project.image}
+                      alt={project.label}
+                      fill
+                      sizes="240px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-[#0b1c3a]/70 via-transparent to-transparent" />
+                  </div>
+                  <div className="flex flex-1 items-end justify-between gap-3 p-3.5">
+                    <div className="min-w-0">
+                      <p className="truncate text-[19px] leading-tight text-white transition-colors duration-300 group-hover:text-[#e8bd88]">
+                        {project.label}
+                      </p>
+                      <p className="mt-1 truncate text-[12px] leading-snug text-white/75">
+                        {project.type ?? labelOf(project.category)} | {project.location}
+                      </p>
                     </div>
-                    <div className="flex flex-1 items-end justify-between gap-3 p-3.5">
-                      <div className="min-w-0">
-                        <p className="truncate text-[19px] leading-tight text-white transition-colors duration-300 group-hover:text-[#e8bd88]">
-                          {project.label}
-                        </p>
-                        <p className="mt-1 truncate text-[12px] leading-snug text-white/75">
-                          {project.type ?? labelOf(project.category)} | {project.location}
-                        </p>
-                      </div>
-                      <span className="group-hover:bg-brand-gold flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:translate-x-1">
-                        <ArrowIcon />
-                      </span>
-                    </div>
-                  </SmartLink>
-                );
-              })}
-            </m.div>
+                    <span className="group-hover:bg-brand-gold flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-[transform,background-color] duration-300 group-hover:translate-x-1">
+                      <ArrowIcon />
+                    </span>
+                  </div>
+                </SmartLink>
+              ))}
+            </div>
           )}
         </div>
 
         {/* 4. Discover panel (2xl and up) */}
-        {/* 4. Discover panel */}
         <div className="group/discover relative ml-2 hidden self-stretch overflow-hidden rounded-2xl ring-1 ring-white/10 2xl:block">
           <Image
             src={discover.image}
@@ -424,24 +431,21 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
             className="object-cover transition-transform duration-1000 group-hover/discover:scale-105"
           />
 
-          {/* Navy shade */}
           <div className="from-brand-navy/95 via-brand-navy/65 to-brand-navy/20 absolute inset-0 bg-linear-to-r" />
           <div className="from-brand-navy/90 via-brand-navy/20 absolute inset-0 bg-linear-to-t to-transparent" />
 
           <div className="relative flex h-full flex-col justify-between p-6">
             <div>
               <h3 className="text-[32px] leading-[1.15] text-white">{discover.title}</h3>
-
               <h3 className="text-[32px] leading-[1.15] text-white">{discover.subtitle}</h3>
               <h3 className="text-[32px] leading-[1.15] text-white">{discover.location}</h3>
-
               <span className="from-brand-gold mt-4 block h-0.5 w-14 rounded-full bg-linear-to-r to-transparent" />
             </div>
 
             <SmartLink
               href={discover.href}
               onClick={onClose}
-              className="group/cta bg-brand-gold text-brand-navy inline-flex items-center justify-center gap-2 self-start rounded-xl px-4 py-2.5 text-[14px] shadow-lg shadow-black/30 transition-all duration-300 hover:bg-white"
+              className="group/cta bg-brand-gold text-brand-navy inline-flex items-center justify-center gap-2 self-start rounded-xl px-4 py-2.5 text-[14px] shadow-lg shadow-black/30 transition-colors duration-300 hover:bg-white"
             >
               {discover.cta}
               <ArrowIcon className="transition-transform duration-300 group-hover/cta:translate-x-1" />
@@ -453,67 +457,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
   );
 }
 
-function ChevronIcon({ open }: { open: boolean }) {
-  return (
-    <svg
-      className={`h-4 w-4 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] 2xl:h-[17.9px] 2xl:w-[17.9px] min-[120rem]:h-[21.3px] min-[120rem]:w-[21.3px] min-[160rem]:h-[26.7px] min-[160rem]:w-[26.7px] ${
-        open ? 'rotate-180' : 'rotate-0'
-      }`}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M6 9L12 15L18 9"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      className={`h-4 w-4 ${className} 2xl:h-[17.9px] 2xl:w-[17.9px] min-[120rem]:h-[21.3px] min-[120rem]:w-[21.3px] min-[160rem]:h-[26.7px] min-[160rem]:w-[26.7px]`}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M5 12H19M13 6L19 12L13 18"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function MenuIcon({ open }: { open: boolean }) {
-  return (
-    <svg
-      className="h-5.5 w-5.5 2xl:h-[24.6px] 2xl:w-[24.6px] min-[120rem]:h-[29.3px] min-[120rem]:w-[29.3px] min-[160rem]:h-[36.7px] min-[160rem]:w-[36.7px]"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <m.path
-        key={open ? 'close' : 'open'}
-        d={open ? 'M6 6L18 18M18 6L6 18' : 'M4 7H20M4 12H20M4 17H20'}
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.25 }}
-      />
-    </svg>
-  );
-}
+/* ------------------------------ Buttons / cards -------------------------- */
 
 function EnquiryButton({ onEnquiry, className }: { onEnquiry: () => void; className: string }) {
   return (
@@ -580,9 +524,7 @@ function SearchBox({
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
 
-  // PERF/FIX: focusing with the `autoFocus` attribute while the drawer is still
-  // sliding in from off-screen makes the browser scroll/jump to reveal it.
-  // preventScroll keeps the slide-in smooth; focus behaviour is otherwise identical.
+  // preventScroll keeps the drawer slide-in smooth (no jump while it is off-screen)
   useEffect(() => {
     if (autoFocus) inputRef.current?.focus({ preventScroll: true });
   }, [autoFocus]);
@@ -599,15 +541,10 @@ function SearchBox({
         Search
       </label>
       <span className="text-brand-gold pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 2xl:left-[17.9px] min-[120rem]:left-[21.3px] min-[160rem]:left-[26.7px]">
-        <svg
-          className="h-5 w-5 2xl:h-[22.4px] 2xl:w-[22.4px] min-[120rem]:h-[26.6px] min-[120rem]:w-[26.6px] min-[160rem]:h-[33.4px] min-[160rem]:w-[33.4px]"
-          viewBox="0 0 24 24"
-          fill="none"
+        <FaMagnifyingGlass
           aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M16 16L20 20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
+          className="h-4 w-4 2xl:h-4.5 2xl:w-4.5 min-[120rem]:h-5.25 min-[120rem]:w-5.25 min-[160rem]:h-6.75 min-[160rem]:w-6.75"
+        />
       </span>
       <input
         ref={inputRef}
@@ -633,17 +570,20 @@ function SearchBox({
   );
 }
 
+/* ----------------------------- Desktop items ----------------------------- */
+
 type ItemProps = {
   item: NavItem;
   open: boolean;
   onToggle: (label: string) => void;
   onHover: (label: string | null) => void;
   onClose: () => void;
-  reduce: boolean;
 };
 
-function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: ItemProps) {
+function DesktopItemBase({ item, open, onToggle, onHover, onClose }: ItemProps) {
   const mega = item.variant === 'mega-menu';
+  const { mounted, shown } = usePresence(open, 220);
+
   // Touch taps must not count as hover, or the tap would open and then close the menu
   const hover = (label: string | null) => (e: ReactPointerEvent) => {
     if (e.pointerType === 'mouse') onHover(label);
@@ -658,7 +598,7 @@ function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: Ite
           className="group relative flex items-center py-3 text-[15px] whitespace-nowrap text-[#171D48] transition-colors duration-300 hover:text-[#c18a45] xl:text-[16px] 2xl:py-[13.4px] 2xl:text-[17.9px] min-[120rem]:py-4 min-[120rem]:text-[21.3px] min-[160rem]:py-5 min-[160rem]:text-[26.7px]"
         >
           <span>{item.label}</span>
-          <span className="bg-brand-gold absolute right-2 bottom-1 left-2 h-0.5 origin-left scale-x-0 rounded-full group-hover:scale-x-100 2xl:right-2.25 2xl:bottom-[4.5px] 2xl:left-2.25 2xl:h-[2.2px] min-[120rem]:right-[10.6px] min-[120rem]:bottom-[5.3px] min-[120rem]:left-[10.6px] min-[120rem]:h-[2.7px] min-[160rem]:right-[13.4px] min-[160rem]:bottom-[6.7px] min-[160rem]:left-[13.4px] min-[160rem]:h-[3.3px]" />
+          <span className="bg-brand-gold absolute right-2 bottom-1 left-2 h-0.5 origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100 2xl:right-2.25 2xl:bottom-[4.5px] 2xl:left-2.25 2xl:h-[2.2px] min-[120rem]:right-[10.6px] min-[120rem]:bottom-[5.3px] min-[120rem]:left-[10.6px] min-[120rem]:h-[2.7px] min-[160rem]:right-[13.4px] min-[160rem]:bottom-[6.7px] min-[160rem]:left-[13.4px] min-[160rem]:h-[3.3px]" />
         </SmartLink>
       </div>
     );
@@ -666,8 +606,7 @@ function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: Ite
 
   const triggerClass = `${navLinkClass} text-brand-navy hover:text-brand-gold`;
 
-  // PERF: the underline used to animate `width` (forces layout every frame).
-  // It now animates `transform: scaleX` from the left edge: same look, GPU only.
+  // Underline animates transform: scaleX (compositor only), never width
   const underline = (
     <span
       className={`bg-brand-gold absolute bottom-1 left-0 h-0.5 w-full origin-left rounded-full transition-transform duration-250 2xl:bottom-[4.5px] 2xl:h-[2.2px] min-[120rem]:bottom-[5.3px] min-[120rem]:h-[2.7px] min-[160rem]:bottom-[6.7px] min-[160rem]:h-[3.3px] ${
@@ -675,7 +614,6 @@ function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: Ite
       } ${mega ? 'hover:scale-x-100' : ''}`}
     />
   );
-  const motionProps = reduce ? dropdownMotionReduced : dropdownMotion;
 
   return (
     <div
@@ -715,47 +653,46 @@ function DesktopItemBase({ item, open, onToggle, onHover, onClose, reduce }: Ite
         </div>
       )}
 
-      <AnimatePresence>
-        {open && !mega && (
-          <m.div
-            key="dropdown"
-            {...motionProps}
-            className="bg-brand-navy absolute top-full z-120 mt-2 w-57.5 -translate-x-1/2 overflow-hidden border-t border-white/10 p-2 shadow-xl 2xl:mt-2.25 2xl:w-[257.6px] 2xl:p-2.25 min-[120rem]:mt-[10.6px] min-[120rem]:w-[305.9px] min-[120rem]:p-[10.6px] min-[160rem]:mt-[13.4px] min-[160rem]:w-[384.1px] min-[160rem]:p-[13.4px]"
-          >
-            {item.children.map((child) => (
-              <SmartLink
-                key={child.label}
-                href={child.href}
-                onClick={onClose}
-                className="flex min-h-11 items-center justify-between rounded-md px-3 text-[14px] text-white/90 transition-colors hover:bg-white/10 hover:text-[#e8bd88] 2xl:min-h-[49.3px] 2xl:px-[13.4px] min-[120rem]:min-h-[58.5px] min-[120rem]:px-4 min-[160rem]:min-h-[73.5px] min-[160rem]:px-5"
-              >
-                {child.label}
-                <ArrowIcon className="text-brand-gold" />
-              </SmartLink>
-            ))}
-          </m.div>
-        )}
+      {mounted && !mega && (
+        <div
+          data-show={shown}
+          className="nv-pop bg-brand-navy absolute top-full z-120 mt-2 w-57.5 -translate-x-1/2 overflow-hidden border-t border-white/10 p-2 shadow-xl 2xl:mt-2.25 2xl:w-[257.6px] 2xl:p-2.25 min-[120rem]:mt-[10.6px] min-[120rem]:w-[305.9px] min-[120rem]:p-[10.6px] min-[160rem]:mt-[13.4px] min-[160rem]:w-[384.1px] min-[160rem]:p-[13.4px]"
+        >
+          {item.children.map((child) => (
+            <SmartLink
+              key={child.label}
+              href={child.href}
+              onClick={onClose}
+              className="flex min-h-11 items-center justify-between rounded-md px-3 text-[14px] text-white/90 transition-colors hover:bg-white/10 hover:text-[#e8bd88] 2xl:min-h-[49.3px] 2xl:px-[13.4px] min-[120rem]:min-h-[58.5px] min-[120rem]:px-4 min-[160rem]:min-h-[73.5px] min-[160rem]:px-5"
+            >
+              {child.label}
+              <ArrowIcon className="text-brand-gold" />
+            </SmartLink>
+          ))}
+        </div>
+      )}
 
-        {open && mega && (
-          <m.div
-            key="mega"
-            {...motionProps}
-            className="absolute top-full left-1/2 z-110 hidden w-[min(1640px,calc(100vw-48px))] -translate-x-1/2 pt-3 lg:block"
-          >
-            <ProjectsMegaMenu onClose={onClose} />
-          </m.div>
-        )}
-      </AnimatePresence>
+      {mounted && mega && (
+        <div
+          data-show={shown}
+          className="nv-pop absolute top-full left-1/2 z-110 hidden w-[min(1640px,calc(100vw-48px))] -translate-x-1/2 pt-3 lg:block"
+        >
+          <ProjectsMegaMenu onClose={onClose} />
+        </div>
+      )}
     </div>
   );
 }
 
 const DesktopItem = memo(DesktopItemBase);
 
+/* -------------------------------- Drawers -------------------------------- */
+
 type DrawerProps = {
   onClose: () => void;
   onEnquiry: () => void;
   onSearch: (query: string) => void;
+  shown: boolean;
 };
 
 function SectionLabel({ children }: { children: ReactNode }) {
@@ -797,10 +734,10 @@ function SearchResults({ query, onClose }: { query: string; onClose: () => void 
                 key={item.label}
                 href={item.href}
                 onClick={onClose}
-                className="group flex items-center justify-between border-b border-white/10 py-3 text-[15px] text-white transition-all hover:pl-2 hover:text-[#e8bd88] 2xl:py-[13.4px] min-[120rem]:py-4 min-[160rem]:py-5"
+                className="group flex items-center justify-between border-b border-white/10 py-3 text-[15px] text-white transition-[padding,color] hover:pl-2 hover:text-[#e8bd88] 2xl:py-[13.4px] min-[120rem]:py-4 min-[160rem]:py-5"
               >
                 <span>{item.label}</span>
-                <ArrowIcon className="text-brand-gold opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                <ArrowIcon className="text-brand-gold opacity-0 transition-[transform,opacity] group-hover:translate-x-1 group-hover:opacity-100" />
               </SmartLink>
             ))}
           </div>
@@ -831,7 +768,7 @@ const DesktopDrawerDefault = memo(function DesktopDrawerDefault({
 }) {
   return (
     <>
-      <m.div variants={itemVariants}>
+      <div className="nv-item" style={idx(1)}>
         <div className="mb-4 flex items-center gap-3 2xl:mb-[17.9px] 2xl:gap-[13.4px] min-[120rem]:mb-[21.3px] min-[120rem]:gap-4 min-[160rem]:mb-[26.7px] min-[160rem]:gap-5">
           <span className="bg-brand-gold h-0.5 w-5 2xl:h-[2.2px] 2xl:w-[22.4px] min-[120rem]:h-[2.7px] min-[120rem]:w-[26.6px] min-[160rem]:h-[3.3px] min-[160rem]:w-[33.4px]" />
           <h2 className="text-brand-gold text-[14px] tracking-[0.12em] uppercase 2xl:text-[15.7px] min-[120rem]:text-[18.6px] min-[160rem]:text-[23.4px]">
@@ -839,24 +776,24 @@ const DesktopDrawerDefault = memo(function DesktopDrawerDefault({
           </h2>
         </div>
         <nav aria-label="More pages" className="flex flex-col">
-          {navbarData.menuNavigation.map((item) => (
-            <m.div key={item.label} variants={itemVariants}>
+          {navbarData.menuNavigation.map((item, i) => (
+            <div key={item.label} className="nv-item" style={idx(i + 2)}>
               <SmartLink
                 href={item.href}
                 onClick={onClose}
-                className="group flex items-center justify-between border-b border-white/10 py-3 text-[17px] text-white transition-all duration-300 hover:pl-2 hover:text-[#e8bd88] 2xl:py-[13.4px] min-[120rem]:py-4 min-[160rem]:py-5"
+                className="group flex items-center justify-between border-b border-white/10 py-3 text-[17px] text-white transition-[padding,color] duration-300 hover:pl-2 hover:text-[#e8bd88] 2xl:py-[13.4px] min-[120rem]:py-4 min-[160rem]:py-5"
               >
                 <span>{item.label}</span>
-                <ArrowIcon className="text-brand-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+                <ArrowIcon className="text-brand-gold opacity-0 transition-[transform,opacity] duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
               </SmartLink>
-            </m.div>
+            </div>
           ))}
         </nav>
-      </m.div>
+      </div>
 
-      <m.div
-        variants={itemVariants}
-        className="mt-8 2xl:mt-[35.8px] min-[120rem]:mt-[42.6px] min-[160rem]:mt-[53.4px]"
+      <div
+        className="nv-item mt-8 2xl:mt-[35.8px] min-[120rem]:mt-[42.6px] min-[160rem]:mt-[53.4px]"
+        style={idx(6)}
       >
         <div className="mb-5 flex items-center justify-between 2xl:mb-[22.4px] min-[120rem]:mb-[26.6px] min-[160rem]:mb-[33.4px]">
           <div className="flex items-center gap-3 2xl:gap-[13.4px] min-[120rem]:gap-4 min-[160rem]:gap-5">
@@ -874,23 +811,23 @@ const DesktopDrawerDefault = memo(function DesktopDrawerDefault({
           </SmartLink>
         </div>
         <div className="grid grid-cols-2 gap-4 2xl:gap-[17.9px] min-[120rem]:gap-[21.3px] min-[160rem]:gap-[26.7px]">
-          {navbarData.featuredProjects.map((project) => (
-            <m.div key={project.label} variants={itemVariants}>
+          {navbarData.featuredProjects.map((project, i) => (
+            <div key={project.label} className="nv-item" style={idx(i + 7)}>
               <FeaturedCard project={project} onClose={onClose} />
-            </m.div>
+            </div>
           ))}
         </div>
-      </m.div>
+      </div>
 
-      <m.div
-        variants={itemVariants}
-        className="mt-7 2xl:mt-[31.4px] min-[120rem]:mt-[37.2px] min-[160rem]:mt-[46.8px]"
+      <div
+        className="nv-item mt-7 2xl:mt-[31.4px] min-[120rem]:mt-[37.2px] min-[160rem]:mt-[46.8px]"
+        style={idx(11)}
       >
         <EnquiryButton
           onEnquiry={onEnquiry}
           className="h-12 w-full text-[15px] 2xl:h-[53.8px] 2xl:text-[16.8px] min-[120rem]:h-[63.8px] min-[120rem]:text-[20px] min-[160rem]:h-[80.2px] min-[160rem]:text-[25px]"
         />
-      </m.div>
+      </div>
     </>
   );
 });
@@ -900,25 +837,22 @@ function DesktopDrawer({
   onEnquiry,
   onSearch,
   onLeave,
-  reduce,
-}: DrawerProps & { onLeave: () => void; reduce: boolean }) {
+  shown,
+}: DrawerProps & { onLeave: () => void }) {
   const [query, setQuery] = useState('');
-  // PERF: the input stays instantly responsive; the (heavier) results list
-  // updates at lower priority so fast typing never stutters.
+  // The input stays instantly responsive; the heavier results list updates
+  // at lower priority so fast typing never stutters.
   const deferredQuery = useDeferredValue(query);
   const search = deferredQuery.trim().toLowerCase();
 
   return (
-    <m.aside
+    <aside
       aria-label="Menu"
-      variants={drawerVariants}
-      initial={reduce ? false : 'hidden'}
-      animate="visible"
-      exit="exit"
+      data-show={shown}
       onPointerLeave={(e) => {
         if (e.pointerType === 'mouse') onLeave();
       }}
-      className="bg-brand-navy fixed inset-y-0 right-0 z-120 hidden h-dvh w-140 max-w-[90vw] flex-col shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:flex 2xl:w-[627.2px] min-[120rem]:w-[744.8px] min-[160rem]:w-[935.2px]"
+      className="nv-drawer bg-brand-navy fixed inset-y-0 right-0 z-120 hidden h-dvh w-140 max-w-[90vw] flex-col shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:flex 2xl:w-[627.2px] min-[120rem]:w-[744.8px] min-[160rem]:w-[935.2px]"
     >
       <div className="flex h-17.5 shrink-0 items-center justify-end border-b border-[#173c70]/10 bg-white px-6 2xl:h-[78.4px] 2xl:px-[26.9px] min-[120rem]:h-[93.1px] min-[120rem]:px-[31.9px] min-[160rem]:h-[116.9px] min-[160rem]:px-[40.1px]">
         <button
@@ -934,26 +868,22 @@ function DesktopDrawer({
       <div className="from-brand-gold to-brand-gold h-1 w-full shrink-0 bg-linear-to-r via-[#e8bd88] 2xl:h-[4.5px] min-[120rem]:h-[5.3px] min-[160rem]:h-[6.7px]" />
 
       <div className="flex-1 overflow-y-auto overscroll-contain px-7 py-7 xl:px-8 2xl:px-[35.8px] 2xl:py-[31.4px] min-[120rem]:px-[42.6px] min-[120rem]:py-[37.2px] min-[160rem]:px-[53.4px] min-[160rem]:py-[46.8px]">
-        <m.div
-          variants={itemVariants}
-          className="mb-5 2xl:mb-[22.4px] min-[120rem]:mb-[26.6px] min-[160rem]:mb-[33.4px]"
+        <div
+          className="nv-item mb-5 2xl:mb-[22.4px] min-[120rem]:mb-[26.6px] min-[160rem]:mb-[33.4px]"
+          style={idx(0)}
         >
           <SearchBox onSearch={onSearch} onQueryChange={setQuery} autoFocus />
-        </m.div>
+        </div>
 
         {search ? (
-          <m.div
-            initial={{ opacity: 0, y: -5 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-brand-navy w-full border border-white/10 p-4 2xl:p-[17.9px] min-[120rem]:p-[21.3px] min-[160rem]:p-[26.7px]"
-          >
+          <div className="nv-in-y bg-brand-navy w-full border border-white/10 p-4 2xl:p-[17.9px] min-[120rem]:p-[21.3px] min-[160rem]:p-[26.7px]">
             <SearchResults query={search} onClose={onClose} />
-          </m.div>
+          </div>
         ) : (
           <DesktopDrawerDefault onClose={onClose} onEnquiry={onEnquiry} />
         )}
       </div>
-    </m.aside>
+    </aside>
   );
 }
 
@@ -962,11 +892,11 @@ const MobileItem = memo(function MobileItem({
   open,
   onToggle,
   onClose,
-  reduce,
-}: Omit<ItemProps, 'onHover'>) {
+  index,
+}: Omit<ItemProps, 'onHover'> & { index: number }) {
   if (!item.children?.length) {
     return (
-      <m.div variants={itemVariants}>
+      <div className="nv-item" style={idx(index + 1)}>
         <SmartLink
           href={item.href}
           onClick={onClose}
@@ -975,7 +905,7 @@ const MobileItem = memo(function MobileItem({
           {item.label}
           <ArrowIcon className="text-brand-gold" />
         </SmartLink>
-      </m.div>
+      </div>
     );
   }
 
@@ -996,7 +926,7 @@ const MobileItem = memo(function MobileItem({
     'flex flex-1 items-center self-stretch text-[18px] text-white transition-colors hover:text-[#e8bd88]';
 
   return (
-    <m.div variants={itemVariants} className="border-b border-white/10">
+    <div className="nv-item border-b border-white/10" style={idx(index + 1)}>
       <div className="flex min-h-13 items-center justify-between">
         {item.href ? (
           <SmartLink href={item.href} onClick={onClose} className={labelClass}>
@@ -1018,34 +948,31 @@ const MobileItem = memo(function MobileItem({
         </button>
       </div>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <m.div
-            initial={reduce ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.3, ease }}
-            className="overflow-hidden"
-          >
-            <div className="space-y-3 pb-4 pl-3">
-              {item.children.map((child) =>
-                child.children?.length ? (
-                  <div key={child.label}>
-                    <div className="mb-1 flex items-center gap-3">
-                      <span className="bg-brand-gold h-0.5 w-4" />
-                      <p className="text-brand-gold text-[14px]">{child.label}</p>
-                    </div>
-                    {child.children.map((grandChild) => link(grandChild, 'pl-7'))}
+      {/* CSS-only accordion: grid rows 0fr -> 1fr; `invisible` removes it from tab order */}
+      <div
+        className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          open ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="space-y-3 pb-4 pl-3">
+            {item.children.map((child) =>
+              child.children?.length ? (
+                <div key={child.label}>
+                  <div className="mb-1 flex items-center gap-3">
+                    <span className="bg-brand-gold h-0.5 w-4" />
+                    <p className="text-brand-gold text-[14px]">{child.label}</p>
                   </div>
-                ) : (
-                  link(child, '')
-                ),
-              )}
-            </div>
-          </m.div>
-        )}
-      </AnimatePresence>
-    </m.div>
+                  {child.children.map((grandChild) => link(grandChild, 'pl-7'))}
+                </div>
+              ) : (
+                link(child, '')
+              ),
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 });
 
@@ -1055,19 +982,15 @@ function MobileDrawer({
   onClose,
   onEnquiry,
   onSearch,
-  reduce,
-}: DrawerProps & { openItem: string | null; onToggle: (label: string) => void; reduce: boolean }) {
+  shown,
+}: DrawerProps & { openItem: string | null; onToggle: (label: string) => void }) {
   return (
-    <m.aside
+    <aside
       aria-label="Menu"
-      variants={drawerVariants}
-      initial={reduce ? false : 'hidden'}
-      animate="visible"
-      exit="exit"
-      className="fixed inset-y-0 right-0 z-120 flex h-dvh w-[90%] max-w-95 flex-col bg-[#142f59] shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:hidden"
+      data-show={shown}
+      className="nv-drawer fixed inset-y-0 right-0 z-120 flex h-dvh w-[90%] max-w-95 flex-col bg-[#142f59] shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:hidden"
     >
       <div className="flex h-10 shrink-0 items-center justify-between border-b border-[#173c70]/10 bg-white px-5">
-        {' '}
         <Link
           href={navbarData.logo.href}
           aria-label={navbarData.logo.alt}
@@ -1094,24 +1017,24 @@ function MobileDrawer({
       <div className="from-brand-gold to-brand-gold h-1 w-full shrink-0 bg-linear-to-r via-[#e8bd88]" />
 
       <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-8">
-        <m.div variants={itemVariants} className="mb-3">
+        <div className="nv-item mb-3" style={idx(0)}>
           <SearchBox onSearch={onSearch} />
-        </m.div>
+        </div>
 
         <nav aria-label="Mobile navigation">
-          {ALL_ITEMS.map((item) => (
+          {ALL_ITEMS.map((item, i) => (
             <MobileItem
               key={item.label}
               item={item}
               open={openItem === item.label}
               onToggle={onToggle}
               onClose={onClose}
-              reduce={reduce}
+              index={Math.min(i, 8)}
             />
           ))}
         </nav>
 
-        <m.div variants={itemVariants} className="mt-7">
+        <div className="nv-item mt-7" style={idx(10)}>
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="bg-brand-gold h-0.5 w-5" />
@@ -1128,18 +1051,19 @@ function MobileDrawer({
               </div>
             ))}
           </div>
-        </m.div>
+        </div>
 
-        <m.div variants={itemVariants} className="mt-6">
+        <div className="nv-item mt-6" style={idx(11)}>
           <EnquiryButton onEnquiry={onEnquiry} className="h-14 w-full text-[16px]" />
-        </m.div>
+        </div>
       </div>
-    </m.aside>
+    </aside>
   );
 }
 
-function NavbarInner() {
-  const reduce = useReducedMotion() ?? false;
+/* --------------------------------- Navbar -------------------------------- */
+
+export default function Navbar() {
   const isDesktop = useIsDesktop();
   const router = useRouter();
   const pathname = usePathname();
@@ -1149,13 +1073,14 @@ function NavbarInner() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryLoaded, setEnquiryLoaded] = useState(false);
 
+  const drawer = usePresence(menuOpen, 400);
+
   const closeMenus = useCallback(() => {
     setMenuOpen(false);
     setOpenItem(null);
   }, []);
 
-  // PERF: stable callbacks, so memoised children (items, cards, drawer content)
-  // don't re-render when the navbar re-renders on hover/toggle.
+  // Stable callbacks, so memoised children don't re-render on hover/toggle.
   const openEnquiry = useCallback(() => {
     closeMenus();
     setEnquiryLoaded(true);
@@ -1221,6 +1146,8 @@ function NavbarInner() {
 
   return (
     <>
+      <style>{NAV_CSS}</style>
+
       <header
         onPointerLeave={(e) => {
           if (e.pointerType === 'mouse' && !menuOpen) setOpenItem(null);
@@ -1228,14 +1155,12 @@ function NavbarInner() {
         className="border-brand-navy/10 fixed inset-x-0 top-0 z-100 border-b bg-white shadow-[0_8px_30px_rgba(23,60,112,0.08)]"
       >
         <div className="mx-auto flex h-16 w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-15 lg:px-[3.2%] 2xl:h-[67.2px] 2xl:max-w-[1836.8px] min-[120rem]:h-[79.8px] min-[120rem]:max-w-[2181.2px] min-[160rem]:h-[99.9px] min-[160rem]:max-w-[2738.8px]">
-          {' '}
           <Link
             href={navbarData.logo.href}
             aria-label={navbarData.logo.alt}
             onClick={closeMenus}
             className="relative z-10 flex w-28 shrink-0 items-center sm:w-32 lg:w-35 2xl:w-41 min-[120rem]:w-48.75 min-[160rem]:w-61"
           >
-            {/* PERF: hover zoom is a CSS transform (was a framer-motion component) */}
             <div className="w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035] motion-reduce:transform-none">
               <Image
                 src={navbarData.logo.src}
@@ -1248,6 +1173,7 @@ function NavbarInner() {
               />
             </div>
           </Link>
+
           <div className="ml-auto flex items-center">
             <nav aria-label="Main navigation" className="hidden items-center lg:flex">
               <div className="flex items-center">
@@ -1266,7 +1192,6 @@ function NavbarInner() {
                       onToggle={toggleItem}
                       onHover={hoverItem}
                       onClose={closeMenus}
-                      reduce={reduce}
                     />
                   </div>
                 ))}
@@ -1304,53 +1229,37 @@ function NavbarInner() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <m.div
-            key="backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.3 }}
-            onClick={closeMenus}
+      {drawer.mounted && (
+        <>
+          {/* No backdrop-blur: it is re-computed every frame and is a big cause of lag */}
+          <div
             aria-hidden="true"
-            // PERF: own GPU layer; only opacity animates, so the blur isn't recomputed per frame
-            style={{ willChange: 'opacity' }}
-            className="fixed inset-0 z-110 transform-gpu bg-[#0b1c3a]/60 backdrop-blur-[2px] lg:z-80"
+            data-show={drawer.shown}
+            onClick={closeMenus}
+            className="nv-backdrop fixed inset-0 z-110 bg-[#0b1c3a]/60 lg:z-80"
           />
-        )}
-        {menuOpen && isDesktop && (
-          <DesktopDrawer
-            key="desktop-menu"
-            onClose={closeMenus}
-            onEnquiry={openEnquiry}
-            onSearch={handleSearch}
-            onLeave={closeMenus}
-            reduce={reduce}
-          />
-        )}
-        {menuOpen && !isDesktop && (
-          <MobileDrawer
-            key="mobile-menu"
-            openItem={openItem}
-            onToggle={toggleItem}
-            onClose={closeMenus}
-            onEnquiry={openEnquiry}
-            onSearch={handleSearch}
-            reduce={reduce}
-          />
-        )}
-      </AnimatePresence>
+          {isDesktop ? (
+            <DesktopDrawer
+              onClose={closeMenus}
+              onEnquiry={openEnquiry}
+              onSearch={handleSearch}
+              onLeave={closeMenus}
+              shown={drawer.shown}
+            />
+          ) : (
+            <MobileDrawer
+              openItem={openItem}
+              onToggle={toggleItem}
+              onClose={closeMenus}
+              onEnquiry={openEnquiry}
+              onSearch={handleSearch}
+              shown={drawer.shown}
+            />
+          )}
+        </>
+      )}
 
       {enquiryLoaded && <EnquiryModal open={enquiryOpen} onClose={closeEnquiry} />}
     </>
-  );
-}
-
-export default function Navbar() {
-  return (
-    <LazyMotion features={domAnimation}>
-      <NavbarInner />
-    </LazyMotion>
   );
 }

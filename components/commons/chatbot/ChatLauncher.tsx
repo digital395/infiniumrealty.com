@@ -26,7 +26,10 @@ export function ChatLauncher({
   const pulsing = !open && isLarge && !reduceMotion;
 
   return (
-    <div className="font-secondary pointer-events-auto flex w-full items-end justify-end gap-2 sm:w-auto sm:gap-3">
+    <div
+      className={`focus-visible:outline-brand-gold relative order-2 m-0 shrink-0 self-end border-0 bg-transparent p-0 leading-none transition-all focus-visible:outline-2 focus-visible:outline-offset-2 ${!isLarge ? 'mb-4' : 'mb-0'} `}
+    >
+      {' '}
       {/* Teaser bubble */}
       <AnimatePresence>
         {showTeaser && !open && (
@@ -91,7 +94,6 @@ export function ChatLauncher({
           </motion.div>
         )}
       </AnimatePresence>
-
       {/* Mascot */}
       <motion.button
         type="button"
@@ -102,33 +104,44 @@ export function ChatLauncher({
         animate={{
           opacity: 1,
           y: 0,
-          width: isLarge ? 190 : 170,
-          height: isLarge ? 215 : 170,
+
+          // Large initially → small circle after 15 seconds
+          width: isLarge ? 190 : 64,
+          height: isLarge ? 215 : 64,
         }}
         transition={{
           opacity: { duration: 0.4 },
+
           y: {
             type: 'spring',
             stiffness: 200,
             damping: 16,
           },
+
           width: {
             type: 'spring',
-            stiffness: 140,
+            stiffness: 160,
             damping: 20,
           },
+
           height: {
             type: 'spring',
-            stiffness: 140,
+            stiffness: 160,
             damping: 20,
           },
         }}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        style={{ transformOrigin: 'bottom center' }}
-        className="focus-visible:outline-brand-gold relative order-2 m-0 shrink-0 self-end border-0 bg-transparent p-0 leading-none focus-visible:outline-2 focus-visible:outline-offset-2"
+        whileHover={{
+          scale: 1.06,
+        }}
+        whileTap={{
+          scale: 0.94,
+        }}
+        style={{
+          transformOrigin: 'bottom center',
+        }}
+        className={`focus-visible:outline-brand-gold relative order-2 m-0 shrink-0 self-end border-0 bg-transparent p-0 leading-none focus-visible:outline-2 focus-visible:outline-offset-2 ${!isLarge ? 'overflow-visible rounded-full' : ''} `}
       >
-        {/* Pulse rings */}
+        {/* Pulse rings — only while mascot is large */}
         {pulsing &&
           [0, 1].map((i) => (
             <motion.span
@@ -150,8 +163,10 @@ export function ChatLauncher({
 
         {/* Mascot */}
         <motion.div
-          className="absolute inset-0"
-          style={{ transformOrigin: 'bottom center' }}
+          className={`absolute inset-0 ${!isLarge ? 'border-brand-gold bg-background overflow-hidden rounded-full border-2 shadow-xl' : ''} `}
+          style={{
+            transformOrigin: 'bottom center',
+          }}
           animate={
             reduceMotion || open
               ? undefined
@@ -170,9 +185,13 @@ export function ChatLauncher({
             src={mascot}
             alt="Chat assistant mascot"
             fill
-            sizes="180px"
             priority
-            className="object-contain object-bottom drop-shadow-lg"
+            sizes={isLarge ? '180px' : '64px'}
+            className={
+              isLarge
+                ? 'object-contain object-bottom drop-shadow-lg'
+                : 'object-contain object-center p-1'
+            }
           />
         </motion.div>
 
@@ -180,8 +199,8 @@ export function ChatLauncher({
         <span
           aria-hidden
           className={`border-background absolute rounded-full border-2 bg-green-500 shadow transition-all duration-500 ${
-            isLarge ? 'top-5 right-3 size-4' : 'top-1.5 right-1.5 size-3.5'
-          }`}
+            isLarge ? 'top-5 right-3 size-4' : '-top-0.5 -right-0.5 size-4'
+          } `}
         />
       </motion.button>
     </div>

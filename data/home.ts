@@ -3,7 +3,7 @@ export const HomeData = {
     {
       type: 'video',
       desktop: '/videos/hero.mp4',
-      mobile: '/images/home/hero/video.mp4',
+      mobile: '/images/videos/hero.mp4',
     },
     {
       type: 'animation',
