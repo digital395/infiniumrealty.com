@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import EnquirySection from '@/components/commons/EnquirySection';
-import LeadForm from '@/components/commons/LeadForm';
+// import EnquirySection from '@/components/commons/EnquirySection';
+// import LeadForm from '@/components/commons/LeadForm';
 import TeamSection from '@/components/section/leadership/TeamSection';
 import CareersBar from '@/components/section/leadership/CareersBar';
-import VisionSection from '@/components/section/leadership/VisionSection';
+// import VisionSection from '@/components/section/leadership/VisionSection';
 import { leadershipContent as c } from '@/data/leadership';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/InnerHero/hero';
