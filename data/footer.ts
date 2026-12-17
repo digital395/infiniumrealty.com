@@ -286,6 +286,6 @@ export const footerData = {
     // { label: 'Disclaimer', href: '/disclaimer' },
   ],
 
-  copyright: `©${new Date().getFullYear()} INFINIUM REALTY. ALL RIGHTS RESERVED.`,
+  copyright: `©${new Date().getFullYear()} Infinium Realty.All Rights Reserved.`,
   // credit: 'Site by DCI',
 };

@@ -488,37 +488,35 @@ export default function Footer() {
                 transition={PANEL_TRANSITION}
                 className="overflow-hidden"
               >
-                <div className="mt-6 space-y-8 min-[120rem]:mt-8 min-[120rem]:space-y-10">
-                  {rows.map((row, rowIndex) => (
-                    <section key={rowIndex}>
-                      <motion.div
-                        variants={staggerVariants}
-                        initial={reduce ? false : 'hidden'}
-                        animate={reduce ? undefined : 'visible'}
-                        className="grid grid-cols-1 gap-3 min-[30rem]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-5 min-[120rem]:gap-6 min-[160rem]:gap-8"
-                      >
-                        {row.columns.map((column) => (
-                          <motion.div
-                            key={column.title}
-                            variants={itemVariants}
-                            className="min-w-0 rounded-xl border border-white/[0.07] bg-white/2.5 p-4 transition-colors duration-300 hover:border-[#c9a96e]/40 hover:bg-white/4.5 min-[120rem]:p-6 min-[160rem]:p-8"
-                          >
-                            <h4 className="text-brand-gold mb-3 text-[12px] leading-snug tracking-[0.06em] uppercase sm:text-[12.5px] 2xl:text-[14px] min-[120rem]:mb-4 min-[120rem]:text-[16px] min-[160rem]:text-[20px]">
-                              {column.title}
-                            </h4>
+                <div className="mt-6 min-[120rem]:mt-8">
+                  <motion.div
+                    variants={staggerVariants}
+                    initial={reduce ? false : 'hidden'}
+                    animate={reduce ? undefined : 'visible'}
+                    className="grid grid-cols-1 gap-3 min-[30rem]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 min-[120rem]:gap-6 min-[160rem]:gap-8"
+                  >
+                    {rows.flatMap((row) =>
+                      row.columns.map((column) => (
+                        <motion.div
+                          key={column.title}
+                          variants={itemVariants}
+                          className="min-w-0 rounded-xl border border-white/[0.07] bg-white/2.5 p-4 transition-colors duration-300 hover:border-[#c9a96e]/40 hover:bg-white/4.5 min-[120rem]:p-6 min-[160rem]:p-8"
+                        >
+                          <h4 className="text-brand-gold mb-3 text-[12px] leading-snug tracking-[0.06em] uppercase sm:text-[12.5px] 2xl:text-[14px] min-[120rem]:mb-4 min-[120rem]:text-[16px] min-[160rem]:text-[20px]">
+                            {column.title}
+                          </h4>
 
-                            <ul className="space-y-1 min-[120rem]:space-y-2">
-                              {column.items.map((item) => (
-                                <li key={item.label}>
-                                  <SweepLink item={item} />
-                                </li>
-                              ))}
-                            </ul>
-                          </motion.div>
-                        ))}
-                      </motion.div>
-                    </section>
-                  ))}
+                          <ul className="space-y-1 min-[120rem]:space-y-2">
+                            {column.items.map((item) => (
+                              <li key={item.label}>
+                                <SweepLink item={item} />
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )),
+                    )}
+                  </motion.div>
                 </div>
               </motion.div>
             )}
@@ -577,22 +575,24 @@ export default function Footer() {
           variants={itemVariants}
           className="mt-7 border-t border-white/15 pt-4 min-[120rem]:mt-10 min-[120rem]:pt-6"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex flex-col items-center justify-center gap-0 text-center sm:flex-row sm:justify-center">
+            {/* Copyright */}
             <p className="text-[10px] tracking-[0.06em] text-[#a3a6b4] sm:text-[10.5px] 2xl:text-[12px] min-[120rem]:text-[14px] min-[160rem]:text-[18px]">
               {footerData.copyright}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-[120rem]:gap-x-6">
-              {footerData.policies.map((item) => (
-                <FooterAnchor
-                  key={item.label}
-                  href={item.href}
-                  className="relative text-[10px] text-[#a3a6b4] transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#e2c98e] after:transition-transform after:duration-300 hover:text-[#e2c98e] hover:after:scale-x-100 sm:text-[11px] 2xl:text-[12.5px] min-[120rem]:text-[14px] min-[160rem]:text-[18px]"
-                >
-                  {item.label}
-                </FooterAnchor>
-              ))}
-            </div>
+            {/* Designed & Developed */}
+            <p className="text-[10px] tracking-[0.06em] text-[#a3a6b4] sm:text-[10.5px] 2xl:text-[12px] min-[120rem]:text-[14px] min-[160rem]:text-[18px]">
+              Designed &amp; Developed by{' '}
+              <a
+                href="https://blackcoffeebrands.co.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#e2c98e] transition-colors duration-300 hover:text-white"
+              >
+                BlackCoffeeBrands
+              </a>
+            </p>
           </div>
         </motion.div>
       </div>
