@@ -415,7 +415,7 @@ function Collection({ data }: ProjectCollectionProps) {
           {/* Desktop: tabs + filter */}
           <div className="hidden lg:flex lg:items-center lg:justify-between lg:gap-4 2xl:gap-[17.9px] min-[120rem]:gap-[21.3px] min-[160rem]:gap-[26.7px]">
             <ProjectTabs tabs={tabs} active={status} onChange={choose} />
-            <FilterDropdown
+            {/* <FilterDropdown
               label={data.filter.label}
               options={options}
               selected={status}
@@ -423,7 +423,7 @@ function Collection({ data }: ProjectCollectionProps) {
               onToggle={toggleFilter}
               onChange={choose}
               reduce={reduce}
-            />
+            /> */}
           </div>
         </m.div>
 
