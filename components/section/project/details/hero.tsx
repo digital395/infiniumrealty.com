@@ -275,7 +275,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
         {/* =========================================================
             TOP BAR: LOGO (frosted chip) + RERA
         ========================================================= */}
-        {(hero.logo || hero.reraNumber) && (
+        {/* {(hero.logo || hero.reraNumber) && (
           <div
             className={`relative z-20 flex items-start justify-between gap-4 px-5 pt-5 md:px-14 md:pt-8 ${revealClass}`}
             style={delay(100)}
@@ -302,7 +302,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
               </p>
             )}
           </div>
-        )}
+        )} */}
 
         {/* =========================================================
             MAIN CONTENT
