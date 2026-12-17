@@ -26,8 +26,7 @@ function GlassText({
         className="relative inline-block pb-[0.1em]"
         style={{
           ...clip,
-          backgroundImage:
-            'linear-gradient(180deg, #304563 0%, #0B1F3A 45%, #07172C 100%)',
+          backgroundImage: 'linear-gradient(180deg, #304563 0%, #0B1F3A 45%, #07172C 100%)',
           filter:
             'drop-shadow(0 1px 0 rgba(255,255,255,0.2)) drop-shadow(0 8px 18px rgba(11,31,58,0.18))',
         }}
@@ -69,11 +68,7 @@ type Props = {
   members: TeamMember[];
 };
 
-export default function TeamSection({
-  label,
-  heading,
-  members,
-}: Props) {
+export default function TeamSection({ label, heading, members }: Props) {
   if (!members.length) return null;
 
   return (
@@ -87,19 +82,14 @@ export default function TeamSection({
         <h2 className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
           {heading.map((line, index) => (
             <span key={`${line}-${index}`} className="block">
-              <GlassText duration={index === 0 ? 6 : 8}>
-                {line}
-              </GlassText>
+              <GlassText duration={index === 0 ? 6 : 8}>{line}</GlassText>
             </span>
           ))}
         </h2>
 
         <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {members.map((member) => (
-            <TeamMemberCard
-              key={member.id}
-              {...member}
-            />
+            <TeamMemberCard key={member.id} {...member} />
           ))}
         </div>
       </div>

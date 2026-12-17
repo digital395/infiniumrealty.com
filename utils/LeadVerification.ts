@@ -1,7 +1,7 @@
-export const LEAD_STORAGE_KEY = "download_lead_verified";
+export const LEAD_STORAGE_KEY = 'download_lead_verified';
 
 export const isLeadValid = () => {
-  if (typeof window === "undefined") return false;
+  if (typeof window === 'undefined') return false;
 
   const saved = localStorage.getItem(LEAD_STORAGE_KEY);
 
@@ -13,7 +13,7 @@ export const isLeadValid = () => {
 };
 
 export const saveLeadVerification = () => {
-  if (typeof window === "undefined") return;
+  if (typeof window === 'undefined') return;
 
   localStorage.setItem(LEAD_STORAGE_KEY, Date.now().toString());
 };

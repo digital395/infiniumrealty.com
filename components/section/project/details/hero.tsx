@@ -335,10 +335,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
             )}
 
             {(hero.location || hero.bhkText) && (
-              <div
-                className={`mt-4 flex flex-col gap-2 md:mt-6 ${revealClass}`}
-                style={delay(650)}
-              >
+              <div className={`mt-4 flex flex-col gap-2 md:mt-6 ${revealClass}`} style={delay(650)}>
                 {hero.location && (
                   <span className="flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-white/90 uppercase md:text-[11px]">
                     <PinIcon />
@@ -451,7 +448,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
                       </p>
                     </div>
 
-                    <div className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 xl:mx-0 xl:snap-none xl:overflow-visible xl:px-0 [&::-webkit-scrollbar]:hidden">
+                    <div className="-mx-5 flex snap-x snap-mandatory scrollbar-none gap-3 overflow-x-auto px-5 pb-1 xl:mx-0 xl:snap-none xl:overflow-visible xl:px-0 [&::-webkit-scrollbar]:hidden">
                       {videos.map((video) => (
                         <button
                           key={video.label}

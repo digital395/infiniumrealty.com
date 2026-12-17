@@ -1417,7 +1417,7 @@ export const projects: Project[] = [
     hero: {
       bannerImage: '/images/project/lotusmeadows/hero/hero.webp',
       desktopBannerImage: '/images/project/lotusmeadows/hero/hero.webp',
-      mobileBannerImage:'/images/project/lotusmeadows/hero/hero-mobile.png',
+      mobileBannerImage: '/images/project/lotusmeadows/hero/hero-mobile.png',
       eyebrow: 'INFINIUM LOTUS MEADOWS / ONGOING',
       title: 'Life & serenity\nin full bloom.',
       location: 'SARAVANAMPATTI · COIMBATORE',
@@ -3053,8 +3053,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/crimson/hero/hero.webp',
-       desktopBannerImage: '/images/project/crimson/hero/hero.webp',
-        mobileBannerImage: '/images/project/crimson/hero/hero-mobile.png',
+      desktopBannerImage: '/images/project/crimson/hero/hero.webp',
+      mobileBannerImage: '/images/project/crimson/hero/hero-mobile.png',
       eyebrow: 'INFINIUM CRIMSON CREST / COMPLETED',
       title: 'Elevate to an\nastounding lifestyle.',
       location: 'PEELAMEDU · COIMBATORE',
@@ -3950,8 +3950,8 @@ export const projects: Project[] = [
 
     hero: {
       bannerImage: '/images/project/sky9/hero/hero.webp',
-       desktopBannerImage: '/images/project/sky9/hero/hero.webp',
-        mobileBannerImage: '/images/project/sky9/hero/hero-mobile.png',
+      desktopBannerImage: '/images/project/sky9/hero/hero.webp',
+      mobileBannerImage: '/images/project/sky9/hero/hero-mobile.png',
       eyebrow: 'INFINIUM SKY 9 / COMPLETED',
       title: 'Your every\nwish, granted.',
       location: 'GOLDWINS · AVINASHI ROAD',

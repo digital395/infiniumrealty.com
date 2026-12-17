@@ -19,8 +19,8 @@ export default function ProjectOverview({
   reraNumber,
 }: ProjectOverviewProps) {
   return (
-    <section className="bg-whitepx-6 w-full py-16 text-[#071a38] md:px-12 md:py-24 lg:px-[46px] lg:py-[86px]">
-      <div className="mx-auto grid w-full max-w-[1520px] grid-cols-1 gap-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-[80px]">
+    <section className="bg-whitepx-6 w-full py-16 text-[#071a38] md:px-12 md:py-24 lg:px-11.5 lg:py-21.5">
+      <div className="mx-auto grid w-full max-w-380 grid-cols-1 gap-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
         {/* LEFT */}
         <div className="flex flex-col">
           {eyebrow && (
@@ -36,13 +36,13 @@ export default function ProjectOverview({
           )}
 
           {description && (
-            <p className="mt-8 max-w-[560px] text-[13px] leading-[1.65] text-[#071a38]/85 md:mt-10 md:text-[14px]">
+            <p className="mt-8 max-w-140 text-[13px] leading-[1.65] text-[#071a38]/85 md:mt-10 md:text-[14px]">
               {description}
             </p>
           )}
 
           {reraNumber && (
-            <p className="mt-16 text-[8px] font-medium tracking-[0.08em] text-[#071a38]/80 uppercase md:mt-auto md:pt-[100px] md:text-[9px]">
+            <p className="mt-16 text-[8px] font-medium tracking-[0.08em] text-[#071a38]/80 uppercase md:mt-auto md:pt-25 md:text-[9px]">
               {reraNumber}
             </p>
           )}
@@ -54,7 +54,7 @@ export default function ProjectOverview({
             {stats.map((stat, index) => (
               <div
                 key={`${stat.label}-${index}`}
-                className="border-t border-[#071a38]/20 pt-5 md:pt-6 md:pb-[56px]"
+                className="border-t border-[#071a38]/20 pt-5 md:pt-6 md:pb-14"
               >
                 <div className="text-[48px] leading-none font-light tracking-[-0.04em] sm:text-[54px] md:text-[58px] lg:text-[60px]">
                   {stat.value}

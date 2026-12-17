@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   return (
-    <main className='pt-15'>
+    <main className="pt-15">
       {/* Hero */}
       {project.hero && <ProjectBanner project={project} />}
 

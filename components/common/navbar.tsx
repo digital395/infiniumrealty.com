@@ -379,7 +379,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                     onClick={onClose}
                     className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
                   >
-                    <div className="relative aspect-4/3 overflow-hidden bg-brand-navy">
+                    <div className="bg-brand-navy relative aspect-4/3 overflow-hidden">
                       <Image
                         src={project.image}
                         alt={project.label}
@@ -414,46 +414,40 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* 4. Discover panel (2xl and up) */}
-    {/* 4. Discover panel */}
-<div className="group/discover relative ml-2 hidden self-stretch overflow-hidden rounded-2xl ring-1 ring-white/10 2xl:block">
-  <Image
-    src={discover.image}
-    alt=""
-    fill
-    sizes="300px"
-    className="object-cover transition-transform duration-1000 group-hover/discover:scale-105"
-  />
+        {/* 4. Discover panel */}
+        <div className="group/discover relative ml-2 hidden self-stretch overflow-hidden rounded-2xl ring-1 ring-white/10 2xl:block">
+          <Image
+            src={discover.image}
+            alt=""
+            fill
+            sizes="300px"
+            className="object-cover transition-transform duration-1000 group-hover/discover:scale-105"
+          />
 
-  {/* Navy shade */}
-  <div className="absolute inset-0 bg-linear-to-r from-brand-navy/95 via-brand-navy/65 to-brand-navy/20" />
-  <div className="absolute inset-0 bg-linear-to-t from-brand-navy/90 via-brand-navy/20 to-transparent" />
+          {/* Navy shade */}
+          <div className="from-brand-navy/95 via-brand-navy/65 to-brand-navy/20 absolute inset-0 bg-linear-to-r" />
+          <div className="from-brand-navy/90 via-brand-navy/20 absolute inset-0 bg-linear-to-t to-transparent" />
 
-  <div className="relative flex h-full flex-col justify-between p-6">
-    <div>
-      <h3 className="text-[32px] leading-[1.15] text-white">
-        {discover.title}
-      </h3>
+          <div className="relative flex h-full flex-col justify-between p-6">
+            <div>
+              <h3 className="text-[32px] leading-[1.15] text-white">{discover.title}</h3>
 
-      <h3 className="text-[32px] leading-[1.15] text-white">
-        {discover.subtitle}
-      </h3>
-      <h3 className="text-[32px] leading-[1.15] text-white">
-        {discover.location}
-      </h3>
+              <h3 className="text-[32px] leading-[1.15] text-white">{discover.subtitle}</h3>
+              <h3 className="text-[32px] leading-[1.15] text-white">{discover.location}</h3>
 
-      <span className="from-brand-gold mt-4 block h-0.5 w-14 rounded-full bg-linear-to-r to-transparent" />
-    </div>
+              <span className="from-brand-gold mt-4 block h-0.5 w-14 rounded-full bg-linear-to-r to-transparent" />
+            </div>
 
-    <SmartLink
-      href={discover.href}
-      onClick={onClose}
-      className="group/cta inline-flex items-center justify-center gap-2 self-start rounded-xl bg-brand-gold px-4 py-2.5 text-[14px] text-brand-navy shadow-lg shadow-black/30 transition-all duration-300 hover:bg-white"
-    >
-      {discover.cta}
-      <ArrowIcon className="transition-transform duration-300 group-hover/cta:translate-x-1" />
-    </SmartLink>
-  </div>
-</div>
+            <SmartLink
+              href={discover.href}
+              onClick={onClose}
+              className="group/cta bg-brand-gold text-brand-navy inline-flex items-center justify-center gap-2 self-start rounded-xl px-4 py-2.5 text-[14px] shadow-lg shadow-black/30 transition-all duration-300 hover:bg-white"
+            >
+              {discover.cta}
+              <ArrowIcon className="transition-transform duration-300 group-hover/cta:translate-x-1" />
+            </SmartLink>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -142,44 +142,44 @@ const INTERVAL = 6; // seconds per slide
 ------------------------------------------ */
 
 export default function InfiniteCarousel() {
- const [active, setActive] = useState(0);
-const [playing, setPlaying] = useState(true);
-const [hovered, setHovered] = useState(false);
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [hovered, setHovered] = useState(false);
 
-const touchX = useRef<number | null>(null);
+  const touchX = useRef<number | null>(null);
 
-const reduced = useReducedMotion();
-const total = features.length;
-const current = features[active];
+  const reduced = useReducedMotion();
+  const total = features.length;
+  const current = features[active];
 
-const running = playing && !hovered && !reduced;
+  const running = playing && !hovered && !reduced;
 
-const prev = () => {
-  setActive((i) => (i - 1 + total) % total);
-};
+  const prev = () => {
+    setActive((i) => (i - 1 + total) % total);
+  };
 
-const next = () => {
-  setActive((i) => (i + 1) % total);
-};
-
-/*
- * Automatic carousel.
- *
- * The timeout is recreated every time:
- * - active changes
- * - autoplay is enabled/disabled
- * - mouse enters/leaves
- * - reduced motion changes
- */
-useEffect(() => {
-  if (!running) return;
-
-  const timer = window.setTimeout(() => {
+  const next = () => {
     setActive((i) => (i + 1) % total);
-  }, INTERVAL * 1000);
+  };
 
-  return () => window.clearTimeout(timer);
-}, [active, running, total]);
+  /*
+   * Automatic carousel.
+   *
+   * The timeout is recreated every time:
+   * - active changes
+   * - autoplay is enabled/disabled
+   * - mouse enters/leaves
+   * - reduced motion changes
+   */
+  useEffect(() => {
+    if (!running) return;
+
+    const timer = window.setTimeout(() => {
+      setActive((i) => (i + 1) % total);
+    }, INTERVAL * 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [active, running, total]);
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -214,7 +214,7 @@ useEffect(() => {
               if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
               touchX.current = null;
             }}
-            className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-brand-navy text-white shadow-[0_24px_50px_-28px_rgba(11,31,58,0.6)] lg:mt-9"
+            className="bg-brand-navy mt-7 overflow-hidden rounded-2xl border border-white/10 text-white shadow-[0_24px_50px_-28px_rgba(11,31,58,0.6)] lg:mt-9"
           >
             {/* gold top hairline */}
             <div
@@ -318,7 +318,7 @@ useEffect(() => {
                     onClick={() => setActive(i)}
                     aria-label={feature.title}
                     aria-pressed={isActive}
-                    className="group relative px-1 py-3.5 text-center transition-colors hover:bg-white/3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#d9a771] sm:py-4 lg:py-5 not-first:border-l not-first:border-white/10"
+                    className="group relative px-1 py-3.5 text-center transition-colors not-first:border-l not-first:border-white/10 hover:bg-white/3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#d9a771] sm:py-4 lg:py-5"
                   >
                     <span className="absolute inset-x-0 top-0 h-0.5 bg-transparent">
                       {isActive && (

@@ -149,11 +149,11 @@ export const navbarData = {
       label: 'Careers',
       href: '/careers',
     },
-     {
+    {
       label: 'Privacy Policy',
       href: '/privacy-policy',
     },
-     {
+    {
       label: 'Terms & Conditions',
       href: '/terms-and-conditions',
     },
@@ -187,42 +187,92 @@ export const navbarData = {
     closeDropdown: 'Hide navigation options',
     visitItem: 'Visit navigation item',
   },
-projectsMenu: {
-  title: 'Explore Our Projects',
-  initialCount: 3,
-  categories: [
-    { id: 'residential', label: 'Residential', 
-      // subTypes: ['Apartments', 'Villas']
-     },
-    { id: 'commercial', label: 'Commercial' },
-    { id: 'active-living', label: 'Active Living' },
-    { id: 'all', label: 'All Projects' },
-  ] as const satisfies readonly {
-    id: ProjectCategoryId;
-    label: string;
-    subTypes?: readonly ('Apartments' | 'Villas')[];
-  }[],
+  projectsMenu: {
+    title: 'Explore Our Projects',
+    initialCount: 3,
+    categories: [
+      {
+        id: 'residential',
+        label: 'Residential',
+        // subTypes: ['Apartments', 'Villas']
+      },
+      { id: 'commercial', label: 'Commercial' },
+      { id: 'active-living', label: 'Active Living' },
+      { id: 'all', label: 'All Projects' },
+    ] as const satisfies readonly {
+      id: ProjectCategoryId;
+      label: string;
+      subTypes?: readonly ('Apartments' | 'Villas')[];
+    }[],
 
-  // Commercial has no entries yet, so the menu shows "Coming soon" for it.
-  projects: [
-    { label: 'Altitude', location: 'Ganapathy', category: 'residential', type: 'Apartments', image: '/images/common/navbar/altitude.webp', href: '/projects/infinium-altitude-apartments' },
-    { label: 'Harmony', location: 'Avinashi Road', category: 'residential', type: 'Apartments', image: '/images/common/navbar/harmony.webp', href: '/projects/infinium-harmony' },
-    { label: 'Lotus Meadows', location: 'Saravanampatti', category: 'residential', type: 'Apartments', image: '/images/common/navbar/lotusmeadows.webp', href: '/projects/infinium-lotus-meadows' },
-    { label: 'Central 16', location: 'Ramanathapuram', category: 'residential', type: 'Villas', image: '/images/common/navbar/central16.webp', href: '/projects/4bhk-villas-for-sale-coimbatore-central-16' },
-    { label: 'Crimson Crest', location: 'Peelamedu', category: 'residential', type: 'Apartments', image: '/images/common/navbar/crimson.webp', href: '/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore' },
-    { label: 'Sky 9', location: 'Goldwins', category: 'residential', type: 'Apartments', image: '/images/common/navbar/sky9.webp', href: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore' },
-    { label: 'Onelife', location: 'Vedapatti', category: 'active-living', image: '/images/common/navbar/onelife.webp', href: 'https://onelifehomes.com/vedapatti/' },
-  ] as readonly MenuProject[],
+    // Commercial has no entries yet, so the menu shows "Coming soon" for it.
+    projects: [
+      {
+        label: 'Altitude',
+        location: 'Ganapathy',
+        category: 'residential',
+        type: 'Apartments',
+        image: '/images/common/navbar/altitude.webp',
+        href: '/projects/infinium-altitude-apartments',
+      },
+      {
+        label: 'Harmony',
+        location: 'Avinashi Road',
+        category: 'residential',
+        type: 'Apartments',
+        image: '/images/common/navbar/harmony.webp',
+        href: '/projects/infinium-harmony',
+      },
+      {
+        label: 'Lotus Meadows',
+        location: 'Saravanampatti',
+        category: 'residential',
+        type: 'Apartments',
+        image: '/images/common/navbar/lotusmeadows.webp',
+        href: '/projects/infinium-lotus-meadows',
+      },
+      {
+        label: 'Central 16',
+        location: 'Ramanathapuram',
+        category: 'residential',
+        type: 'Villas',
+        image: '/images/common/navbar/central16.webp',
+        href: '/projects/4bhk-villas-for-sale-coimbatore-central-16',
+      },
+      {
+        label: 'Crimson Crest',
+        location: 'Peelamedu',
+        category: 'residential',
+        type: 'Apartments',
+        image: '/images/common/navbar/crimson.webp',
+        href: '/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
+      },
+      {
+        label: 'Sky 9',
+        location: 'Goldwins',
+        category: 'residential',
+        type: 'Apartments',
+        image: '/images/common/navbar/sky9.webp',
+        href: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
+      },
+      {
+        label: 'Onelife',
+        location: 'Vedapatti',
+        category: 'active-living',
+        image: '/images/common/navbar/onelife.webp',
+        href: 'https://onelifehomes.com/vedapatti/',
+      },
+    ] as readonly MenuProject[],
 
- discover: {
-  title: 'Discover',
-  subtitle: 'Our Projects',
-  
-  location: 'in Coimbatore',
-    cta: 'Explore All Project',
+    discover: {
+      title: 'Discover',
+      subtitle: 'Our Projects',
 
-  href: '/projects',
-  image: '/images/common/navbar/overview.webp',
-},
-},
+      location: 'in Coimbatore',
+      cta: 'Explore All Project',
+
+      href: '/projects',
+      image: '/images/common/navbar/overview.webp',
+    },
+  },
 };

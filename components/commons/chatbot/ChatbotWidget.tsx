@@ -68,10 +68,7 @@ export default function ChatbotWidget({
     if (!open) return;
 
     const onPointerDown = (e: PointerEvent) => {
-      if (
-        widgetRef.current &&
-        !widgetRef.current.contains(e.target as Node)
-      ) {
+      if (widgetRef.current && !widgetRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };

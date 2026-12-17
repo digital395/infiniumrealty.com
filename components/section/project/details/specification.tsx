@@ -128,7 +128,7 @@ export default function ProjectSpecifications({
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-brand-navy text-[#f4f1ea]"
+      className="bg-brand-navy relative w-full overflow-hidden text-[#f4f1ea]"
     >
       <style>{`
         @keyframes sp-rise {

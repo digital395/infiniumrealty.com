@@ -45,9 +45,7 @@ export default function LivingApproach() {
 
     const interval = setInterval(() => {
       setActiveTab((currentTab) => {
-        const currentIndex = tabs.findIndex(
-          (tab) => tab.id === currentTab
-        );
+        const currentIndex = tabs.findIndex((tab) => tab.id === currentTab);
 
         const nextIndex = (currentIndex + 1) % tabs.length;
 
@@ -94,9 +92,7 @@ export default function LivingApproach() {
                 tabRefs.current[tab.id] = element;
               }}
               className={`group relative flex min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-[#172344] text-white transition-all duration-700 ease-out motion-reduce:transition-none ${
-                isActive
-                  ? 'min-h-120 lg:min-h-0 lg:grow-5'
-                  : 'min-h-20 lg:min-h-0 lg:grow'
+                isActive ? 'min-h-120 lg:min-h-0 lg:grow-5' : 'min-h-20 lg:min-h-0 lg:grow'
               }`}
             >
               <Image
@@ -117,11 +113,7 @@ export default function LivingApproach() {
 
               {isActive ? (
                 <motion.div
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, y: 16 }
-                  }
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: 0.5,
@@ -152,9 +144,7 @@ export default function LivingApproach() {
                   className="absolute inset-0 flex cursor-pointer items-center justify-between gap-4 px-5 lg:flex-col-reverse lg:justify-start lg:px-0 lg:py-7"
                 >
                   <span className="flex items-center gap-4">
-                    <span className="text-[13px] text-[#e2c98e] lg:hidden">
-                      {number}
-                    </span>
+                    <span className="text-[13px] text-[#e2c98e] lg:hidden">{number}</span>
 
                     <span className="text-[17px] whitespace-nowrap lg:rotate-180 lg:text-[20px] lg:[writing-mode:vertical-rl]">
                       {tab.label}
