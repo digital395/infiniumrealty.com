@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import Footer from '@/components/common/footer';
 import Navbar from '@/components/common/navbar';
-import ChatbotWidget from '@/components/commons/chatbot/ChatbotWidget';
+import ChatbotWidget from '@/components/common/chatbot/ChatbotWidget';
 import { siteMetadata } from '@/data/meta';
 import './globals.css';
 import DebugDOM from '@/components/dom';
