@@ -75,7 +75,7 @@ export default function Home() {
         slides={[
           {
             type: 'video',
-            src: '/videos/hero-desk.mp4',
+            src: '/videos/hero.mp4',
           },
 
           {

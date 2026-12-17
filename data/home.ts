@@ -2,7 +2,7 @@ export const HomeData = {
   hero: [
     {
       type: 'video',
-      desktop: '/videos/hero-desk.mp4',
+      desktop: '/videos/hero.mp4',
       mobile: '/images/home/hero/video.mp4',
     },
     {
