@@ -314,26 +314,20 @@ export default function ProjectsSection() {
                 {/* =================================================
         STATUS BADGE
     ================================================== */}
-                <div className="absolute top-4 left-4 z-20 sm:top-6 sm:left-6">
-                  <span
-                    className={`inline-flex items-center gap-2 border px-3 py-2 text-[8px] tracking-[0.16em] uppercase shadow-[0_8px_25px_-10px_rgba(0,0,0,0.4)] backdrop-blur-md sm:px-3.5 sm:py-2.5 sm:text-[9px] ${
-                      currentProject.status === 'SOLD OUT'
-                        ? 'border-white/50 bg-white text-[#27344b]'
-                        : currentProject.status === 'UPCOMING'
-                          ? 'border-white/20 bg-[#27344b]/95 text-white'
-                          : 'border-[#bb8753]/60 bg-[#bb8753]/95 text-white'
-                    }`}
-                  >
-                    {currentProject.status === 'ONGOING' && (
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
-                      </span>
-                    )}
+              <div className="absolute top-5 left-5 z-20 rounded-full border border-white/30 bg-white/40 px-4 py-2.5 shadow-[0_8px_25px_-10px_rgba(0,0,0,0.4)] backdrop-blur-md sm:top-6 sm:left-6 2xl:top-[26.9px] 2xl:left-[26.9px] 2xl:px-[17.9px] 2xl:py-[11.2px] min-[120rem]:top-[31.9px] min-[120rem]:left-[31.9px] min-[120rem]:px-[21.3px] min-[120rem]:py-[13.3px] min-[160rem]:top-[40.1px] min-[160rem]:left-[40.1px] min-[160rem]:px-[26.7px] min-[160rem]:py-[16.7px]">
+  <div className="flex items-center gap-2.5 2xl:gap-[11.2px] min-[120rem]:gap-[13.3px] min-[160rem]:gap-[16.7px]">
+    {currentProject.status === 'ONGOING' && (
+      <span className="relative flex h-1.5 w-1.5 2xl:h-[6.7px] 2xl:w-[6.7px] min-[120rem]:h-2.5 min-[120rem]:w-2.5 min-[160rem]:h-2.5 min-[160rem]:w-2.5">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gold opacity-60" />
+        <span className="relative inline-flex h-full w-full rounded-full bg-brand-gold" />
+      </span>
+    )}
 
-                    {currentProject.status}
-                  </span>
-                </div>
+    <span className="text-brand-navy text-[9px] font-medium tracking-[0.14em] uppercase sm:text-[10px] 2xl:text-[11.2px] min-[120rem]:text-[13.3px] min-[160rem]:text-[16.7px]">
+      {currentProject.status}
+    </span>
+  </div>
+</div>
               </div>
 
               {/* =================================================
