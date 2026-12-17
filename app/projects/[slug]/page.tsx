@@ -50,6 +50,7 @@ export default async function ProjectPage({ params }: Props) {
       {project.floorPlans && <ProjectFloorPlans {...project.floorPlans} />}
 
       {project.gallery && <ProjectGallery {...project.gallery} />}
+      {project.specifications && <ProjectSpecifications {...project.specifications} />}
 
       {/* Neighbourhood */}
       {project.neighbourhood && <ProjectNeighbourhood {...project.neighbourhood} />}
