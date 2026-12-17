@@ -131,7 +131,7 @@ function WhyInfinium() {
   };
 
   return (
-    <section className="relative bg-[#FBFAF7] text-brand-navy">
+    <section className="relative text-brand-navy">
       <div className="mx-auto max-w-360 px-6 py-20 sm:px-10 sm:py-24 lg:px-14.5 lg:py-32">
         {/* Heading */}
         <motion.div
