@@ -26,8 +26,6 @@ const CLOSED = 'polygon(0 100%, 100% 100%, 100% 100%, 0 100%)';
 
 /* -------------------------------------------------------------------------- */
 /*  A true lemniscate, generated from maths so the ∞ is exact and symmetrical  */
-/*  x = A·cos t      y = B·sin 2t                                              */
-/*  All paths start at the centre crossing, so the loop can draw outwards.     */
 /* -------------------------------------------------------------------------- */
 
 const A = 200;
@@ -49,8 +47,7 @@ const LOBE_LEFT = lemniscate(HALF, 3 * HALF, 120);
 const LOBE_RIGHT = lemniscate(HALF, -HALF, 120);
 const FULL = lemniscate(HALF, HALF + 2 * Math.PI, 240);
 
-// Concentric engraved lines, like the guilloché on a watch dial or a bank note.
-// On phones only the first three are drawn (the rest are hidden with CSS).
+// Concentric engraved lines. On phones only the first three are drawn.
 const RINGS = [
   { s: 1.0, w: 0.9, o: 0.32 },
   { s: 0.94, w: 0.4, o: 0.22 },
@@ -62,9 +59,6 @@ const RINGS = [
 
 /* -------------------------------------------------------------------------- */
 /*  Buildings marquee — your own images from /public                          */
-/*  h = height of each building as a % of the strip, so the line has rhythm.  */
-/*  Transparent PNG / WebP cut-outs look best. For phones keep each file       */
-/*  under ~150 KB (about 800px tall is plenty).                               */
 /* -------------------------------------------------------------------------- */
 
 const BUILDINGS: { src: string; h: number }[] = [
@@ -75,7 +69,6 @@ const BUILDINGS: { src: string; h: number }[] = [
   { src: '/images/home/core/onelife.webp', h: 96 },
   { src: '/images/home/core/crimson.webp', h: 96 },
   { src: '/images/home/core/sky9.webp', h: 96 },
-  // { src: '/images/home/core/buildings/building-5.png', h: 88 },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -150,8 +143,7 @@ export default function Core() {
   const trackRef = useRef<HTMLDivElement>(null);
   const shownRef = useRef(false);
 
-  // Idle animations (comet, glow, shine, marquee) only run while the core is on
-  // screen. Off screen they are paused, which saves battery and frames on phones.
+  // Idle animations (comet, glow, shine, marquee) only run while the core is on screen.
   const idleRef = useRef<gsap.core.Animation[]>([]);
   const marqueeRef = useRef<gsap.core.Tween | null>(null);
 
@@ -164,8 +156,7 @@ export default function Core() {
     }
   };
 
-  // How many copies of the building list the track needs so it can never run
-  // out of buildings, whatever the screen width. Measured below, not guessed.
+  // How many copies of the building list the track needs so it never runs out.
   const [copies, setCopies] = useState(3);
 
   // Phones get a lighter look (no reflection / image filters)
@@ -237,11 +228,6 @@ export default function Core() {
   }, []);
 
   // SEAMLESS MARQUEE
-  // The track is shifted by exactly ONE group's width and then restarts. Because the
-  // next group is an identical copy sitting in that spot, the restart is invisible.
-  // The group width is measured with ResizeObserver (layout size, unaffected by the
-  // zoom transform, fractional pixels) so the loop never drifts or jumps, and the
-  // number of copies is raised until the track always covers the whole screen.
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -256,7 +242,6 @@ export default function Core() {
 
     const fit = () => {
       if (!gw) return;
-      // +120px covers the pointer-parallax drift at the edges, +1 covers the shift
       const need = Math.max(2, Math.ceil((section.clientWidth + 120) / gw) + 1);
       setCopies((c) => (c === need ? c : need));
     };
@@ -299,10 +284,7 @@ export default function Core() {
     };
   }, []);
 
-  // BUILDINGS RISE FROM THE BOTTOM
-  // Each building slides up out of the ground, ripple-style from left to right.
-  // It starts once the core is being revealed (the gold edge of the curtain, or a
-  // fully open core) and plays back in reverse when you scroll back up.
+  // BUILDINGS RISE FROM THE BOTTOM (starts once the curtain is revealing the core)
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -359,7 +341,7 @@ export default function Core() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [copies]);
 
-  // Pointer parallax (mouse only): the loop and the skyline drift at different depths
+  // Pointer parallax (mouse only)
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -391,12 +373,10 @@ export default function Core() {
     return () => section.removeEventListener('pointermove', onMove);
   }, []);
 
-  // Per-building image look: full effects on desktop, plain image on phones
   const buildingImgStyle: CSSProperties | undefined = lite
     ? undefined
     : {
         filter: 'brightness(0.88) contrast(1.05) saturate(0.75)',
-        // soft polished-floor reflection (Chrome / Safari / Edge)
         WebkitBoxReflect: 'below 0 linear-gradient(transparent 68%, rgba(255,255,255,0.2))',
       };
 
@@ -429,7 +409,7 @@ export default function Core() {
           />
         </div>
 
-        {/* depth: deeper navy at the edges and toward the ground */}
+        {/* depth */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -440,7 +420,7 @@ export default function Core() {
           }}
         />
 
-        {/* title-deed frame: four hairlines that draw clockwise, with corner ticks */}
+        {/* title-deed frame */}
         <div
           aria-hidden="true"
           className="core-frame pointer-events-none absolute inset-4 z-30 sm:inset-8"
@@ -475,7 +455,7 @@ export default function Core() {
           ))}
         </div>
 
-        {/* THE INFINITY — engraved concentric lines, drawn outwards from the crossing */}
+        {/* THE INFINITY */}
         <div
           aria-hidden="true"
           className="core-infinity pointer-events-none absolute inset-0 z-10 flex items-center justify-center pb-[9%]"
@@ -503,7 +483,7 @@ export default function Core() {
               </linearGradient>
             </defs>
 
-            {/* soft glow under the outer line (blur filter: hidden on phones) */}
+            {/* soft glow under the outer line (hidden on phones) */}
             {[LOBE_LEFT, LOBE_RIGHT].map((d, i) => (
               <path
                 key={`glow-${i}`}
@@ -577,7 +557,7 @@ export default function Core() {
           </svg>
         </div>
 
-        {/* buildings marquee: your images rise from the ground, then glide past a gold horizon */}
+        {/* buildings marquee */}
         <div
           aria-hidden="true"
           className="core-sky pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[40%] min-h-55"
@@ -591,7 +571,6 @@ export default function Core() {
                 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)',
             }}
           >
-            {/* the strip: identical groups end to end, so the restart is invisible */}
             <div
               ref={trackRef}
               className="core-marquee-track absolute top-0 left-0 flex h-[78%] w-max will-change-transform"
@@ -691,28 +670,42 @@ export default function Core() {
             />
           </div>
         </div>
-<div
-  aria-hidden="true"
-  className="absolute bottom-2 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-1 text-[#F1DDA0]"
->
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M12 5v14" />
-    <path d="m6 13 6 6 6-6" />
-  </svg>
 
-  <span className="text-[9px] tracking-[0.3em]">
-    SCROLL DOWN
-  </span>
-</div>
+        {/* dark fade so the scroll cue stays readable over the buildings */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-28"
+          style={{
+            background: 'linear-gradient(180deg, rgba(12,20,36,0) 0%, rgba(12,20,36,0.85) 100%)',
+          }}
+        />
+
+        <div
+          aria-hidden="true"
+          className="absolute bottom-5 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-2 sm:bottom-8"
+          style={{
+            color: BRAND.goldLight,
+            filter: 'drop-shadow(0 2px 8px rgba(12,20,36,0.9))',
+          }}
+        >
+          <span className="text-[11px] font-medium tracking-[0.35em] sm:text-sm">SCROLL DOWN</span>
+
+          <svg
+            className="animate-bounce"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 5v14" />
+            <path d="m6 13 6 6 6-6" />
+          </svg>
+        </div>
+
         {/* fine film grain (desktop only) */}
         <div
           aria-hidden="true"
