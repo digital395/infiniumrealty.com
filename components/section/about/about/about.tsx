@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const tabs = [
   {
@@ -37,6 +37,43 @@ export default function LivingApproach() {
   const shouldReduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState('aspirational');
 
+  const tabRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  // Auto change tabs
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const interval = setInterval(() => {
+      setActiveTab((currentTab) => {
+        const currentIndex = tabs.findIndex(
+          (tab) => tab.id === currentTab
+        );
+
+        const nextIndex = (currentIndex + 1) % tabs.length;
+
+        return tabs[nextIndex].id;
+      });
+    }, 4000); // Change tab every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [shouldReduceMotion]);
+
+  // Auto scroll active tab into view on mobile
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const element = tabRefs.current[activeTab];
+
+    if (!element) return;
+
+    if (window.innerWidth < 1024) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [activeTab, shouldReduceMotion]);
+
   return (
     <section className="w-full bg-white px-3 py-8 sm:px-5 sm:py-12 lg:px-8 lg:py-16">
       <motion.div
@@ -53,8 +90,13 @@ export default function LivingApproach() {
           return (
             <div
               key={tab.id}
-              className={`group relative flex min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-[#172344] text-white transition-all duration-700 ease-out motion-reduce:transition-none lg:min-h-0 lg:basis-0 ${
-                isActive ? 'min-h-120 lg:grow-5' : 'min-h-20 lg:grow'
+              ref={(element) => {
+                tabRefs.current[tab.id] = element;
+              }}
+              className={`group relative flex min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-[#172344] text-white transition-all duration-700 ease-out motion-reduce:transition-none ${
+                isActive
+                  ? 'min-h-120 lg:min-h-0 lg:grow-5'
+                  : 'min-h-20 lg:min-h-0 lg:grow'
               }`}
             >
               <Image
@@ -75,18 +117,29 @@ export default function LivingApproach() {
 
               {isActive ? (
                 <motion.div
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, y: 16 }
+                  }
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3, ease }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.2,
+                    ease,
+                  }}
                   className="relative p-5 pt-32 sm:p-8 sm:pt-40 lg:w-[min(600px,48vw)] lg:p-10"
                 >
                   <span className="text-[56px] leading-none font-light text-[#e2c98e] lg:text-[80px]">
                     {number}
                   </span>
+
                   <h3 className="mt-2 text-[28px] leading-tight font-normal sm:text-[36px]">
                     {tab.label}
                   </h3>
+
                   <span className="mt-4 block h-0.5 w-12 bg-[#bb8753]" />
+
                   <p className="font-secondary mt-4 text-[14px] leading-[1.7] text-white/90">
                     {tab.text}
                   </p>
@@ -95,15 +148,19 @@ export default function LivingApproach() {
                 <button
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  aria-expanded={false}
+                  aria-expanded={isActive}
                   className="absolute inset-0 flex cursor-pointer items-center justify-between gap-4 px-5 lg:flex-col-reverse lg:justify-start lg:px-0 lg:py-7"
                 >
                   <span className="flex items-center gap-4">
-                    <span className="text-[13px] text-[#e2c98e] lg:hidden">{number}</span>
+                    <span className="text-[13px] text-[#e2c98e] lg:hidden">
+                      {number}
+                    </span>
+
                     <span className="text-[17px] whitespace-nowrap lg:rotate-180 lg:text-[20px] lg:[writing-mode:vertical-rl]">
                       {tab.label}
                     </span>
                   </span>
+
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#bb8753] text-[18px] text-[#e2c98e] transition-colors group-hover:bg-[#bb8753] group-hover:text-white">
                     +
                   </span>
