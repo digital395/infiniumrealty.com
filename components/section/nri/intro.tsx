@@ -133,7 +133,7 @@ function Intro({
           </ul>
 
           {/* CTA: WhatsApp only */}
-          <div className="mt-8">
+          {/* <div className="mt-8">
             <a
               href={WHATSAPP_LINK}
               target="_blank"
@@ -148,7 +148,7 @@ function Intro({
                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
-          </div>
+          </div> */}
         </motion.div>
 
         {/* Right: image */}
