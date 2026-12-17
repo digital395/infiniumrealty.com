@@ -1,69 +1,210 @@
-import Image from "next/image";
+import ContactSection from '@/components/common/cta';
+import FloatingContactButtons from '@/components/commons/floating';
+import BlogSection from '@/components/section/home/blog';
+import Hero from '@/components/section/home/hero/hero';
+import VideoSection from '@/components/section/home/video';
+import OriginCollective from '@/components/section/home/testimonial';
+import GroupOfCompanies from '@/components/section/home/company';
+import StatSection from '@/components/section/home/stat';
+import AboutInfinium from '@/components/section/home/about';
+import ProjectsSection from '@/components/section/home/project';
+// import Core from '@/components/section/home/core';
+import { HomeData } from '@/data/home';
+import HeroCoreTransition from '@/components/section/home/coretransition';
+// import ProjectsReveal from '@/components/section/home/projectreveal';
+import FaqSection from '@/components/section/home/faq';
+import PromoOverlay from '@/components/common/promo';
+import Core from '@/components/section/home/core';
+// import Hero from '@/components/common/hero2';
 
 export default function Home() {
+  const { contact, testimonial } = HomeData;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      {/* <Hero /> */}
+      {/* <Hero
+        slides={[
+          {
+            type: 'video',
+            src: '/videos/hero.mp4',
+          },
+
+          // {
+          //   type: 'banner',
+          //   desktopSrc: '/banners/banner-01-desktop.webp',
+          //   mobileSrc: '/banners/banner-01-mobile.webp',
+          //   alt: 'Summer collection',
+          // },
+
+          // {
+          //   type: 'video',
+          //   src: '/videos/hero-02.mp4',
+          // },
+
+          // {
+          //   type: 'banner',
+          //   desktopSrc: '/banners/banner-02-desktop.webp',
+          //   mobileSrc: '/banners/banner-02-mobile.webp',
+          //   alt: 'New collection',
+          // },
+          {
+            type: 'property',
+
+            backgroundImage: '/images/home/hero/bg.webp',
+            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+
+            buildingImage: '/images/home/hero/altitude.webp',
+
+            eyebrow: "THE SKY ISN'T THE LIMIT",
+            title: "T'S THE SETTING",
+
+            configuration: 'PREMIUM',
+            bhk: '2, 3, 3.5 & 4 BHK',
+            apartmentType: 'APARTMENTS',
+
+            location: 'GANAPATHY',
+
+            rera: 'TN/11/Building/0366/2024',
+            reraUrl: 'www.rera.tn.gov.in',
+            reraQr: '/images/property/rera-qr.webp',
+          },
+        ]}
+      /> */}
+      <Hero
+        slides={[
+          {
+            type: 'video',
+            src: '/videos/hero-video.mp4',
+          },
+
+          {
+            type: 'property',
+
+            backgroundImage: '/images/home/hero/bg.webp',
+
+            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+
+            buildingImage: '/images/home/hero/altitude.webp',
+
+            eyebrow: "THE SKY ISN'T THE LIMIT",
+
+            title: "T'S THE SETTING",
+
+            configuration: 'PREMIUM',
+
+            bhk: '2, 3, 3.5 & 4 BHK',
+
+            apartmentType: 'APARTMENTS',
+
+            location: 'GANAPATHY',
+
+            rera: 'TN/11/Building/0366/2024',
+
+            reraUrl: 'www.rera.tn.gov.in',
+
+            reraQr: '/images/home/hero/reraqr/altitude.webp',
+          },
+
+          {
+            type: 'property',
+
+            backgroundImage: '/images/home/hero/bg.webp',
+
+            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+
+            buildingImage: '/images/home/hero/central16.webp',
+
+            eyebrow: 'A RARER KIND OF ADDRESS.',
+
+            title: 'A MORE PERSONAL KIND OF LIVING.',
+
+            configuration: 'EXCLUSIVE',
+
+            bhk: '4 BHK',
+
+            apartmentType: 'MEDITERRANEAN-INSPIRED VILLAS',
+
+            location: 'RAMANATHAPURAM | COIMBATORE',
+
+            rera: 'TN/11/building/00261/2023',
+
+            reraUrl: 'https://www.rera.tn.gov.in/',
+
+            reraQr: '/images/home/hero/reraqr/central16.webp',
+          },
+
+          {
+            type: 'property',
+
+            backgroundImage: '/images/home/hero/bg.webp',
+
+            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+
+            buildingImage: '/images/home/hero/lotusmeadows.webp',
+
+            eyebrow: 'MORE ROOM TO GROW.',
+
+            title: 'MORE REASONS TO BELONG.',
+
+            configuration: '',
+
+            bhk: '3 & 4 BHK',
+
+            apartmentType: 'LIFESTYLE VILLAS',
+
+            location: 'SARAVANAMPATTI | COIMBATORE',
+
+            rera: 'TN/11/Building/0241/2025',
+
+            reraUrl: 'https://www.rera.tn.gov.in/',
+
+            reraQr: '/images/home/hero/reraqr/lotusmeadows.webp',
+          },
+
+          {
+            type: 'property',
+
+            backgroundImage: '/images/home/hero/bg.webp',
+
+            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+
+            buildingImage: '/images/home/hero/harmony.webp',
+
+            eyebrow: 'TWO WAYS TO LIVE.',
+
+            title: 'ONE BEAUTIFULLY BALANCED ADDRESS.',
+
+            configuration: 'PREMIUM',
+
+            bhk: '3 BHK APARTMENTS',
+
+            apartmentType: '3 & 4 BHK VILLAS',
+
+            location: 'OFF AVINASHI ROAD | COIMBATORE',
+
+            rera: 'TNRERA/11/BLG/0373/2026',
+
+            reraUrl: 'https://www.rera.tn.gov.in/',
+
+            reraQr: '/images/home/hero/reraqr/harmony.webp',
+          },
+        ]}
+      />
+
+      {/* <HeroCoreTransition> */}
+      {/* <Core /> */}
+      <HeroCoreTransition />
+      <ProjectsSection />
+      <FloatingContactButtons />
+      <StatSection />
+      <VideoSection />
+      <GroupOfCompanies />
+      <OriginCollective data={testimonial} />
+      <BlogSection />
+      <FaqSection />
+      <ContactSection data={contact} />
+      <PromoOverlay />
+    </>
   );
 }
