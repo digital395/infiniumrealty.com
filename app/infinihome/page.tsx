@@ -15,7 +15,7 @@ export default function AboutUs() {
       {/* <PageHero data={InfiniHomeData.hero} /> */}
       <About data={about} />
       <VideoSection />
-      <InfiniteCarousel />
+      {/* <InfiniteCarousel /> */}
       <ContactSection data={contact} />
     </main>
   );
