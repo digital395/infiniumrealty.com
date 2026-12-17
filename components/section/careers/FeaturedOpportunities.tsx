@@ -7,7 +7,7 @@ export default function FeaturedOpportunities({ heading, items }: Props) {
   if (!items.length) return null;
 
   return (
-    <section className="bg-[#f4ebe4] px-4 py-10 md:py-14">
+    <section className="px-4 py-10 md:py-14">
       <div className="mx-auto max-w-5xl">
         <h2 className="text-center text-lg font-medium tracking-wide text-[#1b2150] uppercase sm:text-xl">
           {heading}

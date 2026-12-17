@@ -9,7 +9,7 @@ export default function JobCard({ title, location, category, description, url }:
   const [saved, setSaved] = useState(false);
 
   return (
-    <article className="group relative flex h-full flex-col border border-transparent bg-white p-5 shadow-sm transition duration-300 hover:border-[#2f80c8] hover:shadow-md sm:p-6">
+    <article className="group relative flex h-full flex-col border border-transparent p-5 shadow-sm transition duration-300 hover:border-[#2f80c8] hover:shadow-md sm:p-6">
       <button
         type="button"
         aria-pressed={saved}

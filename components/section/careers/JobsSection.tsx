@@ -21,7 +21,7 @@ export default function JobsSection({
   const visible = jobs.slice(0, limit);
 
   return (
-    <section id="jobs" className="scroll-mt-24 bg-[#f4ebe4] px-4 py-12 md:py-16">
+    <section id="jobs" className="scroll-mt-24 px-4 py-12 md:py-16">
       <div className="mx-auto max-w-5xl">
         <h2 className="text-center text-lg font-medium tracking-wide text-[#1b2150] uppercase sm:text-xl">
           {heading}

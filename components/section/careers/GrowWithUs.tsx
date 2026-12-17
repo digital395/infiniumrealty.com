@@ -12,7 +12,7 @@ export default function GrowWithUs({ heading, text, cta, image }: Props) {
   const external = /^https?:\/\//.test(cta.href);
 
   return (
-    <section className="bg-[#f4ebe4] px-4 py-10 md:py-14">
+    <section className="px-4 py-10 md:py-14">
       <div className="mx-auto max-w-6xl bg-[#10203b] p-6 sm:p-10 lg:p-16">
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-12">
           <div className="relative aspect-4/3 w-full overflow-hidden bg-neutral-300">
