@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import type { ChatMessage } from '@/types/chatbot';
+import { LeadForm } from './leadform';
 
 type Props = {
   title: string;
@@ -13,6 +14,13 @@ type Props = {
   messages: ChatMessage[];
   typing: boolean;
   quickReplies: string[];
+  showForm: boolean;
+  submitting: boolean;
+  inputDisabled: boolean;
+  project: string;
+  formError: string | null;
+  onSubmitForm: (values: { name: string; phone: string }) => void;
+  onChangeProject: () => void;
   onSend: (text: string) => void;
   onReset: () => void;
   onClose: () => void;
@@ -40,6 +48,13 @@ export function ChatWindow({
   messages,
   typing,
   quickReplies,
+  showForm,
+  submitting,
+  inputDisabled,
+  project,
+  formError,
+  onSubmitForm,
+  onChangeProject,
   onSend,
   onReset,
   onClose,
@@ -51,7 +66,7 @@ export function ChatWindow({
   // Keep the newest message in view
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages, typing]);
+  }, [messages, typing, quickReplies, showForm]);
 
   // Focus the input on desktop only (avoids popping the keyboard on phones)
   useEffect(() => {
@@ -60,21 +75,21 @@ export function ChatWindow({
     return () => window.clearTimeout(t);
   }, []);
 
-  // Refocus after the bot replies
+  // Refocus after the bot replies (but never steal focus from the form)
   useEffect(() => {
-    if (!typing && window.matchMedia('(min-width: 640px)').matches) {
+    if (!typing && !inputDisabled && window.matchMedia('(min-width: 640px)').matches) {
       inputRef.current?.focus();
     }
-  }, [typing]);
+  }, [typing, inputDisabled]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!input.trim() || typing) return;
+    if (!input.trim() || typing || inputDisabled) return;
     onSend(input);
     setInput('');
   };
 
-  const showQuickReplies = messages.length === 1 && !typing;
+  const showQuickReplies = quickReplies.length > 0 && !typing;
 
   return (
     <motion.div
@@ -191,13 +206,14 @@ export function ChatWindow({
           );
         })}
 
-        {/* Quick replies */}
+        {/* Quick replies (categories / projects) */}
         {showQuickReplies && (
           <motion.div
+            key="quick-replies"
             initial="hidden"
             animate="show"
-            variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.25 } } }}
-            className="flex flex-wrap gap-2 pl-9"
+            variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
+            className="flex flex-col items-start gap-2 pl-9"
           >
             {quickReplies.map((reply) => (
               <motion.button
@@ -210,12 +226,23 @@ export function ChatWindow({
                 }}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="border-brand-gold bg-background text-brand-navy hover:bg-brand-gold hover:text-background rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors"
+                className="border-brand-gold bg-background text-brand-navy hover:bg-brand-gold hover:text-background rounded-full border px-3 py-1.5 text-left text-[12px] font-medium transition-colors"
               >
                 {reply}
               </motion.button>
             ))}
           </motion.div>
+        )}
+
+        {/* In-chat lead form */}
+        {showForm && !typing && (
+          <LeadForm
+            project={project}
+            submitting={submitting}
+            serverError={formError}
+            onSubmit={onSubmitForm}
+            onChangeProject={onChangeProject}
+          />
         )}
 
         {/* Typing indicator */}
@@ -258,7 +285,7 @@ export function ChatWindow({
           onChange={(event) => setInput(event.target.value)}
           placeholder={placeholder}
           aria-label="Type your message"
-          disabled={typing}
+          disabled={typing || inputDisabled}
           enterKeyHint="send"
           autoComplete="off"
           className="border-border bg-brand-navy/4 text-foreground placeholder:text-text-secondary focus:border-brand-gold focus:ring-brand-gold/30 h-11 min-w-0 flex-1 rounded-full border px-4 text-[14px] transition outline-none focus:ring-2 disabled:opacity-60 sm:text-[13px]"
@@ -266,7 +293,7 @@ export function ChatWindow({
 
         <motion.button
           type="submit"
-          disabled={!input.trim() || typing}
+          disabled={!input.trim() || typing || inputDisabled}
           aria-label="Send message"
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.9 }}
