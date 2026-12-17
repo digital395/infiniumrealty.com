@@ -51,7 +51,7 @@ export default function ContactUsPage() {
       <ContactMethods />
       <ContactSection data={contact} />
       <OfficeMap />
-      <ContactFaq />
+      {/* <ContactFaq /> */}
     </main>
   );
 }
