@@ -57,8 +57,7 @@ function GlassText({
         style={{
           ...clip,
           backgroundColor: '#292566',
-          backgroundImage:
-            'linear-gradient(180deg, #3b3585 0%, #292566 45%, #1a1744 100%)',
+          backgroundImage: 'linear-gradient(180deg, #3b3585 0%, #292566 45%, #1a1744 100%)',
           filter:
             'drop-shadow(0 1px 0 rgba(255,255,255,0.35)) drop-shadow(0 10px 20px rgba(41,37,102,0.22))',
         }}
@@ -136,10 +135,10 @@ function Process() {
               {/* Gold line that draws across the top on hover */}
               <span
                 aria-hidden
-                className="absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-brand-gold transition-transform duration-500 ease-out group-hover:scale-x-100"
+                className="bg-brand-gold absolute -top-px left-0 h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"
               />
 
-              <span className="font-primary text-[40px] leading-none font-normal text-[#292566]/25 transition-colors duration-500 group-hover:text-brand-gold">
+              <span className="font-primary group-hover:text-brand-gold text-[40px] leading-none font-normal text-[#292566]/25 transition-colors duration-500">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <h3 className="font-primary mt-4 text-[19px] leading-[1.35] font-normal">

@@ -71,8 +71,7 @@ function GlassText({
         style={{
           ...clip,
           backgroundColor: '#0B1F3A',
-          backgroundImage:
-            'linear-gradient(180deg, #16325a 0%, #0B1F3A 45%, #07152a 100%)',
+          backgroundImage: 'linear-gradient(180deg, #16325a 0%, #0B1F3A 45%, #07152a 100%)',
           filter:
             'drop-shadow(0 1px 0 rgba(255,255,255,0.35)) drop-shadow(0 10px 20px rgba(11,31,58,0.22))',
         }}
@@ -105,8 +104,8 @@ function GlassText({
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <div className="mb-6 flex items-center gap-4">
-      <span className="h-px w-10 bg-brand-gold" />
-      <span className="text-[10px] font-medium tracking-[0.28em] text-brand-navy/55 uppercase sm:text-[11px]">
+      <span className="bg-brand-gold h-px w-10" />
+      <span className="text-brand-navy/55 text-[10px] font-medium tracking-[0.28em] uppercase sm:text-[11px]">
         {children}
       </span>
     </div>
@@ -131,7 +130,7 @@ function WhyInfinium() {
   };
 
   return (
-    <section className="relative text-brand-navy">
+    <section className="text-brand-navy relative">
       <div className="mx-auto max-w-360 px-6 py-20 sm:px-10 sm:py-24 lg:px-14.5 lg:py-32">
         {/* Heading */}
         <motion.div
@@ -156,9 +155,9 @@ function WhyInfinium() {
             </h2>
           </div>
 
-          <p className="max-w-95 text-[13px] leading-[1.9] text-brand-navy/60 sm:text-[14px] lg:mb-3">
-            A promise built on transparency, quality and thoughtful experiences
-            — from the first conversation to life beyond possession.
+          <p className="text-brand-navy/60 max-w-95 text-[13px] leading-[1.9] sm:text-[14px] lg:mb-3">
+            A promise built on transparency, quality and thoughtful experiences — from the first
+            conversation to life beyond possession.
           </p>
         </motion.div>
 
@@ -193,7 +192,7 @@ function WhyInfinium() {
               {/* Top hairline — draws in on entrance */}
               <motion.span
                 aria-hidden
-                className="absolute top-0 left-0 h-px w-full origin-left bg-brand-navy/15"
+                className="bg-brand-navy/15 absolute top-0 left-0 h-px w-full origin-left"
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
@@ -203,7 +202,7 @@ function WhyInfinium() {
               {/* Gold hairline — sweeps across on hover */}
               <span
                 aria-hidden
-                className={`absolute top-0 left-0 h-px w-full origin-left bg-brand-gold transition-transform duration-700 ease-out ${
+                className={`bg-brand-gold absolute top-0 left-0 h-px w-full origin-left transition-transform duration-700 ease-out ${
                   hovered === i ? 'scale-x-100' : 'scale-x-0'
                 }`}
               />
@@ -218,9 +217,7 @@ function WhyInfinium() {
                   size={30}
                   strokeWidth={1}
                   className={`transition-all duration-500 lg:col-span-1 ${
-                    hovered === i
-                      ? 'translate-x-1 text-brand-gold'
-                      : 'text-brand-gold/80'
+                    hovered === i ? 'text-brand-gold translate-x-1' : 'text-brand-gold/80'
                   }`}
                 />
 
@@ -232,7 +229,7 @@ function WhyInfinium() {
                   {title}
                 </h3>
 
-                <p className="max-w-md text-[13px] leading-[1.9] text-brand-navy/60 sm:text-[14px] lg:col-span-4 lg:col-start-9">
+                <p className="text-brand-navy/60 max-w-md text-[13px] leading-[1.9] sm:text-[14px] lg:col-span-4 lg:col-start-9">
                   {text}
                 </p>
               </div>
@@ -240,7 +237,7 @@ function WhyInfinium() {
           ))}
 
           {/* Closing hairline */}
-          <span aria-hidden className="block h-px w-full bg-brand-navy/15" />
+          <span aria-hidden className="bg-brand-navy/15 block h-px w-full" />
         </div>
       </div>
     </section>

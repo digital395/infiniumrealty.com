@@ -106,9 +106,7 @@ export function useLeadChatbot() {
         goTo('done');
         botSay(`Thank you, ${name.split(' ')[0]}! 🎉 Our team will contact you soon.`);
       } catch (e) {
-        setFormError(
-          (e as Error).message || 'Sorry, something went wrong. Please try again.',
-        );
+        setFormError((e as Error).message || 'Sorry, something went wrong. Please try again.');
         goTo('form'); // form stays visible so the user can retry
       }
     },

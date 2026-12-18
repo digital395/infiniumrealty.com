@@ -42,7 +42,7 @@ export function ChatLauncher({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 16, scale: 0.85 }}
             transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-            className="absolute bottom-full right-0 mb-8 z-50"
+            className="absolute right-0 bottom-full z-50 mb-8"
           >
             <motion.button
               type="button"
@@ -108,7 +108,7 @@ export function ChatLauncher({
             <motion.span
               key={i}
               aria-hidden
-              className="bg-brand-gold/25 absolute left-1/2 bottom-0 z-0 size-24 -translate-x-1/2 rounded-full"
+              className="bg-brand-gold/25 absolute bottom-0 left-1/2 z-0 size-24 -translate-x-1/2 rounded-full"
               animate={{ scale: [0.8, 1.7], opacity: [0.6, 0] }}
               transition={{
                 duration: 2.4,

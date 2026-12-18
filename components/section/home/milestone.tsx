@@ -3,14 +3,12 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 
-
 export type Stat = { value: number; suffix: string; decimals?: number; label: string };
 
 export type MilestoneData = {
   backgroundImage: string;
   items: readonly Stat[];
 };
-
 
 const particles = [
   { x: '6%', y: '20%', size: 3, delay: 0, duration: 8 },
@@ -48,7 +46,6 @@ const delay = (index: number, step: number): CSSProperties => ({
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
 function AnimatedNumber({
   stat,
   visible,
@@ -57,8 +54,8 @@ function AnimatedNumber({
 }: {
   stat: Stat;
   visible: boolean;
-  start: number; 
-  duration: number; 
+  start: number;
+  duration: number;
 }) {
   const { value, suffix, decimals = 0 } = stat;
   const mainRef = useRef<HTMLSpanElement>(null);
@@ -87,9 +84,9 @@ function AnimatedNumber({
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min(Math.max((now - startAt) / (duration * 1000), 0), 1);
-      write(value * (p === 1 ? 1 : 1 - Math.pow(2, -10 * p))); 
+      write(value * (p === 1 ? 1 : 1 - Math.pow(2, -10 * p)));
       if (p < 1) raf = requestAnimationFrame(tick);
-      else if (shine) shine.dataset.done = 'true'; 
+      else if (shine) shine.dataset.done = 'true';
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -117,7 +114,6 @@ function AnimatedNumber({
     </span>
   );
 }
-
 
 function StatItem({ stat, index, visible }: { stat: Stat; index: number; visible: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -225,14 +221,13 @@ function Decor({ active }: { active: boolean }) {
   );
 }
 
-
 export default function Milestone({ data }: { data: MilestoneData }) {
   const { backgroundImage, items } = data;
 
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false); 
-  const [active, setActive] = useState(false); 
+  const [visible, setVisible] = useState(false);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     const el = sectionRef.current;

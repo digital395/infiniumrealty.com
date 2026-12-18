@@ -438,13 +438,13 @@ export default function ContactForm({
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-       body: JSON.stringify({
-  name: name.trim(),
-  email: email.trim(),
-  phone,
-  project,
-  message: message.trim(),
-}),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone,
+          project,
+          message: message.trim(),
+        }),
       });
 
       // don't blow up if the server answers with a non-JSON error page

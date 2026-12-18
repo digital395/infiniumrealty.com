@@ -16,13 +16,13 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
       'Infinium Harmony Villa – Avinashi Road',
       'Infinium Lotus Meadows - Apartment – Saravanampatti',
       'Infinium Lotus Meadows - Villa – Saravanampatti',
-      'Infinium Onelife – Vedapatti'
+      'Infinium Onelife – Vedapatti',
     ],
   },
   {
     id: 'completed',
     label: 'Completed Projects',
-    projects: ['Infinium Crimson Crest – Peelamedu','Infinium Sky 9 – Goldwins'],
+    projects: ['Infinium Crimson Crest – Peelamedu', 'Infinium Sky 9 – Goldwins'],
   },
   {
     id: 'upcoming',

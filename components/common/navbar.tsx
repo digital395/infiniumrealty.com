@@ -196,8 +196,8 @@ function ArrowIcon({ className = '' }: { className?: string }) {
 }
 
 function MenuIcon({ open }: { open: boolean }) {
-const cls =
-  'h-[18px] w-[18px] scale-y-[0.7] 2xl:h-[20px] 2xl:w-[20px] min-[120rem]:h-[24px] min-[120rem]:w-[24px] min-[160rem]:h-[30px] min-[160rem]:w-[30px]';
+  const cls =
+    'h-[18px] w-[18px] scale-y-[0.7] 2xl:h-[20px] 2xl:w-[20px] min-[120rem]:h-[24px] min-[120rem]:w-[24px] min-[160rem]:h-[30px] min-[160rem]:w-[30px]';
   return open ? (
     <FaXmark aria-hidden="true" className={cls} />
   ) : (

@@ -36,8 +36,7 @@ function GlassText({
         style={{
           ...clip,
           backgroundColor: '#292566',
-          backgroundImage:
-            'linear-gradient(180deg, #3b3585 0%, #292566 45%, #1a1744 100%)',
+          backgroundImage: 'linear-gradient(180deg, #3b3585 0%, #292566 45%, #1a1744 100%)',
           filter:
             'drop-shadow(0 1px 0 rgba(255,255,255,0.35)) drop-shadow(0 10px 20px rgba(41,37,102,0.22))',
         }}
@@ -158,7 +157,7 @@ function NriFaq() {
                 {/* Gold line draws in under the open question */}
                 <span
                   aria-hidden
-                  className={`absolute -bottom-px left-0 h-px w-full origin-left bg-brand-gold transition-transform duration-500 ease-out ${
+                  className={`bg-brand-gold absolute -bottom-px left-0 h-px w-full origin-left transition-transform duration-500 ease-out ${
                     isOpen ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -179,7 +178,7 @@ function NriFaq() {
                   </span>
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center transition-all duration-300 ease-out ${
-                      isOpen ? 'rotate-45 text-brand-gold' : 'rotate-0'
+                      isOpen ? 'text-brand-gold rotate-45' : 'rotate-0'
                     }`}
                   >
                     <Plus size={17} strokeWidth={1.2} />

@@ -11,7 +11,11 @@ const WHATSAPP_LINK =
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const promises = [
-  { label: 'Quality', text: 'Premium materials and craftsmanship in every villa.', icon: ShieldCheck },
+  {
+    label: 'Quality',
+    text: 'Premium materials and craftsmanship in every villa.',
+    icon: ShieldCheck,
+  },
   { label: 'Transparency', text: 'Clear pricing and regular progress updates.', icon: Eye },
   { label: 'Timely delivery', text: 'Handover on schedule, as committed.', icon: Clock },
 ];
@@ -188,7 +192,7 @@ function Intro({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease, delay: 0.4 }}
-            className="absolute bottom-4 left-4 flex items-center gap-3 border border-white/40 bg-white/85 px-4 py-3 shadow-lg backdrop-blur-md transition-colors duration-300 hover:bg-white sm:-left-6 sm:bottom-8"
+            className="absolute bottom-4 left-4 flex items-center gap-3 border border-white/40 bg-white/85 px-4 py-3 shadow-lg backdrop-blur-md transition-colors duration-300 hover:bg-white sm:bottom-8 sm:-left-6"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1F3A] text-white">
               <MessageCircle size={16} strokeWidth={1.5} />
