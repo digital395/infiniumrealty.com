@@ -1,163 +1,154 @@
-import ContactSection from '@/components/common/cta';
-import FloatingContactButtons from '@/components/common/floating';
-import BlogSection from '@/components/section/home/blog';
-import Hero from '@/components/section/home/hero/hero';
+import CTA from '@/components/common/cta';
+import FloatingButtons from '@/components/common/floating';
+import BlogOverview from '@/components/section/home/blog';
+import Hero from '@/components/section/home/hero/main';
 import VideoSection from '@/components/section/home/video';
-import OriginCollective from '@/components/section/home/testimonial';
+import TestimonialOverview from '@/components/section/home/testimonial';
 import GroupOfCompanies from '@/components/section/home/company';
-import StatSection from '@/components/section/home/stat';
-import AboutInfinium from '@/components/section/home/about';
-import ProjectsSection from '@/components/section/home/project';
-// import Core from '@/components/section/home/core';
+import Milestone from '@/components/section/home/stat';
+import ProjectOverview from '@/components/section/home/project';
 import { HomeData } from '@/data/home';
-import HeroCoreTransition from '@/components/section/home/coretransition';
-// import ProjectsReveal from '@/components/section/home/projectreveal';
-import FaqSection from '@/components/section/home/faq';
+import CoreTransition from '@/components/section/home/coretransition';
+import FAQ from '@/components/section/home/faq';
 import PromoOverlay from '@/components/common/promo';
-import Core from '@/components/section/home/core';
-// import Hero from '@/components/common/hero2';
 
 export default function Home() {
   const { contact, testimonial } = HomeData;
 
   return (
     <>
-    <main className='mt-10'>
+      <main className="mt-10">
+        <Hero
+          slides={[
+            // {
+            //   type: 'video',
+            //   src: '/videos/hero-video.mp4',
+            // },
 
-      <Hero
-        slides={[
-          // {
-          //   type: 'video',
-          //   src: '/videos/hero-video.mp4',
-          // },
+            {
+              type: 'property',
 
-          {
-            type: 'property',
+              backgroundImage: '/images/home/hero/bg.webp',
 
-            backgroundImage: '/images/home/hero/bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+              buildingImage: '/images/home/hero/altitude.webp',
 
-            buildingImage: '/images/home/hero/altitude.webp',
+              eyebrow: "THE SKY ISN'T THE LIMIT",
 
-            eyebrow: "THE SKY ISN'T THE LIMIT",
+              title: "T'S THE SETTING",
 
-            title: "T'S THE SETTING",
+              configuration: 'PREMIUM',
 
-            configuration: 'PREMIUM',
+              bhk: '2, 3, 3.5 & 4 BHK',
 
-            bhk: '2, 3, 3.5 & 4 BHK',
+              apartmentType: 'APARTMENTS',
 
-            apartmentType: 'APARTMENTS',
+              location: 'GANAPATHY',
 
-            location: 'GANAPATHY',
+              rera: 'TN/11/Building/0366/2024',
 
-            rera: 'TN/11/Building/0366/2024',
+              reraUrl: 'www.rera.tn.gov.in',
 
-            reraUrl: 'www.rera.tn.gov.in',
+              reraQr: '/images/home/hero/reraqr/altitude.webp',
+            },
 
-            reraQr: '/images/home/hero/reraqr/altitude.webp',
-          },
+            {
+              type: 'property',
 
-          {
-            type: 'property',
+              backgroundImage: '/images/home/hero/bg.webp',
 
-            backgroundImage: '/images/home/hero/bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+              buildingImage: '/images/home/hero/central16.webp',
 
-            buildingImage: '/images/home/hero/central16.webp',
+              eyebrow: 'A RARER KIND OF ADDRESS.',
 
-            eyebrow: 'A RARER KIND OF ADDRESS.',
+              title: 'A MORE PERSONAL KIND OF LIVING.',
 
-            title: 'A MORE PERSONAL KIND OF LIVING.',
+              configuration: 'EXCLUSIVE',
 
-            configuration: 'EXCLUSIVE',
+              bhk: '4 BHK',
 
-            bhk: '4 BHK',
+              apartmentType: 'MEDITERRANEAN-INSPIRED VILLAS',
 
-            apartmentType: 'MEDITERRANEAN-INSPIRED VILLAS',
+              location: 'RAMANATHAPURAM | COIMBATORE',
 
-            location: 'RAMANATHAPURAM | COIMBATORE',
+              rera: 'TN/11/building/00261/2023',
 
-            rera: 'TN/11/building/00261/2023',
+              reraUrl: 'https://www.rera.tn.gov.in/',
 
-            reraUrl: 'https://www.rera.tn.gov.in/',
+              reraQr: '/images/home/hero/reraqr/central16.webp',
+            },
 
-            reraQr: '/images/home/hero/reraqr/central16.webp',
-          },
+            {
+              type: 'property',
 
-          {
-            type: 'property',
+              backgroundImage: '/images/home/hero/bg.webp',
 
-            backgroundImage: '/images/home/hero/bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+              buildingImage: '/images/home/hero/lotusmeadows.webp',
 
-            buildingImage: '/images/home/hero/lotusmeadows.webp',
+              eyebrow: 'MORE ROOM TO GROW.',
 
-            eyebrow: 'MORE ROOM TO GROW.',
+              title: 'MORE REASONS TO BELONG.',
 
-            title: 'MORE REASONS TO BELONG.',
+              configuration: '',
 
-            configuration: '',
+              bhk: '3 & 4 BHK',
 
-            bhk: '3 & 4 BHK',
+              apartmentType: 'LIFESTYLE VILLAS',
 
-            apartmentType: 'LIFESTYLE VILLAS',
+              location: 'SARAVANAMPATTI | COIMBATORE',
 
-            location: 'SARAVANAMPATTI | COIMBATORE',
+              rera: 'TN/11/Building/0241/2025',
 
-            rera: 'TN/11/Building/0241/2025',
+              reraUrl: 'https://www.rera.tn.gov.in/',
 
-            reraUrl: 'https://www.rera.tn.gov.in/',
+              reraQr: '/images/home/hero/reraqr/lotusmeadows.webp',
+            },
 
-            reraQr: '/images/home/hero/reraqr/lotusmeadows.webp',
-          },
+            {
+              type: 'property',
 
-          {
-            type: 'property',
+              backgroundImage: '/images/home/hero/bg.webp',
 
-            backgroundImage: '/images/home/hero/bg.webp',
+              mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
 
-            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+              buildingImage: '/images/home/hero/harmony.webp',
 
-            buildingImage: '/images/home/hero/harmony.webp',
+              eyebrow: 'TWO WAYS TO LIVE.',
 
-            eyebrow: 'TWO WAYS TO LIVE.',
+              title: 'ONE BEAUTIFULLY BALANCED ADDRESS.',
 
-            title: 'ONE BEAUTIFULLY BALANCED ADDRESS.',
+              configuration: 'PREMIUM',
 
-            configuration: 'PREMIUM',
+              bhk: '3 BHK APARTMENTS',
 
-            bhk: '3 BHK APARTMENTS',
+              apartmentType: '3 & 4 BHK VILLAS',
 
-            apartmentType: '3 & 4 BHK VILLAS',
+              location: 'OFF AVINASHI ROAD | COIMBATORE',
 
-            location: 'OFF AVINASHI ROAD | COIMBATORE',
+              rera: 'TNRERA/11/BLG/0373/2026',
 
-            rera: 'TNRERA/11/BLG/0373/2026',
+              reraUrl: 'https://www.rera.tn.gov.in/',
 
-            reraUrl: 'https://www.rera.tn.gov.in/',
-
-            reraQr: '/images/home/hero/reraqr/harmony.webp',
-          },
-        ]}
-      />
-
-      {/* <HeroCoreTransition> */}
-      {/* <Core /> */}
-      <HeroCoreTransition />
-      <ProjectsSection />
-      <FloatingContactButtons />
-      <StatSection />
-      <VideoSection />
-      <GroupOfCompanies />
-      <OriginCollective data={testimonial} />
-      <BlogSection />
-      <FaqSection />
-      <ContactSection data={contact} />
-      <PromoOverlay />
+              reraQr: '/images/home/hero/reraqr/harmony.webp',
+            },
+          ]}
+        />
+        <CoreTransition />
+        <ProjectOverview />
+        <FloatingButtons />
+        <Milestone />
+        <VideoSection />
+        <GroupOfCompanies />
+        <TestimonialOverview data={testimonial} />
+        <BlogOverview />
+        <FAQ />
+        <CTA data={contact} />
+        <PromoOverlay />
       </main>
     </>
   );
