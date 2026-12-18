@@ -129,7 +129,7 @@ export default function PromoOverlay({
               char === ' ' ? null : (
                 <span
                   key={i}
-                  className="absolute top-0 left-1/2 h-1/2 w-0 origin-[0_100%]"
+                  className="absolute top-0 left-1/2 h-1/2 w-0 origin-bottom-left"
                   style={{ transform: `rotate(${angle}deg)` }}
                 >
                   <span
