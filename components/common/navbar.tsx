@@ -1,5 +1,19 @@
 'use client';
 
+import {
+  ArrowRight,
+  Building2,
+  ChevronDown,
+  Layers,
+  type LucideIcon,
+  MapPin,
+  Menu,
+  Search,
+  Star,
+  Store,
+  Users,
+  X,
+} from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,20 +33,6 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import type { IconType } from 'react-icons';
-import {
-  FaArrowRight,
-  FaBars,
-  FaBuilding,
-  FaChevronDown,
-  FaLayerGroup,
-  FaLocationDot,
-  FaMagnifyingGlass,
-  FaStar,
-  FaStore,
-  FaUserGroup,
-  FaXmark,
-} from 'react-icons/fa6';
 import {
   navbarData,
   type FeaturedProject,
@@ -158,26 +158,26 @@ function SmartLink({
   );
 }
 
-/* ------------------------- Icons (react-icons/fa6) ------------------------ */
+/* ------------------------- Icons (lucide-react) --------------------------- */
 
 function PinIcon({ className = 'h-4 w-4' }: { className?: string }) {
-  return <FaLocationDot aria-hidden="true" className={`text-brand-gold shrink-0 ${className}`} />;
+  return <MapPin aria-hidden="true" className={`text-brand-gold shrink-0 ${className}`} />;
 }
 
 function BuildingIcon({ className = 'h-5 w-5' }: { className?: string }) {
-  return <FaBuilding aria-hidden="true" className={className} />;
+  return <Building2 aria-hidden="true" className={className} />;
 }
 
-const categoryIcons: Record<ProjectCategoryId, IconType> = {
-  residential: FaBuilding,
-  commercial: FaStore,
-  'active-living': FaUserGroup,
-  all: FaLayerGroup,
+const categoryIcons: Record<ProjectCategoryId, LucideIcon> = {
+  residential: Building2,
+  commercial: Store,
+  'active-living': Users,
+  all: Layers,
 };
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
-    <FaChevronDown
+    <ChevronDown
       aria-hidden="true"
       className={`h-3.5 w-3.5 shrink-0 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] 2xl:h-3.75 2xl:w-3.75 min-[120rem]:h-4.5 min-[120rem]:w-4.5 min-[160rem]:h-5.5 min-[160rem]:w-5.5 ${
         open ? 'rotate-180' : 'rotate-0'
@@ -188,7 +188,7 @@ function ChevronIcon({ open }: { open: boolean }) {
 
 function ArrowIcon({ className = '' }: { className?: string }) {
   return (
-    <FaArrowRight
+    <ArrowRight
       aria-hidden="true"
       className={`h-4 w-4 ${className} 2xl:h-[17.9px] 2xl:w-[17.9px] min-[120rem]:h-[21.3px] min-[120rem]:w-[21.3px] min-[160rem]:h-[26.7px] min-[160rem]:w-[26.7px]`}
     />
@@ -197,11 +197,11 @@ function ArrowIcon({ className = '' }: { className?: string }) {
 
 function MenuIcon({ open }: { open: boolean }) {
   const cls =
-    'h-[18px] w-[18px] scale-y-[0.7] 2xl:h-[20px] 2xl:w-[20px] min-[120rem]:h-[24px] min-[120rem]:w-[24px] min-[160rem]:h-[30px] min-[160rem]:w-[30px]';
+    'h-[18px] w-[18px] 2xl:h-[20px] 2xl:w-[20px] min-[120rem]:h-[24px] min-[120rem]:w-[24px] min-[160rem]:h-[30px] min-[160rem]:w-[30px]';
   return open ? (
-    <FaXmark aria-hidden="true" className={cls} />
+    <X aria-hidden="true" className={cls} />
   ) : (
-    <FaBars aria-hidden="true" className={cls} />
+    <Menu aria-hidden="true" className={cls} />
   );
 }
 
@@ -353,7 +353,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
           <div className="mb-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="bg-brand-gold/15 flex h-11 w-11 items-center justify-center rounded-full">
-                <FaStar aria-hidden="true" className="text-brand-gold h-5 w-5" />
+                <Star aria-hidden="true" className="text-brand-gold h-5 w-5 fill-current" />
               </span>
               <h3 className="text-[22px] text-white">
                 {location ? `Projects in ${location}` : 'Featured Projects'}
@@ -541,7 +541,7 @@ function SearchBox({
         Search
       </label>
       <span className="text-brand-gold pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 2xl:left-[17.9px] min-[120rem]:left-[21.3px] min-[160rem]:left-[26.7px]">
-        <FaMagnifyingGlass
+        <Search
           aria-hidden="true"
           className="h-4 w-4 2xl:h-4.5 2xl:w-4.5 min-[120rem]:h-5.25 min-[120rem]:w-5.25 min-[160rem]:h-6.75 min-[160rem]:w-6.75"
         />
