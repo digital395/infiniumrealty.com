@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Maximize } from 'lucide-react';
 import type { FloorPlan, FloorPlansData } from '@/data/project';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -12,32 +13,15 @@ const STEP = 7;
 const VISIBLE = 3;
 
 /* ------------------------------------------------------------------ */
-/* Icons                                                               */
+/* Icons (lucide)                                                      */
 /* ------------------------------------------------------------------ */
 
-const Arrow = ({ dir }: { dir: 'l' | 'r' }) => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden>
-    <path
-      d={dir === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}
-      stroke="currentColor"
-      strokeWidth="1.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+const Arrow = ({ dir }: { dir: 'l' | 'r' }) => {
+  const Icon = dir === 'l' ? ChevronLeft : ChevronRight;
+  return <Icon size={17} strokeWidth={1.2} aria-hidden />;
+};
 
-const Expand = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
-    <path
-      d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
-      stroke="currentColor"
-      strokeWidth="1.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+const Expand = () => <Maximize size={15} strokeWidth={1.2} aria-hidden />;
 
 /* ------------------------------------------------------------------ */
 /* Lightbox                                                            */
