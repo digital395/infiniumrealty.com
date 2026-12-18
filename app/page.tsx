@@ -1,5 +1,5 @@
 import ContactSection from '@/components/common/cta';
-import FloatingContactButtons from '@/components/commons/floating';
+import FloatingContactButtons from '@/components/common/floating';
 import BlogSection from '@/components/section/home/blog';
 import Hero from '@/components/section/home/hero/hero';
 import VideoSection from '@/components/section/home/video';
