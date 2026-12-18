@@ -31,6 +31,7 @@ export type AmenityGroup = {
   title: string; // "Indoor" | "Outdoor" | "Services & Security"
   items: string[];
 };
+
 export type FloorPlan = {
   /** Shown in the rail + sheet title, e.g. "Type 4" or "Ground Floor" */
   title: string;
@@ -144,6 +145,7 @@ export type Project = {
   };
 
   overview?: {
+    logoSrc?:string;
     eyebrow?: string;
     title?: string;
     description?: string;
@@ -264,6 +266,7 @@ export const projects: Project[] = [
     },
 
     overview: {
+      logoSrc:'/logo/harmony.png',
       eyebrow: 'THE RESIDENCES / HARMONY',
       title: 'A symphony of space,\ncomfort & community.',
       description:
@@ -1008,6 +1011,7 @@ export const projects: Project[] = [
     },
 
     overview: {
+      logoSrc:'/logo/altitude.png',
       eyebrow: 'THE RESIDENCES / ALTITUDE',
       title: 'Designed for a\nlife well lived.',
       description:
@@ -1432,6 +1436,7 @@ export const projects: Project[] = [
     },
 
     overview: {
+      logoSrc:'/logo/lotusmeadows.png',
       eyebrow: 'THE RESIDENCES / LOTUS MEADOWS',
       title: 'A blossom of\nbeauty & comfort.',
       description:
@@ -2390,6 +2395,7 @@ export const projects: Project[] = [
     },
 
     overview: {
+      logoSrc:'/logo/central16.png',
       eyebrow: 'THE RESIDENCES / CENTRAL 16',
       title: 'On the grounds of\nCentral Studios.',
       description:
@@ -3069,6 +3075,7 @@ export const projects: Project[] = [
     },
 
     overview: {
+      logoSrc:'/logo/crimson.png',
       eyebrow: 'THE RESIDENCES / CRIMSON CREST',
       title: 'A home of\nhigher standards.',
       description:
@@ -3966,6 +3973,7 @@ export const projects: Project[] = [
     },
 
     overview: {
+      logoSrc:'/logo/sky9.png',
       eyebrow: 'THE RESIDENCES / SKY 9',
       title: 'Celebrate life’s\nmoments in the clouds.',
       description:

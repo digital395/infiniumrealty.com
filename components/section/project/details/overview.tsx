@@ -1,4 +1,5 @@
 interface ProjectOverviewProps {
+  logoSrc?: string;
   eyebrow?: string;
   title?: string;
   description?: string;
@@ -12,6 +13,7 @@ interface ProjectOverviewProps {
 }
 
 export default function ProjectOverview({
+  logoSrc,
   eyebrow,
   title,
   description,
@@ -19,10 +21,20 @@ export default function ProjectOverview({
   reraNumber,
 }: ProjectOverviewProps) {
   return (
-    <section className="bg-whitepx-6 w-full py-16 text-[#071a38] md:px-12 md:py-24 lg:px-11.5 lg:py-21.5">
+    <section className="bg-white px-6 w-full py-16 text-[#071a38] md:px-12 md:py-24 lg:px-11.5 lg:py-21.5">
       <div className="mx-auto grid w-full max-w-380 grid-cols-1 gap-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
         {/* LEFT */}
         <div className="flex flex-col">
+          {logoSrc && (
+            <div className="mb-10 md:mb-12">
+              <img
+                src={logoSrc}
+                alt="Project logo"
+                className="h-auto w-auto max-w-40 object-contain"
+              />
+            </div>
+          )}
+
           {eyebrow && (
             <p className="mb-8 text-[9px] font-medium tracking-[0.2em] text-[#071a38]/75 uppercase md:mb-10 md:text-[10px]">
               {eyebrow}
