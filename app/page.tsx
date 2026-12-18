@@ -22,6 +22,7 @@ export default function Home() {
 
   return (
     <>
+    <main className='mt-10'>
       {/* <Hero /> */}
       {/* <Hero
         slides={[
@@ -205,6 +206,7 @@ export default function Home() {
       <FaqSection />
       <ContactSection data={contact} />
       <PromoOverlay />
+      </main>
     </>
   );
 }
