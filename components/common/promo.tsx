@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { MapPin, Tag, X } from 'lucide-react';
 import type { PromoOffer } from '@/types/promo';
 import { promoOffers } from '@/data/promo';
 
@@ -21,6 +22,40 @@ const KEYFRAMES = `
 
 const corner =
   'fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-50 sm:bottom-5 sm:left-5 min-[120rem]:bottom-8 min-[120rem]:left-8 min-[160rem]:bottom-12 min-[160rem]:left-12';
+
+/**
+ * Circular text without SVG.
+ * Same geometry as the original: 100-unit box, baseline radius 38, font-size 8.5,
+ * weight 800, starts at 9 o'clock and runs clockwise around the full circle.
+ * Each letter gets an angle proportional to its approximate bold glyph width,
+ * so the text fills 360deg just like textLength="237" did.
+ */
+const RING_TEXT = 'ONGOING OFFERS • ONGOING OFFERS • ';
+const GLYPH_W: Record<string, number> = {
+  O: 0.8,
+  N: 0.76,
+  G: 0.78,
+  I: 0.32,
+  F: 0.6,
+  E: 0.62,
+  R: 0.7,
+  S: 0.66,
+  ' ': 0.28,
+  '•': 0.4,
+};
+
+const RING_LETTERS = (() => {
+  const chars = Array.from(RING_TEXT);
+  const widths = chars.map((c) => GLYPH_W[c] ?? 0.7);
+  const total = widths.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  return chars.map((char, i) => {
+    const center = acc + widths[i] / 2;
+    acc += widths[i];
+    // arm rotation 0 = 12 o'clock, so start at 9 o'clock (-90deg)
+    return { char, angle: -90 + (center / total) * 360 };
+  });
+})();
 
 export default function PromoOverlay({
   offers = promoOffers,
@@ -85,40 +120,36 @@ export default function PromoOverlay({
             <span className="bg-brand-gold text-brand-gold absolute top-0 left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_8px_currentColor] min-[120rem]:size-2 min-[160rem]:size-3" />
           </span>
 
-          <svg
-            viewBox="0 0 100 100"
+          {/* Rotating circular text (HTML letters, 1cqw = 1 unit of the old 100-unit viewBox) */}
+          <span
             aria-hidden="true"
-            className="absolute inset-0.75 animate-[spin_16s_linear_infinite] group-hover:animate-[spin_6s_linear_infinite] motion-reduce:animate-none"
+            className="text-brand-navy absolute inset-0.75 @container animate-[spin_16s_linear_infinite] group-hover:animate-[spin_6s_linear_infinite] motion-reduce:animate-none"
           >
-            <defs>
-              <path id="promo-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-            </defs>
-            <text
-              className="fill-brand-navy"
-              fontSize="8.5"
-              fontWeight="800"
-              textLength="237"
-              lengthAdjust="spacing"
-            >
-              <textPath href="#promo-ring">ONGOING OFFERS • ONGOING OFFERS • </textPath>
-            </text>
-          </svg>
+            {RING_LETTERS.map(({ char, angle }, i) =>
+              char === ' ' ? null : (
+                <span
+                  key={i}
+                  className="absolute top-0 left-1/2 h-1/2 w-0 origin-[0_100%]"
+                  style={{ transform: `rotate(${angle}deg)` }}
+                >
+                  <span
+                    className="absolute left-0 -translate-x-1/2 leading-none font-extrabold whitespace-pre"
+                    style={{ top: '4.65cqw', fontSize: '8.5cqw' }}
+                  >
+                    {char}
+                  </span>
+                </span>
+              ),
+            )}
+          </span>
 
           <span className="border-brand-gold/60 bg-background group-hover:border-brand-gold group-hover:bg-brand-gold absolute inset-[22%] flex items-center justify-center overflow-hidden rounded-full border shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-[transform,background-color,border-color] duration-300 group-hover:scale-110">
             <span className="absolute top-0 -left-8 h-full w-5 -skew-x-12 bg-white/25 opacity-0 transition-[left,opacity] duration-700 group-hover:left-[120%] group-hover:opacity-100" />
-            <svg
-              viewBox="0 0 24 24"
-              className="text-brand-gold group-hover:text-background relative size-5 transition-colors duration-300 sm:size-6 min-[120rem]:size-8 min-[160rem]:size-12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+            <Tag
+              strokeWidth={1.7}
               aria-hidden="true"
-            >
-              <path d="M9.57 3H5.25A2.25 2.25 0 0 0 3 5.25v4.32c0 .6.24 1.17.66 1.59l9.58 9.58c.7.7 1.78.87 2.6.33a18.1 18.1 0 0 0 5.23-5.22c.54-.83.37-1.91-.33-2.61L11.16 3.66A2.25 2.25 0 0 0 9.57 3Z" />
-              <path d="M6 6h.01" />
-            </svg>
+              className="text-brand-gold group-hover:text-background relative size-5 transition-colors duration-300 sm:size-6 min-[120rem]:size-8 min-[160rem]:size-12"
+            />
           </span>
         </button>
       </>
@@ -142,17 +173,11 @@ export default function PromoOverlay({
           aria-label="Minimize promotion"
           className="bg-background text-brand-navy hover:border-brand-gold hover:bg-brand-gold hover:text-background focus:ring-brand-gold/30 absolute -top-1.5 -right-1.5 z-30 flex size-5.5 items-center justify-center rounded-full border border-white/40 shadow-md transition-[transform,background-color,color,border-color] duration-200 hover:scale-110 focus:ring-2 focus:outline-none sm:-top-2 sm:-right-2 sm:size-6 min-[120rem]:-top-3 min-[120rem]:-right-3 min-[120rem]:size-8 min-[160rem]:-top-4 min-[160rem]:-right-4 min-[160rem]:size-11"
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="size-3 sm:size-3.5 min-[120rem]:size-4 min-[160rem]:size-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
+          <X
+            strokeWidth={3}
             aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+            className="size-3 sm:size-3.5 min-[120rem]:size-4 min-[160rem]:size-6"
+          />
         </button>
 
         <div className="perspective-[700px] min-[160rem]:perspective-distant">
@@ -218,14 +243,14 @@ export default function PromoOverlay({
                     <div className="border-brand-gold/40 mt-2 border-t border-dashed min-[120rem]:mt-3 min-[160rem]:mt-5" />
 
                     <div className="font-secondary text-text-secondary mt-2 flex items-center justify-center gap-1 text-[8px] leading-tight font-medium sm:text-[9px] 2xl:text-[10px] min-[120rem]:mt-3 min-[120rem]:gap-1.5 min-[120rem]:text-[12px] min-[160rem]:mt-5 min-[160rem]:gap-2 min-[160rem]:text-[16px]">
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="text-brand-gold size-2.5 shrink-0 sm:size-3 min-[120rem]:size-4 min-[160rem]:size-5"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
-                      </svg>
+                     <span className="relative inline-flex shrink-0">
+  <MapPin
+    aria-hidden="true"
+    strokeWidth={1.5}
+    className="text-brand-gold fill-brand-gold size-2.5 sm:size-3 min-[120rem]:size-4 min-[160rem]:size-5"
+  />
+  <span className="bg-background absolute top-[36%] left-1/2 size-[28%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+</span>
                       <span className="truncate">{offer.location}</span>
                     </div>
                   </div>
