@@ -23,61 +23,13 @@ export default function Home() {
   return (
     <>
     <main className='mt-10'>
-      {/* <Hero /> */}
-      {/* <Hero
-        slides={[
-          {
-            type: 'video',
-            src: '/videos/hero.mp4',
-          },
 
-          // {
-          //   type: 'banner',
-          //   desktopSrc: '/banners/banner-01-desktop.webp',
-          //   mobileSrc: '/banners/banner-01-mobile.webp',
-          //   alt: 'Summer collection',
-          // },
-
-          // {
-          //   type: 'video',
-          //   src: '/videos/hero-02.mp4',
-          // },
-
-          // {
-          //   type: 'banner',
-          //   desktopSrc: '/banners/banner-02-desktop.webp',
-          //   mobileSrc: '/banners/banner-02-mobile.webp',
-          //   alt: 'New collection',
-          // },
-          {
-            type: 'property',
-
-            backgroundImage: '/images/home/hero/bg.webp',
-            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
-
-            buildingImage: '/images/home/hero/altitude.webp',
-
-            eyebrow: "THE SKY ISN'T THE LIMIT",
-            title: "T'S THE SETTING",
-
-            configuration: 'PREMIUM',
-            bhk: '2, 3, 3.5 & 4 BHK',
-            apartmentType: 'APARTMENTS',
-
-            location: 'GANAPATHY',
-
-            rera: 'TN/11/Building/0366/2024',
-            reraUrl: 'www.rera.tn.gov.in',
-            reraQr: '/images/property/rera-qr.webp',
-          },
-        ]}
-      /> */}
       <Hero
         slides={[
-          {
-            type: 'video',
-            src: '/videos/hero-video.mp4',
-          },
+          // {
+          //   type: 'video',
+          //   src: '/videos/hero-video.mp4',
+          // },
 
           {
             type: 'property',
