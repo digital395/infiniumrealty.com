@@ -191,14 +191,15 @@ export const navbarData = {
     title: 'Explore Our Projects',
     initialCount: 3,
     categories: [
+      { id: 'all', label: 'All Projects' },
       {
         id: 'residential',
         label: 'Residential',
         // subTypes: ['Apartments', 'Villas']
       },
-      { id: 'commercial', label: 'Commercial' },
       { id: 'active-living', label: 'Active Living' },
-      { id: 'all', label: 'All Projects' },
+
+      { id: 'commercial', label: 'Commercial' },
     ] as const satisfies readonly {
       id: ProjectCategoryId;
       label: string;
