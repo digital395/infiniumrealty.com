@@ -1,4 +1,9 @@
 export const HomeData = {
+   heroLabels: {
+    rera: 'RERA',
+    reraQrAlt: 'RERA QR code',
+    goToSlide: 'Go to slide',
+  },
   hero: [
     {
       type: 'property',

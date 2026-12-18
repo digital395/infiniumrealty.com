@@ -1,0 +1,32 @@
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes hero-letter {
+  from { opacity: 0; transform: translateY(25px) scale(0.92) rotate(-4deg); }
+}
+@keyframes hero-title {
+  from { transform: translateY(110%); }
+}
+@keyframes hero-arc {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes hero-band {
+  from { opacity: 0; transform: scaleX(0); }
+}
+@keyframes hero-building {
+  from { opacity: 0; transform: translateY(100%); }
+}
+@keyframes hero-zoom {
+  to { transform: scale(1.035); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise     { animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+  .hero-letter   { animation: hero-letter 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+  .hero-title    { animation: hero-title 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+  .hero-arc      { animation: hero-arc 1.8s ease-in-out 0.15s both; will-change: clip-path; }
+  .hero-band     { animation: hero-band 1s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
+  .hero-building { animation: hero-building 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+  .hero-zoom     { animation: hero-zoom var(--zoom-ms, 5s) linear both; will-change: transform; }
+}
