@@ -4,11 +4,12 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Core from './core';
-import AboutInfinium from './about';
+import AboutInfinium, { type AboutData } from './about';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
-export default function HeroCoreTransition() {
+export default function HeroCoreTransition({ about }: { about: AboutData }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -61,9 +62,7 @@ export default function HeroCoreTransition() {
         return;
       }
 
-      // --------------------------------------------------
-      // CURTAIN
-      // --------------------------------------------------
+      const isPhone = window.matchMedia('(max-width: 767px)').matches;
 
       const curtain = { p: 100 };
 
@@ -75,10 +74,6 @@ export default function HeroCoreTransition() {
       };
 
       applyCurtain();
-
-      // --------------------------------------------------
-      // INITIAL STATES
-      // --------------------------------------------------
 
       gsap.set(edge, { opacity: 1 });
       gsap.set(glow, { opacity: 0 });
@@ -94,7 +89,10 @@ export default function HeroCoreTransition() {
       gsap.set(comets, { opacity: 0 });
       gsap.set(horizon, { scaleX: 0, transformOrigin: '50% 50%' });
 
-      gsap.set(chars, { opacity: 0, y: 30, filter: 'blur(10px)' });
+      gsap.set(
+        chars,
+        isPhone ? { opacity: 0, y: 30 } : { opacity: 0, y: 30, filter: 'blur(10px)' },
+      );
 
       rules.forEach((r, i) => {
         gsap.set(r, { scaleX: 0, transformOrigin: i === 0 ? '100% 50%' : '0% 50%' });
@@ -104,44 +102,32 @@ export default function HeroCoreTransition() {
 
       gsap.set(zoom, { scale: 1.12, transformOrigin: '50% 50%', force3D: true });
 
-      // --------------------------------------------------
-      // MAIN TIMELINE — ONE SCROLL PLAYS EVERYTHING
-      //
-      // The whole sequence (curtain, frame, infinity, buildings, text) is the
-      // timeline below. It is tied to the scrollbar, but it SNAPS to its two
-      // ends: the first scroll tick in any direction auto-plays the entire
-      // sequence to the end (or back to the start), so you never have to
-      // keep scrolling to see the next part.
-      // --------------------------------------------------
-
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
-          end: '+=900', // short pin; the snap does the rest
+          end: isPhone ? '+=700' : '+=900',
           scrub: 0.6,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           refreshPriority: 1,
           snap: {
-            snapTo: [0, 1], // only rest fully closed or fully revealed
-            directional: true, // a small scroll in a direction goes to that end
-            duration: { min: 2, max: 3.4 }, // seconds the auto-play takes
+            snapTo: [0, 1],
+            directional: true,
+            duration: isPhone ? { min: 1.6, max: 2.6 } : { min: 2, max: 3.4 },
             delay: 0,
             ease: 'power1.inOut',
           },
         },
       });
 
-      // PHASE 1 — CURTAIN + HERO
       tl.to(curtain, { p: 0, duration: 1, ease: 'power2.inOut', onUpdate: applyCurtain }, 0);
       tl.to(edge, { opacity: 0, duration: 0.2, ease: 'power1.out' }, 0.85);
       tl.to(zoom, { scale: 1, duration: 1, ease: 'power2.out' }, 0);
       tl.to(heroBox, { scale: 1.06, y: -120, duration: 1, ease: 'power2.inOut' }, 0);
       tl.to(glow, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 0.3);
 
-      // PHASE 2 — FRAME + HORIZON
       tl.to(flT, { scaleX: 1, duration: 0.45, ease: 'power2.inOut' }, 0.6);
       tl.to(flR, { scaleY: 1, duration: 0.35, ease: 'power2.inOut' }, 1.0);
       tl.to(flB, { scaleX: 1, duration: 0.45, ease: 'power2.inOut' }, 1.35);
@@ -149,7 +135,6 @@ export default function HeroCoreTransition() {
       tl.to(ticks, { opacity: 1, duration: 0.3, stagger: 0.05 }, 1.8);
       tl.to(horizon, { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 0.7);
 
-      // PHASE 3 — INFINITY
       tl.to(
         loops,
         { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', stagger: 0.03 },
@@ -157,7 +142,6 @@ export default function HeroCoreTransition() {
       );
       tl.to(comets, { opacity: 1, duration: 0.4 }, 2.1);
 
-      // PHASE 4 — TEXT
       const WORD_START = 1.7;
 
       tl.to(
@@ -165,7 +149,7 @@ export default function HeroCoreTransition() {
         {
           opacity: 1,
           y: 0,
-          filter: 'blur(0px)',
+          ...(isPhone ? {} : { filter: 'blur(0px)' }),
           duration: 0.6,
           ease: 'power3.out',
           stagger: { amount: 0.7, from: 'start' },
@@ -180,29 +164,29 @@ export default function HeroCoreTransition() {
         { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.6)' },
         WORD_START + 0.95,
       );
-
-      requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
     }, wrap);
 
+    const refresh = () => ScrollTrigger.refresh();
+    requestAnimationFrame(refresh);
+    document.fonts?.ready.then(refresh);
+    window.addEventListener('load', refresh, { once: true });
+
     return () => {
+      window.removeEventListener('load', refresh);
       ctx.revert();
     };
   }, []);
 
   return (
     <div ref={wrapRef} className="relative h-svh w-full overflow-hidden bg-white">
-      {/* HERO */}
       <div
         ref={heroRef}
-        className="relative will-change-transform"
+        className="relative h-full w-full will-change-transform"
         style={{ transformOrigin: '50% 50%' }}
       >
-        <AboutInfinium />
+        <AboutInfinium data={about} fill />
       </div>
 
-      {/* CORE */}
       <Core />
     </div>
   );

@@ -1,9 +1,8 @@
 import dynamic from 'next/dynamic';
 import Hero from '@/components/section/home/hero/main';
-import CoreTransition from '@/components/section/home/coretransition';
 import { HomeData } from '@/data/home';
 
-// Below-the-fold sections: split into their own chunks (still server-rendered, no layout shift)
+const CoreTransition = dynamic(() => import('@/components/section/home/coretransition'));
 const ProjectOverview = dynamic(() => import('@/components/section/home/project'));
 const Milestone = dynamic(() => import('@/components/section/home/milestone'));
 const VideoSection = dynamic(() => import('@/components/section/home/video'));
@@ -16,12 +15,12 @@ const FloatingButtons = dynamic(() => import('@/components/common/floating'));
 const PromoOverlay = dynamic(() => import('@/components/common/promo'));
 
 export default function Home() {
-  const { hero, milestone, contact, testimonial } = HomeData;
+  const { hero, about, milestone, contact, testimonial } = HomeData;
 
   return (
     <main className="mt-10">
       <Hero slides={[...hero]} />
-      <CoreTransition />
+      <CoreTransition about={about} />
       <ProjectOverview />
       <FloatingButtons />
       <Milestone data={milestone} />

@@ -84,7 +84,18 @@ export const HomeData = {
       { value: 1.0, suffix: 'M+', decimals: 1, label: 'Sqft Developed' },
     ],
   },
-
+  about: {
+    eyebrow: 'About Us',
+    title: { prefix: 'The', highlight: 'INFINIUM', suffix: 'Story' },
+    description:
+      'At INFINIUM, we believe a space should do more than meet expectations. It should inspire possibilities, enrich everyday experiences and create a lasting sense of belonging. Guided by thoughtful design, purposeful innovation and an unwavering commitment to quality, we create spaces that bring greater meaning to the way people live.',
+    image: {
+      src: '/images/home/about/core.gif',
+      alt: 'INFINIUM architectural vision',
+      width: 760,
+      height: 467,
+    },
+  },
   testimonial: {
     eyebrow: 'Stories Behind Infinium',
     title: 'The Origin Collective of Infinium',
