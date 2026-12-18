@@ -3,13 +3,13 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Core from './core';
 import AboutInfinium, { type AboutData } from './about';
+import Core, { type CoreData } from './core';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-export default function HeroCoreTransition({ about }: { about: AboutData }) {
+export default function HeroCoreTransition({ about, core }: { about: AboutData; core: CoreData }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -186,8 +186,7 @@ export default function HeroCoreTransition({ about }: { about: AboutData }) {
       >
         <AboutInfinium data={about} fill />
       </div>
-
-      <Core />
+      <Core data={core} />{' '}
     </div>
   );
 }

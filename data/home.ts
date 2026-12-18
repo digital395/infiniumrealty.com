@@ -74,7 +74,23 @@ export const HomeData = {
       },
     */
   ],
-
+  core: {
+    headline: {
+      lineOne: 'The Possibilities Are Infinite.',
+      lineTwoPrefix: 'The Signature Is',
+      brand: 'INFINIUM.',
+    },
+    scrollLabel: 'SCROLL DOWN',
+    buildings: [
+      { src: '/images/home/core/altitude.webp', h: 92 },
+      { src: '/images/home/core/central16.webp', h: 100 },
+      { src: '/images/home/core/harmony.webp', h: 84 },
+      { src: '/images/home/core/lotusmeadows.webp', h: 96 },
+      { src: '/images/home/core/onelife.webp', h: 96 },
+      { src: '/images/home/core/crimson.webp', h: 96 },
+      { src: '/images/home/core/sky9.webp', h: 96 },
+    ],
+  },
   milestone: {
     backgroundImage: '/images/common/footer-bg.jpg',
     items: [

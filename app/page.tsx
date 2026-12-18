@@ -15,12 +15,12 @@ const FloatingButtons = dynamic(() => import('@/components/common/floating'));
 const PromoOverlay = dynamic(() => import('@/components/common/promo'));
 
 export default function Home() {
-  const { hero, about, milestone, contact, testimonial } = HomeData;
+  const { hero, about, core, milestone, contact, testimonial } = HomeData;
 
   return (
     <main className="mt-10">
       <Hero slides={[...hero]} />
-      <CoreTransition about={about} />
+      <CoreTransition about={about} core={core} />
       <ProjectOverview />
       <FloatingButtons />
       <Milestone data={milestone} />

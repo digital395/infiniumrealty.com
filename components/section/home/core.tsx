@@ -3,9 +3,11 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 
-/* -------------------------------------------------------------------------- */
-/*  PALETTE — navy and gold only                                              */
-/* -------------------------------------------------------------------------- */
+export type CoreData = {
+  headline: { lineOne: string; lineTwoPrefix: string; brand: string };
+  scrollLabel: string;
+  buildings: readonly { src: string; h: number }[];
+};
 
 const BRAND = {
   navy: '#182238',
@@ -18,15 +20,6 @@ const BRAND = {
 } as const;
 
 const CLOSED = 'polygon(0 100%, 100% 100%, 100% 100%, 0 100%)';
-
-// Display face. Load a serif (e.g. Cormorant Garamond via next/font) and expose it
-// as --font-display; until then it falls back to Georgia / Times.
-// const DISPLAY_FONT =
-//   'var(--font-display, "Cormorant Garamond", "Cormorant", "Times New Roman", Georgia, serif)';
-
-/* -------------------------------------------------------------------------- */
-/*  A true lemniscate, generated from maths so the ∞ is exact and symmetrical  */
-/* -------------------------------------------------------------------------- */
 
 const A = 200;
 const B = 92;
@@ -47,7 +40,6 @@ const LOBE_LEFT = lemniscate(HALF, 3 * HALF, 120);
 const LOBE_RIGHT = lemniscate(HALF, -HALF, 120);
 const FULL = lemniscate(HALF, HALF + 2 * Math.PI, 240);
 
-// Concentric engraved lines. On phones only the first three are drawn.
 const RINGS = [
   { s: 1.0, w: 0.9, o: 0.32 },
   { s: 0.94, w: 0.4, o: 0.22 },
@@ -57,44 +49,15 @@ const RINGS = [
   { s: 0.7, w: 0.28, o: 0.06 },
 ];
 
-/* -------------------------------------------------------------------------- */
-/*  Buildings marquee — your own images from /public                          */
-/* -------------------------------------------------------------------------- */
-
-const BUILDINGS: { src: string; h: number }[] = [
-  { src: '/images/home/core/altitude.webp', h: 92 },
-  { src: '/images/home/core/central16.webp', h: 100 },
-  { src: '/images/home/core/harmony.webp', h: 84 },
-  { src: '/images/home/core/lotusmeadows.webp', h: 96 },
-  { src: '/images/home/core/onelife.webp', h: 96 },
-  { src: '/images/home/core/crimson.webp', h: 96 },
-  { src: '/images/home/core/sky9.webp', h: 96 },
-];
-
-/* -------------------------------------------------------------------------- */
-/*  SPEED KNOBS                                                               */
-/* -------------------------------------------------------------------------- */
-
-// Marquee speed in pixels per second (higher = faster).
 const MARQUEE_SPEED_DESKTOP = 170;
 const MARQUEE_SPEED_MOBILE = 125;
 
-// The buildings start rising once this much of the core has been revealed (0 – 1).
 const RISE_AT = 0.22;
-const RISE_SECONDS = 1.0; // how long one building takes to rise
-const RISE_SPREAD = 0.45; // seconds between the first and last building starting
+const RISE_SECONDS = 1.0;
+const RISE_SPREAD = 0.45;
 
 const isPhone = () => window.matchMedia('(max-width: 767px)').matches;
 
-/* -------------------------------------------------------------------------- */
-/*  Lettering                                                                 */
-/* -------------------------------------------------------------------------- */
-
-const ivoryChar: CSSProperties = {
-  color: BRAND.ivory,
-};
-
-// Gold metal with a travelling highlight (driven by the --shine variable)
 const goldChar = {
   backgroundImage:
     'linear-gradient(105deg, transparent 38%, rgba(255,250,230,0.95) 50%, transparent 62%), ' +
@@ -122,8 +85,8 @@ function Chars({ text, gold = false }: { text: string; gold?: boolean }) {
               <span
                 key={ci}
                 aria-hidden="true"
-                className={`core-char inline-block ${gold ? 'core-gold-char' : ''}`}
-                style={gold ? goldChar : ivoryChar}
+                className={`core-char inline-block ${gold ? 'core-gold-char' : 'text-[#F6EEDB]'}`}
+                style={gold ? goldChar : undefined}
               >
                 {ch}
               </span>
@@ -136,14 +99,14 @@ function Chars({ text, gold = false }: { text: string; gold?: boolean }) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
+export default function Core({ data }: { data: CoreData }) {
+  const { headline, scrollLabel, buildings } = data;
+  const ariaLabel = `${headline.lineOne} ${headline.lineTwoPrefix} ${headline.brand}`;
 
-export default function Core() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const shownRef = useRef(false);
 
-  // Idle animations (comet, glow, shine, marquee) only run while the core is on screen.
   const idleRef = useRef<gsap.core.Animation[]>([]);
   const marqueeRef = useRef<gsap.core.Tween | null>(null);
 
@@ -156,21 +119,8 @@ export default function Core() {
     }
   };
 
-  // How many copies of the building list the track needs so it never runs out.
   const [copies, setCopies] = useState(3);
 
-  // Phones get a lighter look (no reflection / image filters)
-  const [lite, setLite] = useState(false);
-  useLayoutEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    setLite(mq.matches);
-    const on = () => setLite(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-
-  // Idle life: light runs along the ∞ forever, the glow breathes,
-  // the gold of the name catches the light letter by letter
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -191,7 +141,6 @@ export default function Core() {
         );
       });
 
-      // heavier effects are skipped on phones
       if (!phone) {
         list.push(
           gsap.to('.core-glow-pulse', {
@@ -227,7 +176,6 @@ export default function Core() {
     };
   }, []);
 
-  // SEAMLESS MARQUEE
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -248,7 +196,8 @@ export default function Core() {
 
     const run = (w: number) => {
       if (reduce) return;
-      const speed = isPhone() ? MARQUEE_SPEED_MOBILE : MARQUEE_SPEED_DESKTOP;
+      const scale = Math.max(1, section.clientWidth / 1440);
+      const speed = (isPhone() ? MARQUEE_SPEED_MOBILE : MARQUEE_SPEED_DESKTOP) * scale;
       const progress = tween ? tween.progress() : 0;
       tween?.kill();
       tween = gsap.fromTo(
@@ -284,7 +233,6 @@ export default function Core() {
     };
   }, []);
 
-  // BUILDINGS RISE FROM THE BOTTOM (starts once the curtain is revealing the core)
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -314,12 +262,8 @@ export default function Core() {
     const check = () => {
       if (++frame % 3) return;
 
-      const sr = section.getBoundingClientRect();
-      let revealed = 0;
-      if (edge) {
-        const er = edge.getBoundingClientRect();
-        revealed = 1 - (er.top - sr.top) / Math.max(1, sr.height);
-      }
+      const top = edge ? parseFloat(edge.style.top || '100') : 100;
+      const revealed = 1 - top / 100;
       const fullyOpen = section.style.clipPath === 'none';
 
       if (!shownRef.current && (revealed > RISE_AT || fullyOpen)) {
@@ -338,10 +282,8 @@ export default function Core() {
       gsap.ticker.remove(check);
       tl.kill();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [copies]);
 
-  // Pointer parallax (mouse only)
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -373,20 +315,12 @@ export default function Core() {
     return () => section.removeEventListener('pointermove', onMove);
   }, []);
 
-  const buildingImgStyle: CSSProperties | undefined = lite
-    ? undefined
-    : {
-        filter: 'brightness(0.88) contrast(1.05) saturate(0.75)',
-        WebkitBoxReflect: 'below 0 linear-gradient(transparent 68%, rgba(255,255,255,0.2))',
-      };
-
   return (
     <section
       ref={sectionRef}
       className="core-reveal absolute inset-0 z-20 overflow-hidden"
       style={{ background: BRAND.navy, clipPath: CLOSED, WebkitClipPath: CLOSED }}
     >
-      {/* gold leading edge of the curtain as it rises */}
       <div
         aria-hidden="true"
         className="core-edge pointer-events-none absolute left-0 z-50 h-0.5 w-full"
@@ -398,7 +332,6 @@ export default function Core() {
       />
 
       <div className="core-zoom relative h-full w-full will-change-transform">
-        {/* warm light behind the loop */}
         <div aria-hidden="true" className="core-glow pointer-events-none absolute inset-0">
           <div
             className="core-glow-pulse absolute inset-0 will-change-transform"
@@ -409,7 +342,6 @@ export default function Core() {
           />
         </div>
 
-        {/* depth */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -420,10 +352,9 @@ export default function Core() {
           }}
         />
 
-        {/* title-deed frame */}
         <div
           aria-hidden="true"
-          className="core-frame pointer-events-none absolute inset-4 z-30 sm:inset-8"
+          className="core-frame pointer-events-none absolute inset-4 z-30 sm:inset-8 min-[120rem]:inset-12 min-[160rem]:inset-16"
         >
           {(
             [
@@ -449,21 +380,19 @@ export default function Core() {
           ).map((cls) => (
             <span
               key={cls}
-              className={`core-tick absolute h-4 w-4 ${cls}`}
+              className={`core-tick absolute h-4 w-4 min-[120rem]:h-6 min-[120rem]:w-6 min-[160rem]:h-8 min-[160rem]:w-8 ${cls}`}
               style={{ borderColor: BRAND.goldLight }}
             />
           ))}
         </div>
 
-        {/* THE INFINITY */}
         <div
           aria-hidden="true"
           className="core-infinity pointer-events-none absolute inset-0 z-10 flex items-center justify-center pb-[9%]"
         >
           <svg
             viewBox="-215 -125 430 250"
-            className="h-auto overflow-visible"
-            style={{ width: 'min(96vw, 1250px, 104svh)' }}
+            className="h-auto w-[min(96vw,1250px,104svh)] overflow-visible min-[120rem]:w-[min(90vw,1700px,104svh)] min-[160rem]:w-[min(90vw,2400px,104svh)]"
             fill="none"
           >
             <defs>
@@ -483,7 +412,6 @@ export default function Core() {
               </linearGradient>
             </defs>
 
-            {/* soft glow under the outer line (hidden on phones) */}
             {[LOBE_LEFT, LOBE_RIGHT].map((d, i) => (
               <path
                 key={`glow-${i}`}
@@ -525,7 +453,6 @@ export default function Core() {
               </g>
             ))}
 
-            {/* two lights that never stop travelling the loop */}
             <g className="core-comet-wrap" style={{ opacity: 0 }}>
               {[0, 0.5].map((off) => (
                 <g key={off}>
@@ -557,7 +484,6 @@ export default function Core() {
           </svg>
         </div>
 
-        {/* buildings marquee */}
         <div
           aria-hidden="true"
           className="core-sky pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[40%] min-h-55"
@@ -577,10 +503,10 @@ export default function Core() {
             >
               {Array.from({ length: copies }, (_, copy) => (
                 <div key={copy} className="core-marquee-group flex h-full shrink-0 items-end">
-                  {BUILDINGS.map((b, i) => (
+                  {buildings.map((b, i) => (
                     <div
                       key={`${copy}-${i}`}
-                      className="core-bld shrink-0 pr-[clamp(16px,3vw,56px)]"
+                      className="core-bld shrink-0 pr-[clamp(16px,3vw,56px)] min-[160rem]:pr-24"
                       style={{ height: `${b.h}%` }}
                     >
                       <img
@@ -588,10 +514,11 @@ export default function Core() {
                         alt=""
                         width={800}
                         height={800}
-                        draggable={false}
+                        loading="lazy"
                         decoding="async"
-                        className="h-full w-auto max-w-none select-none"
-                        style={buildingImgStyle}
+                        fetchPriority="low"
+                        draggable={false}
+                        className="h-full w-auto max-w-none filter-[brightness(0.88)_contrast(1.05)_saturate(0.75)] select-none [-webkit-box-reflect:below_0_linear-gradient(transparent_68%,rgba(255,255,255,0.2))] max-md:filter-none max-md:[-webkit-box-reflect:none]"
                       />
                     </div>
                   ))}
@@ -599,7 +526,6 @@ export default function Core() {
               ))}
             </div>
 
-            {/* navy haze that seats the buildings on the ground */}
             <div
               className="absolute inset-x-0 top-[40%] h-[38%]"
               style={{
@@ -607,7 +533,6 @@ export default function Core() {
               }}
             />
 
-            {/* gold horizon line */}
             <div
               className="core-horizon absolute inset-x-0 top-[78%] h-px"
               style={{
@@ -617,7 +542,6 @@ export default function Core() {
           </div>
         </div>
 
-        {/* headline */}
         <div className="core-content relative z-30 flex h-full w-full flex-col items-center justify-center px-5 pb-[9%] text-center sm:px-6">
           <div
             aria-hidden="true"
@@ -629,32 +553,30 @@ export default function Core() {
           />
 
           <h2
-            aria-label="The Possibilities Are Infinite. The Signature Is INFINIUM."
-            className="relative leading-[1.1] font-light tracking-[-0.01em] [text-shadow:0_6px_34px_rgba(12,20,36,0.7)] max-md:[text-shadow:0_2px_12px_rgba(12,20,36,0.75)]"
-            style={{
-              // fontFamily: DISPLAY_FONT,
-              fontSize: 'clamp(30px, 5.6vw, 84px)',
-            }}
+            aria-label={ariaLabel}
+            className="relative text-[clamp(30px,5.6vw,84px)] leading-[1.1] font-light tracking-[-0.01em] [text-shadow:0_6px_34px_rgba(12,20,36,0.7)] max-md:[text-shadow:0_2px_12px_rgba(12,20,36,0.75)] min-[120rem]:text-[108px] min-[160rem]:text-[150px]"
           >
             <span className="core-line block">
-              <Chars text="The Possibilities Are Infinite." />
+              <Chars text={headline.lineOne} />
             </span>
             <span className="core-line mt-[0.4em] block">
-              <Chars text="The Signature Is" />{' '}
+              <Chars text={headline.lineTwoPrefix} />{' '}
               <span className="inline-block font-medium tracking-[0.08em]">
-                <Chars text="INFINIUM." gold />
+                <Chars text={headline.brand} gold />
               </span>
             </span>
           </h2>
 
-          {/* rule with a small infinity at its centre */}
-          <div aria-hidden="true" className="relative mt-6 flex items-center gap-4 sm:mt-10">
+          <div
+            aria-hidden="true"
+            className="relative mt-6 flex items-center gap-4 sm:mt-10 min-[120rem]:mt-14 min-[120rem]:gap-6 min-[160rem]:mt-20 min-[160rem]:gap-8"
+          >
             <span
-              className="core-rule h-px w-14 sm:w-32"
+              className="core-rule h-px w-14 sm:w-32 min-[120rem]:w-44 min-[160rem]:w-64"
               style={{ background: `linear-gradient(90deg, transparent, ${BRAND.gold})` }}
             />
             <svg
-              className="core-rule-mark h-4 w-9"
+              className="core-rule-mark h-4 w-9 min-[120rem]:h-6 min-[120rem]:w-14 min-[160rem]:h-8 min-[160rem]:w-20"
               viewBox="-215 -110 430 220"
               fill="none"
               stroke={BRAND.goldLight}
@@ -665,16 +587,15 @@ export default function Core() {
               <path d={FULL} />
             </svg>
             <span
-              className="core-rule h-px w-14 sm:w-32"
+              className="core-rule h-px w-14 sm:w-32 min-[120rem]:w-44 min-[160rem]:w-64"
               style={{ background: `linear-gradient(90deg, ${BRAND.gold}, transparent)` }}
             />
           </div>
         </div>
 
-        {/* dark fade so the scroll cue stays readable over the buildings */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-28"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-28 min-[160rem]:h-44"
           style={{
             background: 'linear-gradient(180deg, rgba(12,20,36,0) 0%, rgba(12,20,36,0.85) 100%)',
           }}
@@ -682,16 +603,18 @@ export default function Core() {
 
         <div
           aria-hidden="true"
-          className="absolute bottom-5 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-2 sm:bottom-8"
+          className="absolute bottom-5 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-2 sm:bottom-8 min-[120rem]:bottom-12 min-[160rem]:bottom-16"
           style={{
             color: BRAND.goldLight,
             filter: 'drop-shadow(0 2px 8px rgba(12,20,36,0.9))',
           }}
         >
-          <span className="text-[11px] font-medium tracking-[0.35em] sm:text-sm">SCROLL DOWN</span>
+          <span className="text-[11px] font-medium tracking-[0.35em] sm:text-sm min-[120rem]:text-lg min-[160rem]:text-2xl">
+            {scrollLabel}
+          </span>
 
           <svg
-            className="animate-bounce"
+            className="animate-bounce min-[120rem]:h-8 min-[120rem]:w-8 min-[160rem]:h-11 min-[160rem]:w-11"
             width="26"
             height="26"
             viewBox="0 0 24 24"
@@ -706,7 +629,6 @@ export default function Core() {
           </svg>
         </div>
 
-        {/* fine film grain (desktop only) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-40 opacity-[0.07] max-md:hidden"
