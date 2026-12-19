@@ -9,12 +9,11 @@ import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 
-// export const metadata: Metadata = {
-//   title: "Awards | Infinium Realty",
-//   description:
-//     "Milestones and awards that highlight Infinium's pursuit of innovation in design and timely project delivery.",
-//   openGraph: { images: c.hero.src ? [c.hero.src] : [] },
-// };
+export const metadata: Metadata = {
+  title: "Awards & Recognition | Infinium Realty Coimbatore",
+  description:
+    "Infinium Realty's recognitions: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and Great Place to Work.",
+};
 
 export default function AwardsPage() {
   const { contact } = InfiniHomeData;

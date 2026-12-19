@@ -13,11 +13,10 @@ import Hero from '@/components/common/InnerHero/hero';
 // Re-fetch jobs at most every 30 minutes, so visitors never trigger a lookup
 // export const revalidate = 1800;
 
-// export const metadata: Metadata = {
-//   title: "Careers | Infinium Developers, Coimbatore",
-//   description: "Explore current openings and grow your career with Infinium, a real estate company in Coimbatore.",
-//   openGraph: { images: c.hero.src ? [c.hero.src] : [] },
-// };
+export const metadata: Metadata = {
+  title: "Careers at Infinium Realty | Real Estate Jobs Coimbatore",
+  description: "Build your career with Infinium Realty, a Coimbatore developer. Explore sales, engineering, marketing, operations and customer service roles. Apply today.",
+};
 
 export default async function CareersPage() {
   const jobs = await getJobs();

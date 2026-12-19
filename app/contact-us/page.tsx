@@ -12,10 +12,10 @@ import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 
-// export const metadata: Metadata = {
-//   title: contactContent.seo.title,
-//   description: contactContent.seo.description,
-// };
+export const metadata: Metadata = {
+  title: contactContent.seo.title,
+  description: contactContent.seo.description,
+};
 
 // Helps Google show your address and phone in search results
 // const businessJsonLd = {

@@ -67,9 +67,9 @@ export const contactContent = {
   breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact' }] as BreadcrumbItem[],
 
   seo: {
-    title: 'Contact Us | Infinium Realty',
+    title: 'Contact Infinium Realty | Site Visit & Enquiry, Coimbatore',
     description:
-      'Get in touch with Infinium Realty, Coimbatore. Talk to our team about apartments and villas in Coimbatore.',
+      'Call +91 97870 10000 or WhatsApp us to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
   },
 
   intro: {

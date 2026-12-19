@@ -7,11 +7,12 @@ import { blogCategories, blogsPageContent as c, getBlogCards } from '@/data/blog
 import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
+import { Metadata } from 'next';
 
-// export const metadata: Metadata = {
-//   title: c.seo.title,
-//   description: c.seo.description,
-// };
+export const metadata: Metadata = {
+  title: "Real Estate Blog | Coimbatore Property Insights | Infinium",
+  description: "Property insights for Coimbatore homebuyers: investment guides, micro-market comparisons, gated community living and home design ideas from Infinium Realty.",
+};
 
 export default function BlogsPage() {
   const { contact } = InfiniHomeData;

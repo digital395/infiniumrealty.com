@@ -8,10 +8,10 @@ import { pageContent as c } from '@/data/testimonials';
 import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
-// export const metadata: Metadata = {
-//   title: "Testimonials | Infinium Realty",
-//   description: "Hear from the people who call Infinium home.",
-// };
+export const metadata: Metadata = {
+  title: "Customer Reviews & Testimonials | Infinium Realty",
+  description: "Hear from Infinium homeowners in Coimbatore: real stories on build quality, transparency and timely delivery, plus video testimonials.",
+};
 
 export default function TestimonialsPage() {
   const { contact } = InfiniHomeData;

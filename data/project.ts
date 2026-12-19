@@ -125,6 +125,10 @@ export type NeighbourhoodFact = {
 
 export type Project = {
   slug: string;
+  seo:{
+        title?: string;
+        description?:string;
+  },
 
   hero?: {
     bannerImage: string;
@@ -250,7 +254,10 @@ export const projects: Project[] = [
   /* ------------------------------ ONGOING ------------------------------ */
   {
     slug: 'infinium-harmony',
-
+    seo:{
+      title:"Infinium Harmony | 3 BHK Villas & Flats, Avinashi Road",
+      description:"3 BHK apartments and 3 & 4 BHK villas in a gated community off Avinashi Road, opposite Reeds World School. Near the airport & Kalapatti IT corridor."
+    },
     hero: {
       bannerImage: '/images/project/harmony/hero/hero.webp',
       desktopBannerImage: '/images/project/harmony/hero/hero.webp',
@@ -994,7 +1001,10 @@ export const projects: Project[] = [
   /* ------------------------------ ONGOING ------------------------------- */
   {
     slug: 'infinium-altitude-apartments',
-
+  seo:{
+      title:"Infinium Altitude | 2, 3, 3.5 & 4 BHK Flats in Ganapathy",
+      description:"Premium 2, 3, 3.5 & 4 BHK apartments on Sathy Road, Ganapathy, Coimbatore. 4.13 acres, 232 homes, 50+ amenities. Starting ₹1.07 Cr. Book a site visit."
+    },
     hero: {
       bannerImage: '/images/project/altitude/hero/hero.webp',
       desktopBannerImage: '/images/project/altitude/hero/hero.webp',
@@ -1417,7 +1427,10 @@ export const projects: Project[] = [
 
   {
     slug: 'infinium-lotus-meadows',
-
+  seo:{
+      title:"Infinium Lotus Meadows | Villas & Flats, Saravanampatti",
+      description:"2 BHK apartments and 3 & 4 BHK villas ~2 km from CHIL IT Park, Saravanampatti. 4.21 acres, 60% open space, 10,000 sq.ft clubhouse. Apartments from ₹99 Lacs."
+    },
     hero: {
       bannerImage: '/images/project/lotusmeadows/hero/hero.webp',
       desktopBannerImage: '/images/project/lotusmeadows/hero/hero.webp',
@@ -2377,7 +2390,10 @@ export const projects: Project[] = [
 
   {
     slug: '4bhk-villas-for-sale-coimbatore-central-16',
-
+  seo:{
+      title:"Infinium Central 16 | 4 BHK Luxury Villas, Ramanathapuram",
+      description:"16 Mediterranean-inspired 4 BHK villas (3,600-4,300 sq.ft) on the grounds of Central Studios, off Trichy Road. 100% Vaastu, private gardens."
+    },
     hero: {
       bannerImage: '/images/project/central16/hero/hero.webp',
       desktopBannerImage: '/images/project/central16/hero/hero.webp',
@@ -3056,7 +3072,10 @@ export const projects: Project[] = [
   /* ----------------------------- COMPLETED ------------------------------ */
   {
     slug: 'crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
-
+  seo:{
+      title:"Infinium Crimson Crest | 2 & 3 BHK Flats in Peelamedu",
+      description:"2 & 3 BHK apartments (1,225-1,520 sq.ft) just 2 minutes from Tidel Park, Peelamedu, Coimbatore. 130 homes, 40+ amenities and a 15,000 sq.ft clubhouse."
+    },
     hero: {
       bannerImage: '/images/project/crimson/hero/hero.webp',
       desktopBannerImage: '/images/project/crimson/hero/hero.webp',
@@ -3954,7 +3973,10 @@ export const projects: Project[] = [
 
   {
     slug: 'infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
-
+  seo:{
+      title:"Infinium Sky 9 | 2 & 3 BHK Apartments in Goldwins",
+      description:"216 premium 2 & 3 BHK apartments in Goldwins, 2 mins off Avinashi Road. 35+ amenities, 10,000 sq.ft clubhouse. Sold out: explore our current projects."
+    },
     hero: {
       bannerImage: '/images/project/sky9/hero/hero.webp',
       desktopBannerImage: '/images/project/sky9/hero/hero.webp',

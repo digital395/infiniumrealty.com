@@ -11,12 +11,10 @@ import { InfiniHomeData } from '@/data/infinihome';
 import ContactSection from '@/components/common/cta';
 import OurVision from '@/components/section/about/vision';
 
-// export const metadata: Metadata = {
-//   title: "Leadership | Top Real Estate Company in Coimbatore",
-//   description:
-//     "Our team is composed of esteemed professionals with extensive experience in the industry.",
-//   openGraph: { images: c.hero.src ? [c.hero.src] : [] },
-// };
+export const metadata: Metadata = {
+  title: "Leadership Team | Infinium Realty, Coimbatore",
+  description: "Meet the leadership behind Infinium: MD D. Senthil Kumar, Directors P. K. Karthikeyan and P. G. Nagadevi, and Vice President Adharsh Gukan.",
+};
 
 export default function LeadershipPage() {
   const { contact } = InfiniHomeData;
