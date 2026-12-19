@@ -330,8 +330,9 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                       }`}
                     >
                       <PinIcon />
-                      <span className="min-w-0 flex-1 truncate">{loc}</span>
-                      {n > 1 && (
+<span className="min-w-0 flex-1 truncate" title={loc}>
+  {loc}
+</span>                      {n > 1 && (
                         <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-white/70">
                           {n}
                         </span>
