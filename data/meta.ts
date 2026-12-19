@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next';
 
 const SITE_URL = 'https://infiniumrealty.com';
 const SITE_NAME = 'Infinium Realty';
-const DEFAULT_TITLE = 'Infinium Realty | Premium Apartments & Villas in Coimbatore';
+const DEFAULT_TITLE = 'Infinium Realty | Premium Flats & Villas in Coimbatore';
 const DEFAULT_DESCRIPTION =
-  'Premium 2, 3, 3.5 & 4 BHK apartments and luxury villas in Coimbatore by Infinium Realty. Explore Altitude, Lotus Meadows, Central 16 and more.';
+  'Premium 2, 3, 3.5 & 4 BHK apartments and luxury villas in Coimbatore by Infinium Realty. RERA-registered projects in Ganapathy, Saravanampatti & more.';
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
