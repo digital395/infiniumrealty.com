@@ -385,38 +385,69 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
               key={`${active}-${location ?? 'all'}`}
               className="nv-in-y grid max-h-100 grid-cols-2 gap-4 overflow-y-auto overscroll-contain pb-1 xl:grid-cols-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20"
             >
-              {shown.map((project) => (
-                <SmartLink
-                  key={project.label}
-                  href={project.href}
-                  onClick={onClose}
-                  className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10 transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
-                >
-                  <div className="bg-brand-navy relative aspect-4/3 overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.label}
-                      fill
-                      sizes="240px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-[#0b1c3a]/70 via-transparent to-transparent" />
-                  </div>
-                  <div className="flex flex-1 items-end justify-between gap-3 p-3.5">
-                    <div className="min-w-0">
-                      <p className="truncate text-[19px] leading-tight text-white transition-colors duration-300 group-hover:text-[#e8bd88]">
-                        {project.label}
-                      </p>
-                      <p className="mt-1 truncate text-[12px] leading-snug text-white/75">
-                        {project.type ?? labelOf(project.category)} | {project.location}
-                      </p>
-                    </div>
-                    <span className="group-hover:bg-brand-gold flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-[transform,background-color] duration-300 group-hover:translate-x-1">
-                      <ArrowIcon />
-                    </span>
-                  </div>
-                </SmartLink>
-              ))}
+        {shown.map((project) => {
+  const soon = project.comingSoon || !project.href;
+
+  const body = (
+    <>
+      <div className="bg-white relative aspect-4/3 overflow-hidden">
+        <Image
+          src={project.image}
+          alt={project.label}
+          fill
+          sizes="240px"
+          className={`object-cover ${
+            soon ? '' : 'transition-transform duration-700 group-hover:scale-110'
+          }`}
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-[#0b1c3a]/70 via-transparent to-transparent" />
+        {soon && (
+          <span className="bg-brand-gold absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] tracking-wide text-white uppercase shadow-md shadow-black/30">
+            Coming soon
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 items-end justify-between gap-3 p-3.5">
+        <div className="min-w-0">
+          <p
+            className={`truncate text-[19px] leading-tight text-white ${
+              soon ? '' : 'transition-colors duration-300 group-hover:text-[#e8bd88]'
+            }`}
+          >
+            {project.label}
+          </p>
+          <p className="mt-1 truncate text-[12px] leading-snug text-white/75">
+            {project.type ?? labelOf(project.category)} | {project.location}
+          </p>
+        </div>
+        {!soon && (
+          <span className="group-hover:bg-brand-gold flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-[transform,background-color] duration-300 group-hover:translate-x-1">
+            <ArrowIcon />
+          </span>
+        )}
+      </div>
+    </>
+  );
+
+  return soon ? (
+    <div
+      key={project.label}
+      aria-label={`${project.label}, coming soon`}
+      className="flex cursor-default flex-col overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10"
+    >
+      {body}
+    </div>
+  ) : (
+    <SmartLink
+      key={project.label}
+      href={project.href}
+      onClick={onClose}
+      className="group hover:ring-brand-gold/60 flex flex-col overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10 transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl hover:shadow-black/30"
+    >
+      {body}
+    </SmartLink>
+  );
+})}
             </div>
           )}
         </div>

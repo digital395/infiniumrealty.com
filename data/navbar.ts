@@ -8,6 +8,7 @@ export type MenuProject = {
   readonly type?: 'Apartments' | 'Villas';
   readonly image: string;
   readonly href?: string;
+  readonly comingSoon?: boolean; // shows the image + badge, not clickable
 };
 
 export type MenuFeatured = {
@@ -263,6 +264,13 @@ export const navbarData = {
         image: '/images/common/navbar/onelife.webp',
         href: 'https://onelifehomes.com/vedapatti/',
       },
+      {
+  label: 'Infinium SIHS',
+  location: 'SIHS Colony, Singanallur',
+  category: 'active-living',
+  image: '/images/common/navbar/sihs.png',
+  comingSoon: true, // no href on purpose
+},
     ] as readonly MenuProject[],
 
     discover: {
