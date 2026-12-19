@@ -82,7 +82,7 @@ export const navbarData = {
             },
             {
               label: 'Onelife – Vedapatti',
-              href: 'https://onelifehomes.com/vedapatti/',
+              href: 'https://onelifehomes.com/',
             },
             {
               label: 'Altitude – Ganapathy',
@@ -261,7 +261,7 @@ export const navbarData = {
         location: 'Vedapatti',
         category: 'activeliving',
         image: '/images/common/navbar/onelife.webp',
-        href: 'https://onelifehomes.com/vedapatti/',
+        href: 'https://onelifehomes.com/',
       },
       {
         label: 'Infinium SIHS',

@@ -10,7 +10,7 @@ const PROJECT = {
   crimsonCrest: '/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
   sky9: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
   onelife: 'https://onelifehomes.com/',
-  onelifeVedapatti: 'https://onelifehomes.com/vedapatti',
+  onelifeVedapatti: 'https://onelifehomes.com/',
   all: '/projects',
   about: '/about-us',
   home: '/',
