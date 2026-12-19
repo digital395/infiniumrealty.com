@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "Where are Infinium's residential projects located?",
     answer:
-      'All our projects are in Coimbatore: Infinium Altitude (2, 3 & 4 BHK apartments, Ganapathy), Infinium Central 16 (4 BHK villas, Ramanathapuram), Infinium Lotus Meadows (2 & 3 BHK apartments and 3 & 4 BHK villas, Saravanampatti), and the upcoming Infinium Harmony (3 BHK apartments and 3 & 4 BHK villas, off Avinashi Road, opposite Reeds World School).',
+      'All our projects are in Coimbatore: Infinium Altitude (2, 3 & 4 BHK apartments, Ganapathy), Infinium Central 16 (4 BHK villas, Ramanathapuram), Infinium Lotus Meadows (2 & 3 BHK apartments and 3 & 4 BHK villas, Saravanampatti), and Infinium Harmony (3 BHK apartments and 3 & 4 BHK villas, off Avinashi Road, opposite Reeds World School).',
   },
   {
     question: 'What amenities are available in Infinium projects?',
