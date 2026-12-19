@@ -15,8 +15,8 @@
   --border: #e5e7eb;
 
   /* Typography */
-  --font-einer: 'Einer Grotesk';
-  --font-top-luxury: 'Top Luxury';
+  --font-einer: 'Einer Grotesk', sans-serif;
+  --font-top-luxury: 'Top Luxury', serif;
 }
 
 @theme inline {
@@ -27,9 +27,8 @@
   --color-text-secondary: var(--text-secondary);
   --color-border: var(--border);
 
-  /* Tailwind font-primary */
   --font-primary: var(--font-einer);
-  --font-top-luxury: 'Top Luxury';
+  --font-top-luxury: var(--font-top-luxury);
 
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
@@ -96,8 +95,11 @@ body {
 
 /* ---------- Glass shine on text ---------- */
 .pj-shine {
-  --pj-base: #ffffff;
-  --pj-glint: #e8bd88;
+  --pj-base: var(--brand-navy);
+  --pj-glint: var(--brand-gold);
+
+  color: var(--pj-base);
+
   background-image: linear-gradient(
     105deg,
     var(--pj-base) 0%,
@@ -106,15 +108,16 @@ body {
     var(--pj-base) 60%,
     var(--pj-base) 100%
   );
+
   background-size: 260% 100%;
   background-position: 130% 0;
   background-repeat: no-repeat;
+
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
+
   animation: pj-shine 5.5s ease-in-out infinite;
-  animation-delay: var(--sd, 0s);
 }
 
 @keyframes pj-shine {
@@ -122,8 +125,18 @@ body {
   55% {
     background-position: 130% 0;
   }
+
   100% {
     background-position: -30% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-shine {
+    animation: none !important;
+    background-position: 130% 0;
+    color: var(--brand-navy);
+    -webkit-text-fill-color: var(--brand-navy);
   }
 }
 

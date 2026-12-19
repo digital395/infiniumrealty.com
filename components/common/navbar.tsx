@@ -171,7 +171,8 @@ function BuildingIcon({ className = 'h-5 w-5' }: { className?: string }) {
 const categoryIcons: Record<ProjectCategoryId, LucideIcon> = {
   residential: Building2,
   commercial: Store,
-  'active-living': Users,
+  activeliving: Users,
+  upcoming: Star,
   all: Layers,
 };
 

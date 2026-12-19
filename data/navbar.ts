@@ -1,5 +1,5 @@
 // data/navbar.ts
-export type ProjectCategoryId = 'residential' | 'commercial' | 'active-living' | 'all';
+export type ProjectCategoryId = 'residential' | 'commercial' | 'activeliving' | 'upcoming' | 'all';
 
 export type MenuProject = {
   readonly label: string;
@@ -196,10 +196,9 @@ export const navbarData = {
       {
         id: 'residential',
         label: 'Residential',
-        // subTypes: ['Apartments', 'Villas']
       },
-      { id: 'active-living', label: 'Active Living' },
-
+      { id: 'activeliving', label: 'Active Living' },
+      { id: 'upcoming', label: 'Upcoming' },
       { id: 'commercial', label: 'Commercial' },
     ] as const satisfies readonly {
       id: ProjectCategoryId;
@@ -260,17 +259,17 @@ export const navbarData = {
       {
         label: 'Onelife',
         location: 'Vedapatti',
-        category: 'active-living',
+        category: 'activeliving',
         image: '/images/common/navbar/onelife.webp',
         href: 'https://onelifehomes.com/vedapatti/',
       },
       {
-  label: 'Infinium SIHS',
-  location: 'SIHS Colony, Singanallur',
-  category: 'active-living',
-  image: '/images/common/navbar/sihs.png',
-  comingSoon: true, // no href on purpose
-},
+        label: 'Infinium SIHS',
+        location: 'SIHS Colony, Singanallur',
+        category: 'upcoming',
+        image: '/images/common/navbar/sihs.png',
+        comingSoon: true, // no href on purpose
+      },
     ] as readonly MenuProject[],
 
     discover: {
