@@ -74,7 +74,7 @@ export const blogListingContent: BlogListItem[] = [
     title: 'What Infinium’s Customers Say: Real Stories Behind the Reviews',
     date: '20th September 2026',
     author: 'Infinium',
-    image: '/images/blogs/sep/sep-2.webp',
+    image: '/images/blogs/sep/sep-2-1.webp',
     url: '/blogs/sep/what-infiniums-customers-say-real-stories',
     description:
       'Explore what homeowner reviews reveal about Infinium’s customer experience, from transparent booking and responsive post-handover support to the sense of community that makes a house feel like home.',

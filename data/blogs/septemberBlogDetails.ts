@@ -173,7 +173,7 @@ export const septemberBlogDetails: BlogDetail[] = [
     title: 'What Infinium’s Customers Say: Real Stories Behind the Reviews',
     date: '20th September 2026',
     author: 'Infinium',
-    heroImage: '/images/blogs/sep/sep-2.webp',
+    heroImage: '/images/blogs/sep/sep-2-1.webp',
     heroAlt: 'What Infinium’s Customers Say: Real Stories Behind the Reviews',
     introduction:
       'Star ratings and short reviews rarely tell the full story of why a homeowner chose a builder and stayed satisfied years after moving in. The real story usually shows up in the details buyers mention when they are not just leaving a rating, but actually explaining their Customer Experience.',
