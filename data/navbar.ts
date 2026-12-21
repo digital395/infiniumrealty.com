@@ -103,7 +103,7 @@ export const navbarData = {
           label: 'Upcoming Projects',
           children: [
             {
-              label: 'Infinium SHIS',
+              label: 'Infinium SIHS',
             },
           ],
         },
