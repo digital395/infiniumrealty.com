@@ -67,7 +67,10 @@ export const navbarData = {
       label: 'Infinihome',
       href: '/infinihome',
     },
-
+      {
+              label: 'Onelife – Vedapatti',
+              href: 'https://onelifehomes.com/',
+            },
     {
       label: 'Projects',
       href: '/projects',
@@ -123,10 +126,7 @@ export const navbarData = {
         },
       ],
     },
-      {
-              label: 'Onelife – Vedapatti',
-              href: 'https://onelifehomes.com/',
-            },
+
     {
       label: 'NRI',
       href: '/nri',
