@@ -1,5 +1,5 @@
 // data/navbar.ts
-export type ProjectCategoryId = 'residential' | 'commercial' | 'activeliving' | 'upcoming' | 'all';
+export type ProjectCategoryId = 'residential' | 'commercial' | 'upcoming' | 'all';
 
 export type MenuProject = {
   readonly label: string;
@@ -67,7 +67,10 @@ export const navbarData = {
       label: 'Infinihome',
       href: '/infinihome',
     },
-
+      {
+              label: 'Onelife',
+              href: 'https://onelifehomes.com/',
+            },
     {
       label: 'Projects',
       href: '/projects',
@@ -80,10 +83,10 @@ export const navbarData = {
               label: 'Harmony - Avinashi Road',
               href: '/projects/infinium-harmony',
             },
-            {
-              label: 'Onelife – Vedapatti',
-              href: 'https://onelifehomes.com/',
-            },
+            // {
+            //   label: 'Onelife – Vedapatti',
+            //   href: 'https://onelifehomes.com/',
+            // },
             {
               label: 'Altitude – Ganapathy',
               href: '/projects/infinium-altitude-apartments',
@@ -123,6 +126,7 @@ export const navbarData = {
         },
       ],
     },
+
     {
       label: 'NRI',
       href: '/nri',
@@ -197,7 +201,7 @@ export const navbarData = {
         id: 'residential',
         label: 'Residential',
       },
-      { id: 'activeliving', label: 'Active Living' },
+      // { id: 'activeliving', label: 'Active Living' },
       { id: 'upcoming', label: 'Upcoming' },
       { id: 'commercial', label: 'Commercial' },
     ] as const satisfies readonly {
@@ -256,13 +260,13 @@ export const navbarData = {
         image: '/images/common/navbar/sky9.webp',
         href: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
       },
-      {
-        label: 'Onelife',
-        location: 'Vedapatti',
-        category: 'activeliving',
-        image: '/images/common/navbar/onelife.webp',
-        href: 'https://onelifehomes.com/',
-      },
+      // {
+      //   label: 'Onelife',
+      //   location: 'Vedapatti',
+      //   category: 'activeliving',
+      //   image: '/images/common/navbar/onelife.webp',
+      //   href: 'https://onelifehomes.com/',
+      // },
       {
         label: 'Infinium SIHS',
         location: 'SIHS Colony, Singanallur',
