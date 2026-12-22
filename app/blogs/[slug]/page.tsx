@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -25,9 +26,7 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
@@ -35,46 +34,49 @@ export async function generateMetadata({
     return {};
   }
 
-  const url = `${SITE_URL}/blogs/${post.slug}`;
-
   return {
     title: post.seo.title,
     description: post.seo.description,
-
+    alternates: {
+      canonical: `${SITE_URL}/blogs/${post.slug}`,
+    },
   };
 }
 
-export default async function BlogArticlePage({ params }: Props) {
-  const { slug } = await params;
+export default function BlogArticlePage({ params }: Props) {
+  return (
+    <main className="overflow-x-hidden">
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <BlogArticle params={params} />
+      </Suspense>
 
+      <ContactSection data={InfiniHomeData.contact} />
+    </main>
+  );
+}
+
+async function BlogArticle({ params }: Props) {
+  const { slug } = await params;
   const post = getPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  const { contact } = InfiniHomeData;
-
   const hero = {
-    title: 'Blog',
+    title: 'Blogs',
     backgroundImage: '/images/common/hero.jpg',
     mobileBackgroundImage: '/images/common/hero.jpg',
     homeLabel: 'Home',
     homeHref: '/',
     breadcrumbs: [
-      {
-        label: 'Blogs',
-        href: '/blogs',
-      },
-      {
-        label: post.title,
-        href: `/blogs/${post.slug}`,
-      },
+      { label: 'Blogs', href: '/blogs' },
+      { label: post.title, href: `/blogs/${post.slug}` },
     ],
   };
 
   return (
-    <main className="overflow-x-hidden">
+    <>
       <Hero {...hero} />
 
       <ArticleBody post={post} />
@@ -84,8 +86,6 @@ export default async function BlogArticlePage({ params }: Props) {
         heading="More from our blog"
         posts={getRelatedPosts(post.slug)}
       />
-
-      <ContactSection data={contact} />
-    </main>
+    </>
   );
 }
