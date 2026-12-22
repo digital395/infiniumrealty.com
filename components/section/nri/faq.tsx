@@ -1,206 +1,125 @@
 'use client';
 
-import { useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import { useId, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+import Eyebrow from '@/utils/Eyebrow';
+import GlassText from '@/utils/GlassText';
+import { reveal } from '@/utils/reveal';
+import type { NriFaqData, NriFaqItem } from '@/types/nri';
 
-/* ------------------------------------------------------------------ */
-/* Glass text                                                          */
-/* ------------------------------------------------------------------ */
-
-const clip: CSSProperties = {
-  WebkitBackgroundClip: 'text',
-  backgroundClip: 'text',
-  WebkitTextFillColor: 'transparent',
-};
-
-function GlassText({
-  children,
-  duration = 6,
-  animateShine = true,
-}: {
-  children: ReactNode;
-  duration?: number;
-  animateShine?: boolean;
-}) {
-  const reduceMotion = useReducedMotion();
-  const shine = animateShine && !reduceMotion;
-
-  return (
-    <span className="relative isolate inline-block">
-      <span
-        className="relative inline-block pb-[0.1em]"
-        style={{
-          ...clip,
-          backgroundColor: '#292566',
-          backgroundImage: 'linear-gradient(180deg, #3b3585 0%, #292566 45%, #1a1744 100%)',
-          filter:
-            'drop-shadow(0 1px 0 rgba(255,255,255,0.35)) drop-shadow(0 10px 20px rgba(41,37,102,0.22))',
-        }}
-      >
-        {children}
-      </span>
-
-      {shine && (
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 inline-block pb-[0.1em]"
-          style={{
-            ...clip,
-            backgroundImage:
-              'linear-gradient(105deg, transparent 0%, transparent 38%, rgba(187,135,83,0.15) 43%, rgba(187,135,83,0.9) 48%, rgba(255,226,170,1) 50%, rgba(187,135,83,0.8) 52%, rgba(187,135,83,0.15) 57%, transparent 62%, transparent 100%)',
-            backgroundSize: '280% 100%',
-            backgroundRepeat: 'no-repeat',
-          }}
-          initial={{ backgroundPosition: '120% 50%' }}
-          animate={{ backgroundPosition: ['120% 50%', '-120% 50%'] }}
-          transition={{ duration, repeat: Infinity, ease: 'linear' }}
-        >
-          {children}
-        </motion.span>
-      )}
-    </span>
-  );
+interface FaqItemProps {
+  faq: NriFaqItem;
+  index: number;
+  baseId: string;
+  isOpen: boolean;
+  reduced: boolean;
+  onToggle: (index: number) => void;
 }
 
-function Eyebrow({ children, light = true }: { children: ReactNode; light?: boolean }) {
+function FaqItem({ faq, index, baseId, isOpen, reduced, onToggle }: FaqItemProps) {
+  const buttonId = `${baseId}-button-${index}`;
+  const panelId = `${baseId}-panel-${index}`;
+
   return (
-    <div className="mb-3 flex items-center gap-3">
-      <span className={`h-px w-4 ${light ? 'bg-white/40' : 'bg-[#292566]/40'}`} />
+    <motion.div
+      {...reveal(reduced, { y: 16, duration: 0.6, delay: index * 0.06 })}
+      className="group relative border-b border-[#292566]/40"
+    >
+      {/* Gold line draws in under the open question */}
       <span
-        className={`text-[11px] font-medium tracking-[0.16em] uppercase sm:text-[12px] ${
-          light ? 'text-white/60' : 'text-[#292566]/60'
+        aria-hidden
+        className={`bg-brand-gold absolute -bottom-px left-0 h-px w-full origin-left transition-transform duration-500 ease-out ${
+          isOpen ? 'scale-x-100' : 'scale-x-0'
+        }`}
+      />
+
+      <button
+        id={buttonId}
+        type="button"
+        onClick={() => onToggle(index)}
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        className="flex w-full cursor-pointer items-center justify-between gap-5 py-4 text-left lg:py-4.5"
+      >
+        <span
+          className={`font-primary text-[19px] leading-[1.35] font-normal transition-transform duration-300 ease-out group-hover:translate-x-1 sm:text-[20px] lg:text-[22px] 2xl:text-[24px] ${
+            isOpen ? 'translate-x-1' : ''
+          }`}
+        >
+          {faq.question}
+        </span>
+        <span
+          aria-hidden
+          className={`flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ease-out ${
+            isOpen ? 'text-brand-gold rotate-45' : 'rotate-0'
+          }`}
+        >
+          <Plus size={22} strokeWidth={1.3} />
+        </span>
+      </button>
+
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        className={`grid transition-all duration-300 ease-in-out ${
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         }`}
       >
-        {children}
-      </span>
-    </div>
+        <div className="overflow-hidden">
+          <p className="max-w-2xl pr-10 pb-5 text-[15px] leading-[1.7] text-[#292566]/80 sm:text-[16px] lg:text-[17px] 2xl:max-w-3xl 2xl:text-[18px]">
+            {faq.answer}
+          </p>
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
-const faqs = [
-  {
-    question: 'Can NRIs buy property in Coimbatore?',
-    answer:
-      'Yes. NRIs can generally buy residential apartments and villas in India. Our team will explain the process for the project you choose, and we recommend confirming the latest regulations with your legal or financial advisor.',
-  },
-  {
-    question: 'Can I buy a home without travelling to India?',
-    answer:
-      'Many NRIs complete the process with support from our team and, where required, a power of attorney for a trusted representative. Speak to us and we will outline the options for your situation.',
-  },
-  {
-    question: 'Which documents do I need to book?',
-    answer:
-      'Typically a valid passport with visa or OCI/PIO card, PAN, overseas address proof, photographs and bank details. Our team will share the exact checklist when you enquire.',
-  },
-  {
-    question: 'How can I make payments from abroad?',
-    answer:
-      'Payments are typically made through banking channels such as NRE / NRO accounts or inward remittance. Our team will share the payment schedule and details for your chosen project.',
-  },
-  {
-    question: 'Is there a home suitable for my parents in Coimbatore?',
-    answer:
-      'Yes. Infinium Onelife is our active retirement community, designed for comfortable, community-oriented living for seniors. Ask our team for details.',
-  },
-  {
-    question: 'How do I stay updated on construction progress?',
-    answer:
-      'We believe in open, transparent communication with our customers. Our team will keep you informed on project progress, and you can reach us anytime by phone, email or WhatsApp.',
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Section                                                             */
-/* ------------------------------------------------------------------ */
-
-function NriFaq() {
+function NriFaq({ data }: { data: NriFaqData }) {
+  const { eyebrow, headingLines, disclaimer, items } = data;
+  const reduced = useReducedMotion() ?? false;
+  const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const handleToggle = (index: number) =>
+    setOpenIndex((current) => (current === index ? null : index));
 
   return (
     <section className="bg-white text-[#292566]">
-      <div className="mx-auto grid max-w-360 grid-cols-1 gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-14.5 lg:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: EASE }}
-        >
-          <Eyebrow light={false}>NRI FAQs</Eyebrow>
-          <h2 className="font-primary text-[34px] leading-[1.1] font-normal tracking-[-0.02em] sm:text-[42px] lg:text-[48px]">
-            <GlassText duration={7}>Questions NRIs</GlassText>
-            <br />
-            <GlassText duration={7}>Often Ask</GlassText>
+      <div className="mx-auto grid max-w-360 grid-cols-1 gap-6 px-5 py-10 sm:px-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-14.5 lg:py-16">
+        <motion.div {...reveal(reduced, { y: 20, duration: 0.7 })}>
+          <Eyebrow>{eyebrow}</Eyebrow>
+
+          <h2 className="font-primary text-[clamp(22px,6.6vw,42px)] leading-[1.15] font-normal tracking-[-0.02em] lg:text-[clamp(30px,3.3vw,50px)]">
+            <GlassText duration={7}>
+              {headingLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </GlassText>
           </h2>
-          <p className="mt-6 max-w-105 text-[12px] leading-[1.8] font-medium tracking-[0.075em] text-[#292566]/65 uppercase">
-            General guidance only. Please consult your legal or financial advisor for the latest
-            regulations and tax implications.
+
+          <p className="mt-4 max-w-md text-[13px] leading-[1.7] font-medium tracking-[0.06em] text-[#292566]/80 uppercase sm:text-[14px] 2xl:max-w-lg 2xl:text-[15px]">
+            {disclaimer}
           </p>
         </motion.div>
 
         <div>
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <motion.div
-                key={faq.question}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.6, delay: index * 0.06, ease: EASE }}
-                className="group relative border-b border-[#292566]/40"
-              >
-                {/* Gold line draws in under the open question */}
-                <span
-                  aria-hidden
-                  className={`bg-brand-gold absolute -bottom-px left-0 h-px w-full origin-left transition-transform duration-500 ease-out ${
-                    isOpen ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${index}`}
-                  className="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
-                >
-                  <span
-                    className={`font-primary text-[17px] leading-[1.4] font-normal transition-transform duration-300 ease-out group-hover:translate-x-1 sm:text-[18px] lg:text-[19px] ${
-                      isOpen ? 'translate-x-1' : ''
-                    }`}
-                  >
-                    {faq.question}
-                  </span>
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center transition-all duration-300 ease-out ${
-                      isOpen ? 'text-brand-gold rotate-45' : 'rotate-0'
-                    }`}
-                  >
-                    <Plus size={17} strokeWidth={1.2} />
-                  </span>
-                </button>
-
-                <div
-                  id={`faq-panel-${index}`}
-                  role="region"
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="max-w-150 pr-10 pb-6 text-[13px] leading-[1.8] text-[#292566]/70 sm:text-[14px]">
-                      {faq.answer}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          {items.map((faq, index) => (
+            <FaqItem
+              key={faq.question}
+              faq={faq}
+              index={index}
+              baseId={baseId}
+              isOpen={openIndex === index}
+              reduced={reduced}
+              onToggle={handleToggle}
+            />
+          ))}
         </div>
       </div>
     </section>

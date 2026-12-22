@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin } from 'lucide-react';
-import { isLeadValid } from '@/utils/LeadVerification';
+import { isLeadValid } from '@/lib/LeadVerification';
 
 export type ProjectItem = {
   id: number;

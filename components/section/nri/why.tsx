@@ -1,244 +1,222 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Clock, Eye, Gem, Heart, ShieldCheck, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Clock, Eye, Gem, Heart, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
 
-const reasons = [
-  {
-    icon: Eye,
-    title: 'Transparent Engagement',
-    text: 'Open communication with every customer, partner and investor, so you always know where your investment stands, even from another time zone.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Uncompromised Quality',
-    text: 'From the foundation to the finishing touches, we hold the highest standards of craftsmanship, so you can trust what you cannot inspect every week.',
-  },
-  {
-    icon: Clock,
-    title: 'Timely Project Delivery',
-    text: 'We are committed to delivering on time, surpassing industry standards, for a hassle-free experience whether you live here or abroad.',
-  },
-  {
-    icon: Heart,
-    title: 'Customer-Centric Approach',
-    text: 'Your needs sit at the heart of everything we do. Our team is here to guide you at every step of the journey.',
-  },
-  {
-    icon: Gem,
-    title: 'Exquisite Design Excellence',
-    text: 'Best-in-class space planning with natural light, ventilation, lush greenery and open spaces.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Enriched Lifestyles',
-    text: 'Lifestyle amenities and features that make your home an extension of the way you live, and great value for money.',
-  },
-];
+import Eyebrow from '@/utils/Eyebrow';
+import GlassText from '@/utils/GlassText';
+import { EASE, reveal } from '@/utils/reveal';
+import type { NriReason, NriWhyData, NriWhyIcon } from '@/types/nri';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-/* ------------------------------------------------------------------ */
-/* Glass text                                                          */
-/* ------------------------------------------------------------------ */
-
-const clip: CSSProperties = {
-  WebkitBackgroundClip: 'text',
-  backgroundClip: 'text',
-  WebkitTextFillColor: 'transparent',
+const ICONS: Record<NriWhyIcon, LucideIcon> = {
+  eye: Eye,
+  shield: ShieldCheck,
+  clock: Clock,
+  heart: Heart,
+  gem: Gem,
+  sparkles: Sparkles,
 };
 
-function GlassText({
-  children,
-  duration = 6,
-  delay = 0,
-  animateShine = true,
-}: {
-  children: ReactNode;
-  duration?: number;
-  delay?: number;
-  animateShine?: boolean;
-}) {
-  const reduceMotion = useReducedMotion();
-  const shine = animateShine && !reduceMotion;
+/** Thin horizontal band in the middle of the viewport that decides the "active" stop. */
+const ACTIVE_BAND = { margin: '-40% 0px -40% 0px' } as const;
+
+const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
+
+interface JourneyStopProps {
+  reason: NriReason;
+  index: number;
+  isLast: boolean;
+  activeIndex: number;
+  reduced: boolean;
+  onActivate: (index: number) => void;
+}
+
+function JourneyStop({
+  reason,
+  index,
+  isLast,
+  activeIndex,
+  reduced,
+  onActivate,
+}: JourneyStopProps) {
+  const Icon = ICONS[reason.icon];
+  const isActive = index === activeIndex;
+  const isPassed = index < activeIndex;
+
+  const nodeStyle = isActive
+    ? 'scale-110 border-[#bb8753] bg-[#bb8753] text-white ring-4 ring-[#bb8753]/25'
+    : isPassed
+      ? 'border-[#292566] bg-[#292566] text-white'
+      : 'border-[#0B1F3A]/20 bg-white text-[#bb8753]';
 
   return (
-    <span className="relative isolate inline-block">
+    <motion.li
+      {...reveal(reduced, { y: 24, duration: 0.6 })}
+      className="relative pl-18 sm:pl-20"
+    >
+      {/* Marks this stop as active when it crosses the middle of the screen */}
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        viewport={ACTIVE_BAND}
+        onViewportEnter={() => onActivate(index)}
+      />
+
+      {/* Connector to the next stop: grey track + gold fill */}
+      {!isLast && (
+        <span
+          aria-hidden
+          className="absolute top-11 -bottom-16 left-6 w-px -translate-x-1/2 bg-[#0B1F3A]/10"
+        >
+          <span
+            className={`absolute inset-0 origin-top bg-[#bb8753] transition-transform duration-700 ease-out ${
+              isPassed ? 'scale-y-100' : 'scale-y-0'
+            }`}
+          />
+        </span>
+      )}
+
+      {/* Node */}
       <span
-        className="relative inline-block pb-[0.1em]"
-        style={{
-          ...clip,
-          backgroundColor: '#0B1F3A',
-          backgroundImage: 'linear-gradient(180deg, #16325a 0%, #0B1F3A 45%, #07152a 100%)',
-          filter:
-            'drop-shadow(0 1px 0 rgba(255,255,255,0.35)) drop-shadow(0 10px 20px rgba(11,31,58,0.22))',
-        }}
+        aria-hidden
+        className={`absolute top-5 left-0 z-10 flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-500 ${nodeStyle}`}
       >
-        {children}
+        <Icon size={22} strokeWidth={1.5} />
       </span>
 
-      {shine && (
-        <motion.span
+      {/* Card */}
+      <div
+        className={`relative overflow-hidden rounded-sm border bg-white p-5 transition-all duration-500 sm:p-6 2xl:p-7 ${
+          isActive
+            ? 'border-[#bb8753]/60 shadow-[0_24px_44px_-24px_rgba(11,31,58,0.35)]'
+            : 'border-[#0B1F3A]/10'
+        }`}
+      >
+        {/* <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 inline-block pb-[0.1em]"
-          style={{
-            ...clip,
-            backgroundImage:
-              'linear-gradient(105deg, transparent 0%, transparent 38%, rgba(187,135,83,0.15) 43%, rgba(187,135,83,0.9) 48%, rgba(255,226,170,1) 50%, rgba(187,135,83,0.8) 52%, rgba(187,135,83,0.15) 57%, transparent 62%, transparent 100%)',
-            backgroundSize: '280% 100%',
-            backgroundRepeat: 'no-repeat',
-          }}
-          initial={{ backgroundPosition: '120% 50%' }}
-          animate={{ backgroundPosition: ['120% 50%', '-120% 50%'] }}
-          transition={{ duration, delay, repeat: Infinity, ease: 'linear' }}
-        >
-          {children}
-        </motion.span>
-      )}
-    </span>
+          className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(187,135,83,0.18),transparent_60%)] transition-opacity duration-500 ${
+            isActive ? 'opacity-100' : 'opacity-0'
+          }`}
+        /> */}
+
+        <div className="relative flex items-start justify-between gap-4">
+          <h3 className="font-primary text-[clamp(21px,2.2vw,30px)] leading-[1.15] tracking-tight">
+            {reason.title}
+          </h3>
+          <span
+            aria-hidden
+            className="font-primary text-[36px] leading-none text-[#0B1F3A]/15 sm:text-[44px]"
+          >
+            {formatIndex(index)}
+          </span>
+        </div>
+
+        <p className="relative mt-3 text-[15px] leading-[1.7] text-[#29344b] sm:text-[16px] 2xl:text-[18px]">
+          {reason.text}
+        </p>
+      </div>
+    </motion.li>
   );
 }
 
-function Eyebrow({ children }: { children: ReactNode }) {
+interface ProgressPanelProps {
+  activeIndex: number;
+  total: number;
+  title: string;
+  reduced: boolean;
+}
+
+/** Live counter shown beside the journey on desktop. */
+function ProgressPanel({ activeIndex, total, title, reduced }: ProgressPanelProps) {
   return (
-    <div className="mb-6 flex items-center gap-4">
-      <span className="bg-brand-gold h-px w-10" />
-      <span className="text-brand-navy/55 text-[10px] font-medium tracking-[0.28em] uppercase sm:text-[11px]">
-        {children}
-      </span>
+    <div className="mt-8 hidden lg:block" aria-hidden>
+      <div className="flex items-end gap-3">
+        <div className="font-primary relative h-[0.9em] w-[1.35em] overflow-hidden text-[clamp(88px,9vw,150px)] leading-[0.9] text-[#292566]">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={activeIndex}
+              className="absolute inset-0"
+              initial={reduced ? false : { y: '100%' }}
+              animate={{ y: 0 }}
+              exit={reduced ? undefined : { y: '-100%' }}
+              transition={{ duration: 0.5, ease: EASE }}
+            >
+              {formatIndex(activeIndex)}
+            </motion.span>
+          </AnimatePresence>
+        </div>
+        <span className="font-primary mb-3 text-[22px] text-[#bb8753] 2xl:text-[26px]">
+          / {formatIndex(total - 1)}
+        </span>
+      </div>
+
+      <div className="mt-5 h-px w-full max-w-sm bg-[#0B1F3A]/15">
+        <motion.div
+          className="h-full origin-left bg-[#bb8753]"
+          animate={{ scaleX: (activeIndex + 1) / total }}
+          transition={{ duration: reduced ? 0 : 0.6, ease: EASE }}
+        />
+      </div>
+
+      <p className="mt-4 max-w-sm text-[16px] text-[#29344b] 2xl:text-[18px]">{title}</p>
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Section — editorial index                                           */
-/* ------------------------------------------------------------------ */
-
-function WhyInfinium() {
-  const listRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState<number | null>(null);
-
-  // Soft gold light that follows the cursor across the list
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = listRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--x', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--y', `${e.clientY - rect.top}px`);
-  };
+function WhyInfinium({ data }: { data: NriWhyData }) {
+  const { eyebrow, headingLines, reasons } = data;
+  const reduced = useReducedMotion() ?? false;
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="text-brand-navy relative">
-      <div className="mx-auto max-w-360 px-6 py-20 sm:px-10 sm:py-24 lg:px-14.5 lg:py-32">
-        {/* Heading */}
+    // overflow-x-clip (not overflow-hidden) so the sticky panel keeps working
+    <section className="text-brand-navy relative overflow-x-clip">
+      {/* <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_0%_0%,rgba(187,135,83,0.14),transparent_70%),radial-gradient(ellipse_50%_40%_at_100%_100%,rgba(41,37,102,0.08),transparent_70%)]"
+      /> */}
+
+      <div className="relative mx-auto grid max-w-360 grid-cols-1 gap-8 px-5 py-10 sm:px-8 sm:py-12 md:px-10 lg:grid-cols-12 lg:gap-14 lg:px-14.5 lg:py-16">
+        {/* Left: pinned heading + live counter */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
+          {...reveal(reduced, { y: 18, duration: 0.7 })}
+          className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
         >
-          <div>
-            <Eyebrow>The Infinium Promise</Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
 
-            <h2 className="font-primary text-[40px] leading-[1.05] font-normal tracking-[-0.03em] sm:text-[54px] lg:text-[72px]">
-              <span className="block">
-                <GlassText duration={7}>Why NRIs Trust the</GlassText>
-              </span>
-              <span className="block">
-                <GlassText duration={7} delay={0.6}>
-                  House of Infinium
-                </GlassText>
-              </span>
-            </h2>
-          </div>
+          <h2 className="font-primary text-[clamp(22px,6.6vw,42px)] leading-[1.15] font-normal tracking-[-0.02em] lg:text-[clamp(28px,2.8vw,48px)]">
+            <GlassText duration={7}>
+              {headingLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </GlassText>
+          </h2>
 
-          <p className="text-brand-navy/60 max-w-95 text-[13px] leading-[1.9] sm:text-[14px] lg:mb-3">
-            A promise built on transparency, quality and thoughtful experiences — from the first
-            conversation to life beyond possession.
-          </p>
+          <ProgressPanel
+            activeIndex={activeIndex}
+            total={reasons.length}
+            title={reasons[activeIndex].title}
+            reduced={reduced}
+          />
         </motion.div>
 
-        {/* List */}
-        <div
-          ref={listRef}
-          onMouseMove={handleMove}
-          onMouseLeave={() => setHovered(null)}
-          className="relative mt-16 sm:mt-20 lg:mt-24"
-        >
-          {/* Cursor-following light */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 hidden transition-opacity duration-500 lg:block"
-            style={{
-              opacity: hovered === null ? 0 : 1,
-              background:
-                'radial-gradient(520px circle at var(--x, 50%) var(--y, 50%), rgba(187,135,83,0.12), transparent 65%)',
-            }}
-          />
-
-          {reasons.map(({ icon: Icon, title, text }, i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.8, delay: 0.05, ease: EASE }}
-              onMouseEnter={() => setHovered(i)}
-              className="relative"
-            >
-              {/* Top hairline — draws in on entrance */}
-              <motion.span
-                aria-hidden
-                className="bg-brand-navy/15 absolute top-0 left-0 h-px w-full origin-left"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: EASE }}
-              />
-
-              {/* Gold hairline — sweeps across on hover */}
-              <span
-                aria-hidden
-                className={`bg-brand-gold absolute top-0 left-0 h-px w-full origin-left transition-transform duration-700 ease-out ${
-                  hovered === i ? 'scale-x-100' : 'scale-x-0'
-                }`}
-              />
-
-              <div
-                className="grid grid-cols-1 gap-x-8 gap-y-5 py-9 transition-opacity duration-500 sm:py-11 lg:grid-cols-12 lg:items-center lg:py-12"
-                style={{
-                  opacity: hovered === null || hovered === i ? 1 : 0.38,
-                }}
-              >
-                <Icon
-                  size={30}
-                  strokeWidth={1}
-                  className={`transition-all duration-500 lg:col-span-1 ${
-                    hovered === i ? 'text-brand-gold translate-x-1' : 'text-brand-gold/80'
-                  }`}
-                />
-
-                <h3
-                  className={`font-primary text-[26px] leading-[1.15] font-normal tracking-[-0.02em] transition-transform duration-700 ease-out sm:text-[32px] lg:col-span-6 lg:text-[40px] ${
-                    hovered === i ? 'lg:translate-x-3' : ''
-                  }`}
-                >
-                  {title}
-                </h3>
-
-                <p className="text-brand-navy/60 max-w-md text-[13px] leading-[1.9] sm:text-[14px] lg:col-span-4 lg:col-start-9">
-                  {text}
-                </p>
-              </div>
-            </motion.div>
+        {/* Right: the journey */}
+        <ol className="flex flex-col gap-5 lg:col-span-7">
+          {reasons.map((reason, index) => (
+            <JourneyStop
+              key={reason.title}
+              reason={reason}
+              index={index}
+              isLast={index === reasons.length - 1}
+              activeIndex={activeIndex}
+              reduced={reduced}
+              onActivate={setActiveIndex}
+            />
           ))}
-
-          {/* Closing hairline */}
-          <span aria-hidden className="bg-brand-navy/15 block h-px w-full" />
-        </div>
+        </ol>
       </div>
     </section>
   );

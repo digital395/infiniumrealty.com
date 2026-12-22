@@ -10,7 +10,7 @@ import {
   type Variants,
 } from 'framer-motion';
 import { ArrowRight, CheckCircle2, ChevronDown, Check } from 'lucide-react';
-import { saveLeadVerification } from '@/utils/LeadVerification';
+import { saveLeadVerification } from '@/lib/LeadVerification';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 

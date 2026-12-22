@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { isLeadValid } from '@/utils/LeadVerification';
+import { isLeadValid } from '@/lib/LeadVerification';
 
 const loadPopup = () => import('@/components/common/popup');
 const EnquiryModal = dynamic(loadPopup, { ssr: false });
