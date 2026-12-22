@@ -1,4 +1,4 @@
-import PlaceholderImage from '@/components/commons/PlaceholderImage';
+import Image from 'next/image';
 import { blogCategories, type BlogPost } from '@/data/blogs/types';
 
 export default function ArticleBody({ post }: { post: BlogPost }) {
@@ -20,14 +20,20 @@ export default function ArticleBody({ post }: { post: BlogPost }) {
           </h1>
         </header>
 
-        <div className="relative mt-8 aspect-99/50 w-full overflow-hidden bg-neutral-300">
-          <PlaceholderImage
-            src={post.heroImage.src}
-            alt={post.heroImage.alt}
-            label="Hero image"
-            priority
-            sizes="(min-width:1024px) 896px, 100vw"
-          />
+        <div className="mt-8 w-full overflow-hidden bg-neutral-100">
+          {post.heroImage.src ? (
+            <Image
+              src={post.heroImage.src}
+              alt={post.heroImage.alt}
+              width={1600}
+              height={900}
+              sizes="(min-width:1024px) 896px, 100vw"
+              className="h-auto w-full"
+              priority
+            />
+          ) : (
+            <div className="aspect-99/50 w-full bg-neutral-300" />
+          )}
         </div>
 
         <div className="mx-auto mt-10 max-w-3xl">

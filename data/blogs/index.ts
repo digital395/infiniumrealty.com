@@ -4,7 +4,10 @@ import { augustBlogs } from './augustBlogDetails';
 import { julyBlogDetails } from './julyBlogDetails';
 import { octoberBlogDetails } from './octoberBlogDetails';
 import { septemberBlogDetails } from './septemberBlogDetails';
+import { juneBlogDetails } from './juneBlogDetails';
+import {mayBlogDetails} from './mayBlogDetails';
 import { blogCategories, type BlogCardData, type BlogCategory, type BlogPost } from './types';
+import { oldBlogDetails } from './oldBlogDetails';
 
 export { blogCategories };
 export type { BlogCardData, BlogCategory, BlogPost };
@@ -92,7 +95,9 @@ addDetails(augustBlogs);
 addDetails(julyBlogDetails, true); // July's seo blocks carry titles from other articles, so they are ignored
 addDetails(octoberBlogDetails);
 addDetails(septemberBlogDetails);
-
+addDetails(juneBlogDetails);
+addDetails(mayBlogDetails);
+addDetails(oldBlogDetails);
 const MONTHS = [
   'january',
   'february',

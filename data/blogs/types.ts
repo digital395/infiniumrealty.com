@@ -28,3 +28,19 @@ export type BlogPost = BlogCardData & {
   hasFullContent: boolean;
   seo: { title: string; description: string };
 };
+
+export type RawDetail = {
+  slug: string;
+  heroImage: string;
+  heroAlt: string;
+  sections: { heading?: string; paragraphs: string[] }[];
+  introduction?: string;
+  intro?: string[];
+  seo?: {
+    title: string;
+    description: string;
+    ogImage: string;
+  };
+  ogTitle?: string;
+  ogDescription?: string;
+};
