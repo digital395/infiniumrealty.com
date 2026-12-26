@@ -17,7 +17,7 @@ export default function NriPage() {
   const { hero, intro, why, contact, faq } = nriData;
 
   return (
-    <main className="pt-15">
+    <main >
       <Hero {...hero} />
       <NriIntro data={intro} />
       <NriWhy data={why} />

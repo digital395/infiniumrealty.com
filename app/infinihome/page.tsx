@@ -16,7 +16,7 @@ export default function AboutUs() {
   const { hero, contact, about } = InfiniHomeData;
 
   return (
-    <main className="pt-15">
+    <main >
       <Hero {...hero} />
       {/* <PageHero data={InfiniHomeData.hero} /> */}
       <About data={about} />

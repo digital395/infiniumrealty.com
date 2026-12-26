@@ -14,7 +14,7 @@ export default function ProjectsPage() {
   const { hero, projects, contact } = projectOverviewData;
 
   return (
-    <main className="pt-15">
+    <main >
       <Hero {...hero} />
       {/* <PageHero data={projectOverviewData.hero} /> */}
       <ProjectCollection data={projects} />

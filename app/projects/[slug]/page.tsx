@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   } = project;
 
   return (
-    <div className="pt-15">
+    <div >
       {hero && <Hero project={project} />}
       {overview && <Overview {...overview} />}
       {configurations && <Configurations {...configurations} />}

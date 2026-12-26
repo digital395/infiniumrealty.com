@@ -15,7 +15,7 @@ export default function AboutUs() {
   const { hero, contact } = AboutData;
 
   return (
-    <main className="pt-15">
+    <main >
       <Hero {...hero} />
 
       <OurStory />
