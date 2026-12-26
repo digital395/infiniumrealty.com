@@ -663,7 +663,7 @@ export const projects: Project[] = [
             'Water Treatment Plant',
             'Sewage Treatment Plant',
             'CCTV Surveillance',
-            '24 X 7 Security',
+            '24×7 Security',
             'Intercom Provision',
             'App Based Entry/Exit Controls',
             'Power Backup For Common Areas',
@@ -1042,10 +1042,10 @@ export const projects: Project[] = [
       sketch: '/images/project/altitude/configuration/building-lines.svg',
       imageAlt: 'Infinium Altitude residences',
       homes: [
-        { type: '2 BHK · Executive', area: '1,377 sq.ft.', price: 'Rs.1.07 Crs Onwards*' },
-        { type: '3 BHK · Executive', area: '2,137 sq.ft.', price: 'Rs.1.5 Cr Onwards*' },
-        { type: '3.5 BHK · Signature', area: '2,537 sq.ft.', price: 'Rs.2.02 Crs Onwards*' },
-        { type: '4 BHK · Signature', area: '3,332 sq.ft.', price: 'Rs.2.83 Cr Onwards*' },
+        { type: '2 BHK · Executive', area: '1,377 sq.ft.', price: ' ₹1.07 Cr onwards*' },
+        { type: '3 BHK · Executive', area: '2,137 sq.ft.', price: '₹1.5 Cr onwards*' },
+        { type: '3.5 BHK · Signature', area: '2,537 sq.ft.', price: '₹2.02 Crs onwards*' },
+        { type: '4 BHK · Signature', area: '3,332 sq.ft.', price: '₹2.83 Cr onwards*' },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
       brochureUrl: '/brochure/altitude.pdf',
@@ -1120,7 +1120,7 @@ export const projects: Project[] = [
             'Water Softening Plant',
             'Sewage Treatment Plant',
             'CCTV Surveillance',
-            '24 x 7 Security',
+            '24×7 Security',
             'Intercom Provision',
             'Outdoor Landscape',
             'Well-defined Driveway',
@@ -1470,9 +1470,9 @@ export const projects: Project[] = [
       sketch: '/images/project/lotusmeadows/configuration/building-lines.svg',
       imageAlt: 'Infinium Lotus Meadows villas and apartments',
       homes: [
-        { type: '3 BHK · Villa', area: '2,247 sq.ft.', price: 'Rs.2.59 Crs Onwards*' },
-        { type: '4 BHK · Villa', area: '3,363 sq.ft.', price: 'Rs.2.75 Crs Onwards*' },
-        { type: '2 BHK · Apartment', area: '1,380 sq.ft.', price: 'Rs.99 Lacs Onwards*' },
+        { type: '3 BHK · Villa', area: '2,247 sq.ft.', price: '₹2.59 Crs onwards*' },
+        { type: '4 BHK · Villa', area: '3,363 sq.ft.', price: '₹2.75 Crs onwards*' },
+        { type: '2 BHK · Apartment', area: '1,380 sq.ft.', price: '₹99 Lacs onwards*' },
         { type: '3 BHK · Apartment', area: '2,431 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
@@ -1729,7 +1729,7 @@ export const projects: Project[] = [
                 r('Drinking Water', 'Water treatment plant provided'),
                 r('Sewage Treatment', 'Sewage Treatment Plant with ultra filters'),
                 r('Safety & Security', [
-                  '24x7 surveillance with CCTV in all common areas',
+                  '24×7 surveillance with CCTV in all common areas',
                   'Automated secure boom barriers with tag/App-based controls',
                   'Secure site compound with gate',
                 ]),
@@ -1827,14 +1827,14 @@ export const projects: Project[] = [
             'Water softening plant',
             'Sewage treatment plant',
             'CCTV surveillance',
-            '24x7 security',
+            '24×7 security',
             'Intercom',
             'Outdoor landscape',
             'Well defined driveway',
             'App based entry/exit controls',
             'Featured Lighting for Elevation',
             'Power Backup for common areas',
-            'Visitors Parking',
+            'Visitors’ Parking',
           ],
         },
       ],
@@ -2436,7 +2436,7 @@ export const projects: Project[] = [
           type: '4 BHK · Villa',
           landArea: '7.4 to 9.4 cents',
           area: '3,600 to 4,300 sq.ft.',
-          price: 'Rs.5.5 Crs* (All Inclusive + Registration)',
+          price: '₹5.5 Crs* (All Inclusive + Registration)',
         },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
@@ -2453,7 +2453,7 @@ export const projects: Project[] = [
             {
               title: 'Structure',
               rows: [
-                r('Floors', 'Ground + 1ST Floor (2nd Floor in Villa 6 & 7)'),
+                r('Floors', 'Ground + 1st Floor (2nd Floor in Villa 6 & 7)'),
                 r(
                   'Structure system',
                   'RCC Framed Structure – Earthquake resistant (Seismic compliant - Zone 3)',
@@ -2613,7 +2613,7 @@ export const projects: Project[] = [
             'Rainwater harvesting',
             'UG sump with water softening plant',
             'CCTV surveillance',
-            '24x7 security',
+            '24×7 security',
             'Intercom',
             'Outdoor landscape',
             'Well-defined driveway',
@@ -2837,7 +2837,7 @@ export const projects: Project[] = [
       eyebrow: 'GALLERY',
       title: 'A closer look.',
       description:
-        'Exteriors, elevations, amenities and the full month-by-month construction record of Infinium Crimson Crest.',
+        'Exteriors, interiors, elevations, amenities and site progress at Infinium Central 16.',
       categories: [
         {
           id: 'exterior',
@@ -3251,7 +3251,7 @@ export const projects: Project[] = [
                 r('Drinking Water', 'Centralized UG Sump with Water Treatment Plant'),
                 r('Sewage Treatment', 'Centralized STP'),
                 r('Rain Water', 'Rain Water Harvesting planned'),
-                r('Safety', '24x7 Surveillance with CCTV across all common areas'),
+                r('Safety', '24×7 Surveillance with CCTV across all common areas'),
                 r(
                   'Security',
                   'Security Booth at the entrance / Entry & exit controlled using mobile app',
@@ -3350,7 +3350,7 @@ export const projects: Project[] = [
             'Water softening plant',
             'Sewage treatment plant',
             'CCTV surveillance',
-            '24*7 Security',
+            '24×7 Security',
             'Intercom',
             'Outdoor Landscape',
             'Well defined driveway',
@@ -3581,7 +3581,7 @@ export const projects: Project[] = [
       eyebrow: 'GALLERY',
       title: 'A closer look.',
       description:
-        'Exteriors, interiors, elevations, amenities and site progress at Infinium Central 16.',
+        'Exteriors, elevations, amenities and the full month-by-month construction record of Infinium Crimson Crest.',
 
       categories: [
         {
@@ -4156,7 +4156,7 @@ export const projects: Project[] = [
                 r('Drinking Water', 'Centralised UG Sump with Water Treatment Plant'),
                 r('Sewage Treatment', 'Centralized STP'),
                 r('Rainwater', 'Rainwater Harvesting planned'),
-                r('Safety', '24x7 Surveillance with CCTV across all common areas'),
+                r('Safety', '24×7 Surveillance with CCTV across all common areas'),
                 r(
                   'Security',
                   'Security Booth at the entrance / entry & exit controlled using mobile app',
@@ -4223,7 +4223,7 @@ export const projects: Project[] = [
           title: 'Outdoor',
           items: [
             'Swimming Pool',
-            'Kids Pool',
+            'Kids’ Pool',
             'School Bus Bay',
             'Walking & Jogging Track',
             'Turf (Football / Cricket)',
@@ -4245,7 +4245,7 @@ export const projects: Project[] = [
             'Sewage Treatment Plant',
             'Water Softening Plant',
             'CCTV Surveillance',
-            '24x7 Security',
+            '24×7 Security',
             'Intercom',
             'Outdoor Landscape',
             'Well-defined Driveway',

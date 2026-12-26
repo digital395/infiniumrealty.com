@@ -78,7 +78,7 @@ const visionItems = [
   },
   {
     id: '04',
-    title: 'Team Work',
+    title: 'Teamwork',
     description: 'A shared commitment to better living.',
     icon: '/images/about/vission/4.png',
   },

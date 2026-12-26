@@ -24,7 +24,7 @@ export const AboutData = {
     },
 
     description:
-      "Every great living experience begins with a conversation. Whether you're exploring a home, discovering our projects or seeking more information, our team is here to help you find the right possibilities.",
+      "Every great living experience begins with a conversation. Whether you're exploring a home, discovering our projects or seeking more rmation, our team is here to help you find the right possibilities.",
 
     details: [
       {

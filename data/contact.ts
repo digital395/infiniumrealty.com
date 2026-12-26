@@ -49,17 +49,17 @@ const supportEmail = 'wecare@infiniumrealty.com';
 const mapQuery = encodeURIComponent(enquiryContent.address);
 
 export const contactContent = {
-  title: 'Contact US',
+  title: 'Contact Us',
 
   hero: {
-    title: 'Contact US',
+    title: 'Contact Us',
     backgroundImage: '/images/common/hero.jpg',
     mobileBackgroundImage: '/images/common/hero.jpg',
     homeLabel: 'Home',
     homeHref: '/',
     breadcrumbs: [
       {
-        label: 'Contact US',
+        label: 'Contact Us',
         href: '/contact-us',
       },
     ],

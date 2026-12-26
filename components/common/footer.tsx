@@ -203,7 +203,7 @@ const BackgroundLayers = memo(function BackgroundLayers() {
 export default function Footer() {
   const uid = useId();
   const rootRef = useRef<HTMLElement | null>(null);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   /* One observer: reveals content once, pauses animations when off-screen.
      Writes to the DOM directly, so scrolling never re-renders React. */
