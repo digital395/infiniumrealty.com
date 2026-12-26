@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { isLeadValid } from '@/lib/LeadVerification';
 
 const loadPopup = () => import('@/components/common/popup');
@@ -42,20 +42,156 @@ export interface ProjectHomesProps {
   projectName?: string;
 }
 
-const LABEL = 'text-[9px] font-medium tracking-[0.18em] text-white/60 uppercase';
-const VALUE = 'text-[13px] font-light tracking-[0.01em] text-white/90 md:text-[14px]';
-
-/* Building width inside the left panel (tweak to zoom the building in/out) */
-const BUILDING_W = 'w-[125%] translate-x-[6%] md:w-[130%] md:translate-x-0';
-
 /* Pencil drawing timing (seconds) */
-const DRAW_TOTAL = 3.2; // all strokes finish starting by here
-const STROKE_DUR = 0.7; // each stroke takes this long to trace
+const DRAW_TOTAL = 3.2; // all strokes have started by here
+const STROKE_DURATION = 0.7; // each stroke takes this long to trace
+
+/*
+ * Scoped to .ph-* and wrapped in @layer components, so Tailwind utilities always win.
+ * --t (set on the section's panel) = when the colour render starts.
+ */
+const STYLES = `
+@layer components {
+  .ph-grid {
+    background-image:
+      linear-gradient(rgb(244 241 234 / .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(244 241 234 / .07) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+    animation:
+      ph-fade-in 1.2s ease-out both,
+      ph-fade-out 1.6s ease-in calc(var(--t) + 3.4s) forwards;
+  }
+  @media (min-width: 48rem) {
+    .ph-grid { background-size: 3.5rem 3.5rem; }
+  }
+  .ph-float { animation: ph-float 7s ease-in-out calc(var(--t) + 4s) infinite; }
+  .ph-color { animation: ph-color 3.4s ease-out var(--t) both; }
+  .ph-lines {
+    animation: ph-fade-out 1.6s ease-in calc(var(--t) + 3.4s) forwards;
+    filter: drop-shadow(0 0 1px rgb(244 241 234 / .35));
+  }
+  .ph-lines-dark {
+    filter: invert(1) brightness(1.15) drop-shadow(0 0 1px rgb(244 241 234 / .35));
+  }
+  .ph-rise { animation: ph-rise 1s ease-out both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ph-float, .ph-color, .ph-rise { animation: none; }
+    .ph-lines, .ph-grid { display: none; }
+  }
+}
+@keyframes ph-color {
+  from { opacity: 0; filter: brightness(1.25) saturate(.15); }
+  to { opacity: 1; filter: brightness(1) saturate(1); }
+}
+@keyframes ph-fade-in { from { opacity: 0; } }
+@keyframes ph-fade-out { to { opacity: 0; } }
+@keyframes ph-float { 50% { transform: translateY(-.3125rem); } }
+@keyframes ph-rise { from { opacity: 0; transform: translateY(2rem); } }
+`;
+
+/*
+ * --u is one "rem" for this section: 16px normally, larger on big screens
+ * (18px at 2000x1000, 23px at 2560x1440). max() means it never stacks with a scaled root size.
+ * --spacing makes Tailwind padding, margin and gap follow it too.
+ */
+const SCALE = '[--u:max(1rem,min(0.9vw,1.8vh,2rem))] [--spacing:calc(var(--u)/4)]';
+const LABEL =
+  'text-[length:calc(var(--u)*0.5625)] font-medium tracking-[0.18em] text-white/60 uppercase';
+const VALUE =
+  'text-[length:calc(var(--u)*0.8125)] font-light tracking-[0.01em] text-white/90 md:text-[length:calc(var(--u)*0.875)]';
+const NOTE = 'text-[length:calc(var(--u)*0.625)] md:text-[length:calc(var(--u)*0.6875)]';
+const COLUMNS = 'md:grid md:grid-cols-[1.1fr_1fr_1.2fr] md:gap-x-4';
+
+/** True once the element has scrolled into view. */
+function useInView<T extends Element>(threshold: number) {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setInView(true);
+        observer.disconnect();
+      },
+      { threshold },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return [ref, inView] as const;
+}
+
+/**
+ * Loads a same-origin SVG and draws it stroke by stroke.
+ * It goes into a shadow root: a <style> inside an inline SVG applies to the WHOLE page,
+ * so without this, rules like `path { ... }` or `.cls-1 { ... }` restyle icons everywhere.
+ */
+function useSketchDraw(sketch: string | undefined, active: boolean) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [failedSrc, setFailedSrc] = useState<string>();
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!active || !sketch || !host) return;
+
+    const controller = new AbortController();
+
+    const draw = async () => {
+      try {
+        const res = await fetch(sketch, { signal: controller.signal });
+        if (!res.ok) throw new Error('sketch fetch failed');
+
+        const text = await res.text();
+        const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+        if (svg.nodeName.toLowerCase() !== 'svg') throw new Error('not an svg');
+
+        svg.setAttribute('width', '100%');
+        svg.setAttribute('height', '100%');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.display = 'block';
+
+        const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
+        root.replaceChildren(document.importNode(svg, true));
+
+        const shapes = root.querySelectorAll<SVGGeometryElement>(
+          'path, line, polyline, polygon, rect, circle, ellipse',
+        );
+
+        shapes.forEach((shape, i) => {
+          const length = shape.getTotalLength();
+          if (!Number.isFinite(length) || length === 0) return;
+
+          shape.style.strokeDasharray = `${length}`;
+          shape.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
+            duration: STROKE_DURATION * 1000,
+            delay: (i / shapes.length) * DRAW_TOTAL * 1000,
+            easing: 'cubic-bezier(.4,.1,.3,1)',
+            fill: 'both',
+          });
+        });
+      } catch {
+        if (!controller.signal.aborted) setFailedSrc(sketch);
+      }
+    };
+
+    void draw();
+    return () => controller.abort();
+  }, [active, sketch]);
+
+  return { hostRef, failed: failedSrc === sketch };
+}
 
 function PriceCell({ home }: { home: ProjectHome }) {
   if (home.soldOut) {
     return (
-      <span className="inline-block rounded-md bg-red-500/20 px-3 py-1.5 text-[9px] font-bold tracking-[0.12em] whitespace-nowrap text-red-300 uppercase md:text-[10px]">
+      <span className="inline-block rounded-md bg-red-500/20 px-3 py-1.5 text-[length:calc(var(--u)*0.625)] font-bold tracking-[0.12em] whitespace-nowrap text-red-300 uppercase">
         Sold Out
       </span>
     );
@@ -67,14 +203,10 @@ function PriceCell({ home }: { home: ProjectHome }) {
     <div className="flex flex-col gap-1">
       <span>{home.price}</span>
       {home.launchPrice && (
-        <span className="text-[10px] text-white/60 md:text-[11px]">
-          Launch price: {home.launchPrice}
-        </span>
+        <span className={`${NOTE} text-white/60`}>Launch price: {home.launchPrice}</span>
       )}
       {home.specialOffer && (
-        <span className="text-[10px] text-[#f6c77a] md:text-[11px]">
-          Special offer: {home.specialOffer}
-        </span>
+        <span className={`${NOTE} text-[#f6c77a]`}>Special offer: {home.specialOffer}</span>
       )}
     </div>
   );
@@ -92,16 +224,12 @@ export default function ProjectHomes({
   configurations,
   brochureLabel = 'DOWNLOAD PROJECT BROCHURE ↗',
   brochureUrl,
-  projectName = '',
 }: ProjectHomesProps) {
-  const [mounted, setMounted] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [svgFailed, setSvgFailed] = useState(false);
+  const [panelRef, panelInView] = useInView<HTMLDivElement>(0.35);
+  const [contentRef, contentInView] = useInView<HTMLDivElement>(0.15);
+  const { hostRef, failed } = useSketchDraw(sketch, panelInView);
+  const parallaxRef = useRef<HTMLDivElement>(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
-
-  const panelRef = useRef<HTMLDivElement>(null);
-  const parallax = useRef<HTMLDivElement>(null);
-  const strokesRef = useRef<HTMLDivElement>(null);
 
   const handleBrochureClick = () => {
     if (!brochureUrl) return;
@@ -112,312 +240,156 @@ export default function ProjectHomes({
       return;
     }
 
-    // Collect the lead first
     setEnquiryOpen(true);
   };
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Start only when the panel scrolls into view
-  useEffect(() => {
-    const el = panelRef.current;
+  // Mouse parallax (never fires while touch scrolling)
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const el = parallaxRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  // Load the sketch SVG inline and make every stroke draw itself
-  useEffect(() => {
-    if (!inView || !sketch) return;
-    const host = strokesRef.current;
-    if (!host) return;
-
-    let cancelled = false;
-
-    (async () => {
-      try {
-        const res = await fetch(sketch);
-        if (!res.ok) throw new Error('sketch fetch failed');
-        const text = await res.text();
-        if (cancelled) return;
-
-        const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
-        const svg = doc.documentElement;
-        if (!svg || svg.nodeName.toLowerCase() !== 'svg') {
-          throw new Error('not an svg');
-        }
-        svg.setAttribute('width', '100%');
-        svg.setAttribute('height', '100%');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.style.display = 'block';
-
-        host.innerHTML = '';
-        host.appendChild(document.importNode(svg, true));
-
-        const shapes = Array.from(
-          host.querySelectorAll<SVGGeometryElement>(
-            'path, line, polyline, polygon, rect, circle, ellipse',
-          ),
-        );
-        const n = shapes.length || 1;
-
-        shapes.forEach((el, i) => {
-          let len = 0;
-          try {
-            len = el.getTotalLength();
-          } catch {
-            len = 0;
-          }
-          if (!len || !isFinite(len)) return;
-
-          // keep document order: big structure first, details later
-          const delay = (i / n) * DRAW_TOTAL;
-
-          el.style.strokeDasharray = `${len}`;
-          el.style.strokeDashoffset = `${len}`;
-          el.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], {
-            duration: STROKE_DUR * 1000,
-            delay: delay * 1000,
-            easing: 'cubic-bezier(.4,.1,.3,1)',
-            fill: 'both',
-          });
-        });
-      } catch {
-        if (!cancelled) setSvgFailed(true);
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [inView, sketch]);
-
-  // Mouse parallax, scoped to the left panel (mouse only, never fires on touch)
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = parallax.current;
-    if (!el) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width - 0.5) * 16;
-    const y = ((e.clientY - r.top) / r.height - 0.5) * 8;
-    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.translate = `${x}rem ${y * 0.5}rem`;
   };
 
-  const reveal = (delay: number) => ({
-    className: `transition-all duration-1000 ease-out ${
-      mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-    }`,
-    style: { transitionDelay: `${delay}ms` },
+  const reveal = (ms: number) => ({
+    className: contentInView ? 'ph-rise' : 'opacity-0',
+    style: { animationDelay: `${ms}ms` },
   });
 
-  const hasSketch = Boolean(sketch);
-
-  /* Timeline (seconds)
-     0                 pencil strokes trace themselves, one after another
-     DRAW_TOTAL+0.2    colour render is painted in over the lines
-     + 3.4             lines + grid fade away, building floats gently */
-  const t = hasSketch ? DRAW_TOTAL + STROKE_DUR - 0.5 : 0.2;
-
-  const strokeFilter =
-    sketchTone === 'dark'
-      ? 'invert(1) brightness(1.15) drop-shadow(0 0 1px rgba(244,241,234,.35))'
-      : 'drop-shadow(0 0 1px rgba(244,241,234,.35))';
+  /* When the colour render starts painting in over the pencil lines (seconds) */
+  const colorStart = sketch ? DRAW_TOTAL + STROKE_DURATION - 0.5 : 0.2;
 
   return (
     <>
-      <section className="bg-brand-navy w-full text-[#f4f1ea]">
-        <style>{`
-          @keyframes ph-color-fade {
-            from { opacity: 0; filter: brightness(1.25) saturate(0.15); }
-            to   { opacity: 1; filter: brightness(1) saturate(1); }
-          }
-          @keyframes ph-fade-out { from { opacity: 1; } to { opacity: 0; } }
-          @keyframes ph-fade-in  { from { opacity: 0; } to { opacity: 1; } }
-          @keyframes ph-float {
-            0%,100% { transform: translateY(0); }
-            50%     { transform: translateY(-5px); }
-          }
+      <style>{STYLES}</style>
 
-          /* Drafting grid: finer cells on phones, original size from md up */
-          .ph-grid {
-            background-image:
-              linear-gradient(rgba(244,241,234,.07) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(244,241,234,.07) 1px, transparent 1px);
-            background-size: 40px 40px;
-          }
-          @media (min-width: 768px) {
-            .ph-grid { background-size: 56px 56px; }
-          }
-
-          @media (prefers-reduced-motion: reduce) {
-            .ph-anim { animation: none !important; }
-            .ph-lines, .ph-grid { display: none !important; }
-          }
-        `}</style>
-
-        <div className="grid w-full grid-cols-1 md:min-h-180 md:grid-cols-[0.95fr_1.05fr]">
-          {/* ANIMATED BUILDING (full bleed, constant brand-navy background) */}
+      <section className={`bg-brand-navy w-full text-[#f4f1ea] ${SCALE}`}>
+        {/* Stacked until lg: two columns are too narrow for the table on tablets */}
+        <div className="grid grid-cols-1 lg:min-h-[min(calc(var(--u)*45),100svh)] lg:grid-cols-[0.95fr_1.05fr]">
+          {/* Animated building */}
           <div
             ref={panelRef}
-            onMouseMove={onMove}
-            className="bg-brand-navy relative min-h-85 w-full overflow-hidden sm:min-h-105 md:min-h-full"
+            onMouseMove={handleMouseMove}
+            style={{ '--t': `${colorStart}s` } as CSSProperties}
+            className="relative h-[min(90vw,70svh)] overflow-hidden lg:h-auto"
           >
-            {/* drafting grid: the "drawing board" feel */}
-            {hasSketch && inView && (
-              <div
-                className="ph-anim ph-grid pointer-events-none absolute inset-0"
-                style={{
-                  animation: `ph-fade-in 1.2s ease-out 0s both, ph-fade-out 1.6s ease-in ${t + 3.4}s forwards`,
-                }}
-              />
-            )}
+            {panelInView && (
+              <>
+                {sketch && <div className="ph-grid pointer-events-none absolute inset-0" />}
 
-            {/* BUILDING */}
-            {inView && (
-              <div className={`pointer-events-none absolute right-0 bottom-0 ${BUILDING_W}`}>
-                <div ref={parallax} className="transition-transform duration-300 ease-out">
-                  <div
-                    className="ph-anim relative w-full"
-                    style={{
-                      aspectRatio: `${imageWidth} / ${imageHeight}`,
-                      animation: `ph-float 7s ease-in-out ${t + 4}s infinite`,
-                    }}
-                  >
-                    {/* real render, painted in after the drawing */}
+                {/* Width follows the panel; the svh cap stops it outgrowing short, wide screens */}
+                <div className="pointer-events-none absolute right-0 bottom-0 w-[min(125%,100svh)] translate-x-[6%] lg:w-[min(130%,135svh)] lg:translate-x-0">
+                  <div ref={parallaxRef} className="transition-[translate] duration-300 ease-out">
                     <div
-                      className="ph-anim absolute inset-0"
-                      style={{
-                        animation: `ph-color-fade 3.4s ease-out ${t}s both`,
-                      }}
+                      className="ph-float relative"
+                      style={{ aspectRatio: `${imageWidth} / ${imageHeight}` }}
                     >
                       <Image
                         src={image}
                         alt={imageAlt}
-                        width={imageWidth}
-                        height={imageHeight}
-                        sizes="(max-width: 768px) 125vw, 65vw"
-                        className="h-full w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)] select-none"
+                        fill
+                        sizes="(max-width: 1024px) 125vw, 62vw"
                         draggable={false}
+                        className="ph-color object-contain drop-shadow-[0_2rem_2.5rem_rgba(0,0,0,0.35)] select-none"
                       />
+
+                      {sketch && (
+                        <div
+                          className={`ph-lines absolute inset-0 ${sketchTone === 'dark' ? 'ph-lines-dark' : ''}`}
+                        >
+                          <div ref={hostRef} className="size-full" />
+                          {failed && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={sketch} alt="" className="absolute inset-0 size-full" />
+                          )}
+                        </div>
+                      )}
                     </div>
-
-                    {/* pencil strokes: traced stroke by stroke, then fade away */}
-                    {hasSketch && (
-                      <div
-                        className="ph-anim ph-lines absolute inset-0"
-                        style={{
-                          animation: `ph-fade-out 1.6s ease-in ${t + 3.4}s forwards`,
-                          filter: strokeFilter,
-                        }}
-                      >
-                        <div ref={strokesRef} className="h-full w-full" />
-
-                        {/* fallback if the SVG could not be loaded inline */}
-                        {svgFailed && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={sketch}
-                            alt=""
-                            aria-hidden
-                            draggable={false}
-                            className="absolute inset-0 h-full w-full select-none"
-                          />
-                        )}
-                      </div>
-                    )}
                   </div>
                 </div>
-              </div>
+              </>
             )}
           </div>
 
-          {/* CONTENT */}
-          <div className="flex flex-col px-5 py-12 sm:px-8 md:px-12 md:py-24 lg:px-14 lg:py-21.5 xl:pr-11.5">
-            {eyebrow && (
-              <p
-                className={`text-[9px] font-medium tracking-[0.22em] text-white/60 uppercase ${reveal(300).className}`}
-                style={reveal(300).style}
-              >
-                {eyebrow}
-              </p>
-            )}
+          {/* Content */}
+          <div
+            ref={contentRef}
+            className="flex min-w-0 flex-col justify-center px-5 py-12 sm:px-8 md:px-12 md:py-20 lg:px-14 [@media(max-height:820px)]:md:py-12"
+          >
+            {/* keeps the table readable on very wide screens */}
+            <div className="w-full max-w-[calc(var(--u)*48)]">
+              {eyebrow && (
+                <div {...reveal(100)}>
+                  <p className="text-[length:calc(var(--u)*0.5625)] font-medium tracking-[0.22em] text-white/60 uppercase">
+                    {eyebrow}
+                  </p>
+                </div>
+              )}
 
-            {title && (
-              <h2
-                className={`mt-5 text-[38px] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line text-white sm:text-[48px] md:mt-8 md:text-[54px] lg:text-[58px] ${reveal(500).className}`}
-                style={reveal(500).style}
-              >
-                {title}
-              </h2>
-            )}
+              {title && (
+                <div {...reveal(250)}>
+                  <h2 className="mt-5 text-[length:clamp(calc(var(--u)*2.375),min(7vw,9svh),calc(var(--u)*3.625))] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line text-white md:mt-6">
+                    {title}
+                  </h2>
+                </div>
+              )}
 
-            {/* Table */}
-            <div className={`mt-8 md:mt-12 ${reveal(700).className}`} style={reveal(700).style}>
-              {/* Desktop header */}
-              <div className="hidden grid-cols-[1.1fr_1fr_1.2fr] gap-x-4 border-b border-white/20 pb-5 md:grid">
-                <p className={LABEL}>HOME TYPE</p>
-                <p className={LABEL}>SUPER BUILT-UP AREA</p>
-                <p className={LABEL}>PRICE</p>
-              </div>
-
-              {configurations.map((home, index) => (
-                <div
-                  key={`${home.type}-${index}`}
-                  className="border-b border-white/15 py-5 md:grid md:grid-cols-[1.1fr_1fr_1.2fr] md:items-center md:gap-x-4 md:py-4.25"
-                >
-                  {/* Home type */}
-                  <div>
-                    <p className={`${LABEL} mb-1 md:hidden`}>HOME TYPE</p>
-                    <p className={`${VALUE} max-md:text-[15px] max-md:font-normal`}>{home.type}</p>
-                    {home.landArea && (
-                      <p className="mt-1 text-[10px] text-white/60 md:text-[11px]">
-                        Land area: {home.landArea}
-                      </p>
-                    )}
+              <div {...reveal(400)}>
+                <div className="mt-8 md:mt-12 [@media(max-height:820px)]:md:mt-8">
+                  <div className={`hidden border-b border-white/20 pb-5 ${COLUMNS}`}>
+                    <p className={LABEL}>HOME TYPE</p>
+                    <p className={LABEL}>SUPER BUILT-UP AREA</p>
+                    <p className={LABEL}>PRICE</p>
                   </div>
 
-                  {/* Phone: area + price share one row. md+: they become grid columns. */}
-                  <div className="mt-3.5 grid grid-cols-2 gap-x-4 md:contents">
-                    <div>
-                      <p className={`${LABEL} mb-1 md:hidden`}>SUPER BUILT-UP AREA</p>
-                      <p className={VALUE}>{home.area}</p>
-                    </div>
+                  {configurations.map((home, index) => (
+                    <div
+                      key={`${home.type}-${index}`}
+                      className={`border-b border-white/15 py-5 md:items-center md:py-4 [@media(max-height:820px)]:md:py-3 ${COLUMNS}`}
+                    >
+                      <div>
+                        <p className={`${LABEL} mb-1 md:hidden`}>HOME TYPE</p>
+                        <p
+                          className={`${VALUE} max-md:text-[length:calc(var(--u)*0.9375)] max-md:font-normal`}
+                        >
+                          {home.type}
+                        </p>
+                        {home.landArea && (
+                          <p className={`${NOTE} mt-1 text-white/60`}>Land area: {home.landArea}</p>
+                        )}
+                      </div>
 
-                    <div>
-                      <p className={`${LABEL} mb-1 md:hidden`}>PRICE</p>
-                      <div className={VALUE}>
-                        <PriceCell home={home} />
+                      {/* Phone: area + price share one row. md+: they become columns. */}
+                      <div className="mt-3.5 grid grid-cols-2 gap-x-4 md:contents">
+                        <div>
+                          <p className={`${LABEL} mb-1 md:hidden`}>SUPER BUILT-UP AREA</p>
+                          <p className={VALUE}>{home.area}</p>
+                        </div>
+                        <div>
+                          <p className={`${LABEL} mb-1 md:hidden`}>PRICE</p>
+                          <div className={VALUE}>
+                            <PriceCell home={home} />
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
 
-            {/* Brochure: full-width tap target on phone, text link on md+ */}
-            <div
-              className={`mt-8 md:mt-auto md:pt-16 ${reveal(900).className}`}
-              style={reveal(900).style}
-            >
-              <button
-                type="button"
-                onClick={handleBrochureClick}
-                onMouseEnter={loadPopup}
-                disabled={!brochureUrl}
-                className="flex min-h-12 w-full cursor-pointer items-center justify-center border border-white/25 px-5 text-[10px] font-medium tracking-[0.2em] text-white/90 uppercase transition-colors duration-300 hover:border-white/60 hover:text-white active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 md:inline-flex md:min-h-0 md:w-auto md:justify-start md:border-0 md:px-0 md:text-[9px] md:text-white/75 md:active:bg-transparent"
-              >
-                {brochureLabel}
-              </button>
+              <div {...reveal(550)}>
+                <button
+                  type="button"
+                  onClick={handleBrochureClick}
+                  onPointerEnter={loadPopup}
+                  disabled={!brochureUrl}
+                  className="mt-8 flex min-h-12 w-full cursor-pointer items-center justify-center border border-white/25 px-5 text-[length:calc(var(--u)*0.625)] font-medium tracking-[0.2em] text-white/90 uppercase transition-colors duration-300 hover:border-white/60 hover:text-white active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 md:mt-12 md:w-auto md:border-0 md:px-0 md:text-white/75"
+                >
+                  {brochureLabel}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -428,7 +400,6 @@ export default function ProjectHomes({
         onClose={() => setEnquiryOpen(false)}
         isDownload
         brochureUrl={brochureUrl}
-        // projectName={projectName}
       />
     </>
   );
