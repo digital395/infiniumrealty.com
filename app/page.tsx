@@ -18,7 +18,7 @@ export default function Home() {
   const { hero, heroLabels, about, core, projects, milestone, contact, testimonial } = HomeData;
 
   return (
-    <main className="mt-10">
+    <main>
       <Hero slides={[...hero]} labels={heroLabels} />
       <CoreTransition about={about} core={core} />
       <ProjectOverview data={projects} />
