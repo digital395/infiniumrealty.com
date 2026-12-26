@@ -4,6 +4,14 @@ import type { CSSProperties, ReactNode } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 
+type OurStoryData = {
+  eyebrow: string;
+  headingLines: readonly string[];
+  subheading: string;
+  paragraphs: readonly string[];
+  image: { src: string; alt: string };
+};
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const clip: CSSProperties = {
@@ -60,7 +68,8 @@ function GlassText({
   );
 }
 
-export default function OurStory() {
+export default function OurStory({ data }: { data: OurStoryData }) {
+  const { eyebrow, headingLines, subheading, paragraphs, image } = data;
   const shouldReduceMotion = useReducedMotion();
 
   const reveal = (delay = 0) => ({
@@ -78,33 +87,26 @@ export default function OurStory() {
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-[#bb8753]" />
             <p className="font-secondary text-[11px] font-medium tracking-[0.2em] text-[#35384a] uppercase">
-              Our Story
+              {eyebrow}
             </p>
           </div>
 
           <h1 className="mt-3 text-[clamp(32px,9vw,46px)] leading-[1.1] font-normal tracking-[-1px] md:text-[56px] lg:text-[clamp(40px,3.8vw,64px)]">
-            <span className="block">
-              <GlassText animateShine={!shouldReduceMotion}>Enriching lifestyles.</GlassText>
-            </span>
-            <span className="block">
-              <GlassText animateShine={!shouldReduceMotion}>Creating vibrant spaces.</GlassText>
-            </span>
+            {headingLines.map((line) => (
+              <span key={line} className="block">
+                <GlassText animateShine={!shouldReduceMotion}>{line}</GlassText>
+              </span>
+            ))}
           </h1>
 
           <h2 className="mt-5 text-[19px] leading-[1.35] font-normal text-[#bb8753] sm:text-[24px]">
-            Aspirational living. Sustainable thinking. Vibrant spaces.
+            {subheading}
           </h2>
 
           <div className="font-secondary mt-5 max-w-147.5 space-y-4 border-l border-[#bb8753]/40 pl-4 text-[14px] leading-[1.75] text-[#29344b] sm:pl-6 sm:text-[15px]">
-            <p>
-              At Infinium, we are more than a real estate company. We are passionate advocates of
-              aspirational and sustainable living, creating vibrant and positive communities that
-              reflect the dreams and aspirations of our customers.
-            </p>
-            <p>
-              Through thoughtful design, innovation, and personalized service, we create homes and
-              neighbourhoods that combine comfort, sustainability, and a strong sense of belonging.
-            </p>
+            {paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
         </motion.div>
 
@@ -114,8 +116,8 @@ export default function OurStory() {
 
           <div className="group relative aspect-4/3 w-full overflow-hidden rounded-2xl shadow-[0_30px_60px_-30px_rgba(11,31,58,0.5)]">
             <Image
-              src="/images/about/about.webp"
-              alt="Infinium aspirational and sustainable living space"
+              src={image.src}
+              alt={image.alt}
               fill
               priority
               sizes="(max-width: 1023px) 100vw, 50vw"

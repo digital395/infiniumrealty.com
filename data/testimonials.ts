@@ -17,19 +17,30 @@ export const pageContent = {
       },
     ],
   },
-  story: {
-    label: 'Our Story',
-    heading: ['Every Home Has a Story. Every Story Begins with Trust.'],
+  ourStory: {
+    eyebrow: 'Our Story',
+    headingLines: ['Every Home Has a Story.', 'Every Story Begins with Trust.'],
     subheading: 'Aspirational living. Sustainable thinking. Vibrant spaces.',
     paragraphs: [
       "At Infinium, we believe a home is more than just a structure. It's a place where aspirations find meaning, relationships grow, and lifelong memories are created.",
       'With thoughtfully designed spaces, quality craftsmanship, modern amenities, and a commitment to comfortable living, we create homes that bring lasting value to everyday life.',
       'Discover the experiences of our homeowners and hear what makes their journey with Infinium special.',
     ],
-    image: {
-      src: '/images/testimonials/story.jpg' as string | undefined,
+     image: {
+     src: '/images/testimonials/story.jpg',
       alt: 'Happy family at home',
     },
+  },
+   testimonial: {
+    eyebrow: 'Stories Behind Infinium',
+    title: 'The Origin Collective of Infinium',
+    items: [
+      { id: '1', youtubeId: '_prSuuaMaa4', project: 'Sky 9 – Goldwins' },
+      { id: '2', youtubeId: 'oh1Wf3oLaIE', project: 'Crimson Crest – Peelamedu' },
+      { id: '3', youtubeId: 'XIFTprCYft0', project: 'Sky 9 – Goldwins' },
+      { id: '4', youtubeId: '0KSZ3cJO3hE', project: 'Crimson Crest – Peelamedu' },
+      { id: '5', youtubeId: 'zSz1MpK4xtU', project: 'Infinium Realty' },
+    ],
   },
   gallery: {
     title: 'LIFE AT INFINIUM',

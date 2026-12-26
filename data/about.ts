@@ -15,7 +15,19 @@ export const AboutData = {
       },
     ],
   },
-
+  ourStory: {
+    eyebrow: 'Our Story',
+    headingLines: ['Enriching lifestyles.', 'Creating vibrant spaces.'],
+    subheading: 'Aspirational living. Sustainable thinking. Vibrant spaces.',
+    paragraphs: [
+      'At Infinium, we are more than a real estate company. We are passionate advocates of aspirational and sustainable living, creating vibrant and positive communities that reflect the dreams and aspirations of our customers.',
+      'Through thoughtful design, innovation, and personalized service, we create homes and neighbourhoods that combine comfort, sustainability, and a strong sense of belonging.',
+    ],
+    image: {
+      src: '/images/about/about.webp',
+      alt: 'Infinium aspirational and sustainable living space',
+    },
+  },
   contact: {
     eyebrow: 'GET IN TOUCH',
 

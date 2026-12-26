@@ -7,21 +7,20 @@ import { AboutData } from '@/data/about';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "About Infinium Realty | Builders in Coimbatore",
-  description: "Know Infinium Realty, a Coimbatore developer creating vibrant, sustainable homes built on transparency, quality, customer-first service and thoughtful design.",
+  title: 'About Infinium Realty | Builders in Coimbatore',
+  description:
+    'Know Infinium Realty, a Coimbatore developer creating vibrant, sustainable homes built on transparency, quality, customer-first service and thoughtful design.',
 };
 
 export default function AboutUs() {
-  const { hero, contact } = AboutData;
+  const { hero, ourStory, contact } = AboutData;
 
   return (
-    <main >
+    <main>
       <Hero {...hero} />
-
-      <OurStory />
+      <OurStory data={ourStory} />
       <LivingApproach />
       <OurVision />
-
       <ContactSection data={contact} />
     </main>
   );

@@ -29,9 +29,9 @@ export const awardsContent = {
       },
     ],
   },
-  story: {
-    label: 'Our Story',
-    heading: ['A considered approach.', 'A richer way to live.'],
+    ourStory: {
+    eyebrow: 'Our Story',
+    headingLines: ['A considered approach.', 'A richer way to live.'],
     subheading: 'Aspirational living. Sustainable thinking. Vibrant spaces.',
     paragraphs: [
       'At Infinium, thoughtful design and a customer-centric approach come together to create homes that enrich lifestyles.',
