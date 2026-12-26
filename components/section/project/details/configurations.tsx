@@ -36,7 +36,7 @@ export interface ProjectHomesProps {
   /** Intrinsic size of the render, used for the aspect ratio. */
   imageWidth?: number;
   imageHeight?: number;
-  homes: ProjectHome[];
+  configurations: ProjectHome[];
   brochureLabel?: string;
   brochureUrl?: string;
   projectName?: string;
@@ -89,7 +89,7 @@ export default function ProjectHomes({
   imageAlt = 'Project residences',
   imageWidth = 1800,
   imageHeight = 1241,
-  homes,
+  configurations,
   brochureLabel = 'DOWNLOAD PROJECT BROCHURE ↗',
   brochureUrl,
   projectName = '',
@@ -370,7 +370,7 @@ export default function ProjectHomes({
                 <p className={LABEL}>PRICE</p>
               </div>
 
-              {homes.map((home, index) => (
+              {configurations.map((home, index) => (
                 <div
                   key={`${home.type}-${index}`}
                   className="border-b border-white/15 py-5 md:grid md:grid-cols-[1.1fr_1fr_1.2fr] md:items-center md:gap-x-4 md:py-4.25"

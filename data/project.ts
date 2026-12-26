@@ -1,262 +1,21 @@
-/* ------------------------------------------------------------------ */
-/*  Specification types (structurally identical to ProjectSpecifications) */
-/* ------------------------------------------------------------------ */
+import type { ContactData, Project, SpecRow } from '@/types/project';
 
-export type SpecRow = {
-  label: string;
-  /** Single value, or a list (rendered as bullets) */
-  value?: string | string[];
-  /** Comparison tables only: one value per column */
-  values?: string[];
-};
+export type * from '@/types/project';
 
-export type SpecCategory = {
-  title: string;
-  /** If set, renders as a comparison table, e.g. ['Villas', 'Town Houses'] */
-  columns?: string[];
-  rows: SpecRow[];
-};
-
-export type SpecGroup = {
-  label: string;
-  categories: SpecCategory[];
-};
-
-export type AmenitySlide = {
-  name: string;
-  image: string;
-};
-
-export type AmenityGroup = {
-  title: string; // "Indoor" | "Outdoor" | "Services & Security"
-  items: string[];
-};
-
-export type FloorPlan = {
-  /** Shown in the rail + sheet title, e.g. "Type 4" or "Ground Floor" */
-  title: string;
-  image: string;
-  /** Optional heading the rail groups plans under, e.g. "Villa 12 – 19" */
-  set?: string;
-  /** Small chips on the sheet */
-  facing?: string;
-  bhk?: string;
-  area?: string;
-};
-
-export type FloorPlanGroup = {
-  id: string;
-  label: string;
-  caption?: string;
-  plans: FloorPlan[];
-};
-
-export type FloorPlansData = {
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  groups: FloorPlanGroup[];
-};
-
-const seq = (base: string, count: number, ext = 'webp') =>
-  Array.from({ length: count }, (_, i) => `${base}/${i + 1}.${ext}`);
-export type GalleryImage = string | { src: string; title?: string };
-
-export type GalleryCategory = {
-  id: string;
-  label: string; // "Exterior" | "Elevation" | "Amenities" | "Interior"
-  images: GalleryImage[];
-};
-
-export type GalleryMonth = {
-  id: string; // "sep-2026"
-  label: string; // "September 2026"  (last word must be the year)
-  images: GalleryImage[];
-};
-
-export type GalleryData = {
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  categories: GalleryCategory[];
-  /** "Actual Site Images", shown as a month timeline */
-  progress?: GalleryMonth[];
-};
 /** normal row */
 const r = (label: string, value: string | string[]): SpecRow => ({ label, value });
 /** comparison row (one value per column) */
 const c = (label: string, ...values: string[]): SpecRow => ({ label, values });
 
-/* ------------------------------------------------------------------ */
-
-export type ProjectHome = {
-  type: string;
-  area: string;
-  /** Central 16 only: land area per villa */
-  landArea?: string;
-  /** Shown as-is, e.g. "Rs.1.07 Crs Onwards*" */
-  price?: string;
-  /** Harmony only */
-  launchPrice?: string;
-  /** Harmony only */
-  specialOffer?: string;
-  /** Shows the red SOLD OUT badge instead of a price */
-  soldOut?: boolean;
-};
-
-export type NeighbourhoodItem = {
-  /** Place name, or a full sentence when the source gives one */
-  text: string;
-  /** Optional distance / drive time, shown on the right */
-  distance?: string;
-};
-
-export type NeighbourhoodGroup = {
-  title: string;
-  /** Shared context for the whole group, e.g. "5–10 min drive" */
-  note?: string;
-  items: NeighbourhoodItem[];
-};
-
-export type NeighbourhoodFact = {
-  value: string;
-  label: string;
-};
-
-export type Project = {
-  slug: string;
-  seo:{
-        title?: string;
-        description?:string;
-  },
-
-  hero?: {
-    bannerImage: string;
-    mobileBannerImage?: string;
-    desktopBannerImage?: string;
-    eyebrow?: string;
-    title?: string;
-    location?: string;
-    // visualLabel?: string;
-    bhkText?: string;
-    logo?: string;
-    reraNumber?: string;
-    brochureUrl?: string;
-    highlightsUrl?: string; // optional - anchor (#highlights), page link or PDF
-    walkthroughVideoUrl?: string; // YouTube link
-    topReasonsVideoUrl?: string; // YouTube link
-    modelHouseVideoUrl?: string;
-  };
-
-  overview?: {
-    logoSrc?:string;
-    eyebrow?: string;
-    title?: string;
-    description?: string;
-
-    stats?: {
-      value: string;
-      label: string;
-    }[];
-
-    reraNumber?: string;
-  };
-
-  homes?: {
-    eyebrow?: string;
-    title?: string;
-    image: string; // transparent colour render of THIS project
-    imageAlt?: string;
-    sketch: string; // pencil-line SVG of THIS project
-    theme?: 'paper' | 'blueprint';
-    imageWidth?: number;
-    imageHeight?: number;
-    homes: ProjectHome[];
-    brochureLabel?: string;
-    brochureUrl?: string;
-  };
-
-  /** Spread straight into <ProjectSpecifications {...specifications} /> */
-  specifications?: {
-    eyebrow?: string;
-    title?: string;
-    groups: SpecGroup[];
-  };
-
-  amenities?: {
-    eyebrow?: string;
-    title?: string;
-    /** e.g. "50 Amenities" */
-    headline?: string;
-    /** Photos shown in the gallery. Can be empty. */
-    slides: AmenitySlide[];
-    groups: AmenityGroup[];
-  };
-
-  neighbourhood?: {
-    eyebrow?: string;
-    title?: string;
-    description?: string;
-    locationLabel?: string;
-    /** Google Maps link (opens in a new tab) */
-    locationHref?: string;
-
-    /** Location map image from the project page */
-    mapImage?: string;
-    mapImageAlt?: string;
-    /** Google Maps embed URL (iframe src) */
-    mapEmbedUrl?: string;
-
-    /** Headline distances, shown as a strip above the map */
-    quickFacts?: NeighbourhoodFact[];
-    /** Location advantages, grouped (schools, hospitals, connectivity...) */
-    advantages?: NeighbourhoodGroup[];
-  };
-  floorPlans?: FloorPlansData;
-  gallery?: GalleryData;
-};
-
-export type ContactData = {
-  eyebrow: string;
-
-  heading: {
-    lineOne: string;
-  };
-
-  description: string;
-
-  details: {
-    id: number;
-    icon: 'location' | 'email';
-    title: string;
-    subtitle?: string;
-    value?: string;
-    href?: string;
-    lines?: string[];
-  }[];
-
-  form: {
-    eyebrow: string;
-
-    fields: {
-      id: string;
-      label: string;
-      placeholder: string;
-      type: string;
-      required: boolean;
-    }[];
-
-    button: string;
-  };
-};
-
 export const projects: Project[] = [
   /* ------------------------------ ONGOING ------------------------------ */
   {
     slug: 'infinium-harmony',
-    seo:{
-      title:"Infinium Harmony | 3 BHK Villas & Flats, Avinashi Road",
-      description:"3 BHK apartments and 3 & 4 BHK villas in a gated community off Avinashi Road, opposite Reeds World School. Near the airport & Kalapatti IT corridor."
+    seo: {
+      image: '/images/home/core/harmony.webp',
+      title: 'Infinium Harmony | 3 BHK Villas & Flats, Avinashi Road',
+      description:
+        '3 BHK apartments and 3 & 4 BHK villas in a gated community off Avinashi Road, opposite Reeds World School. Near the airport & Kalapatti IT corridor.',
     },
     hero: {
       bannerImage: '/images/project/harmony/hero/hero.webp',
@@ -273,7 +32,7 @@ export const projects: Project[] = [
     },
 
     overview: {
-      logoSrc:'/logo/harmony.png',
+      logoSrc: '/logo/harmony.png',
       eyebrow: 'THE RESIDENCES / HARMONY',
       title: 'A symphony of space,\ncomfort & community.',
       description:
@@ -287,13 +46,13 @@ export const projects: Project[] = [
       reraNumber: 'RERA: TNRERA/11/BLG/0373/2026',
     },
 
-    homes: {
+    configurations: {
       eyebrow: 'THE HOMES',
       title: 'Villas and apartments,\nside by side.',
       imageAlt: 'Infinium Harmony villas and apartments',
       image: '/images/project/harmony/configuration/building.webp',
       sketch: '/images/project/harmony/configuration/building-lines.svg',
-      homes: [
+      configurations: [
         { type: '3 BHK · Executive Villa', area: '2,316 sq.ft.', price: '2.37 Crs' },
         { type: '3 BHK · Signature Villa', area: '2,681 sq.ft.', price: '3.12 Crs' },
         { type: '4 BHK · Signature Villa', area: '3,716 sq.ft.', price: '4.33 Crs' },
@@ -674,7 +433,7 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+    location: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Off Avinashi Road,\nopposite Reeds World School',
       description:
@@ -1001,9 +760,11 @@ export const projects: Project[] = [
   /* ------------------------------ ONGOING ------------------------------- */
   {
     slug: 'infinium-altitude-apartments',
-  seo:{
-      title:"Infinium Altitude | 2, 3, 3.5 & 4 BHK Flats in Ganapathy",
-      description:"Premium 2, 3, 3.5 & 4 BHK apartments on Sathy Road, Ganapathy, Coimbatore. 4.13 acres, 232 homes, 50+ amenities. Starting ₹1.07 Cr. Book a site visit."
+    seo: {
+      image: '/images/home/core/altitude.webp',
+      title: 'Infinium Altitude | 2, 3, 3.5 & 4 BHK Flats in Ganapathy',
+      description:
+        'Premium 2, 3, 3.5 & 4 BHK apartments on Sathy Road, Ganapathy, Coimbatore. 4.13 acres, 232 homes, 50+ amenities. Starting ₹1.07 Cr. Book a site visit.',
     },
     hero: {
       bannerImage: '/images/project/altitude/hero/hero.webp',
@@ -1021,7 +782,7 @@ export const projects: Project[] = [
     },
 
     overview: {
-      logoSrc:'/logo/altitude.png',
+      logoSrc: '/logo/altitude.png',
       eyebrow: 'THE RESIDENCES / ALTITUDE',
       title: 'Designed for a\nlife well lived.',
       description:
@@ -1035,14 +796,14 @@ export const projects: Project[] = [
       reraNumber: 'RERA: TNRERA/11/BLG/0060/2026',
     },
 
-    homes: {
+    configurations: {
       eyebrow: 'THE HOMES',
       title: 'A home, considered.',
       image: '/images/project/altitude/configuration/building.webp',
       sketch: '/images/project/altitude/configuration/building-lines.svg',
       imageAlt: 'Infinium Altitude residences',
-      homes: [
-        { type: '2 BHK · Executive', area: '1,377 sq.ft.', price: ' ₹1.07 Cr onwards*' },
+      configurations: [
+        { type: '2 BHK · Executive', area: '1,377 sq.ft.', price: '₹1.07 Cr onwards*' },
         { type: '3 BHK · Executive', area: '2,137 sq.ft.', price: '₹1.5 Cr onwards*' },
         { type: '3.5 BHK · Signature', area: '2,537 sq.ft.', price: '₹2.02 Crs onwards*' },
         { type: '4 BHK · Signature', area: '3,332 sq.ft.', price: '₹2.83 Cr onwards*' },
@@ -1133,7 +894,7 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+    location: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Ganapathy, on Sathy\nRoad, Coimbatore',
       description:
@@ -1427,9 +1188,11 @@ export const projects: Project[] = [
 
   {
     slug: 'infinium-lotus-meadows',
-  seo:{
-      title:"Infinium Lotus Meadows | Villas & Flats, Saravanampatti",
-      description:"2 BHK apartments and 3 & 4 BHK villas ~2 km from CHIL IT Park, Saravanampatti. 4.21 acres, 60% open space, 10,000 sq.ft clubhouse. Apartments from ₹99 Lacs."
+    seo: {
+      image: '/images/home/core/lotusmeadows.webp',
+      title: 'Infinium Lotus Meadows | Villas & Flats, Saravanampatti',
+      description:
+        '2 BHK apartments and 3 & 4 BHK villas ~2 km from CHIL IT Park, Saravanampatti. 4.21 acres, 60% open space, 10,000 sq.ft clubhouse. Apartments from ₹99 Lacs.',
     },
     hero: {
       bannerImage: '/images/project/lotusmeadows/hero/hero.webp',
@@ -1449,7 +1212,7 @@ export const projects: Project[] = [
     },
 
     overview: {
-      logoSrc:'/logo/lotusmeadows.png',
+      logoSrc: '/logo/lotusmeadows.png',
       eyebrow: 'THE RESIDENCES / LOTUS MEADOWS',
       title: 'A blossom of\nbeauty & comfort.',
       description:
@@ -1463,20 +1226,20 @@ export const projects: Project[] = [
       reraNumber: 'RERA: TN/11/Building/0241/2025',
     },
 
-    homes: {
+    configurations: {
       eyebrow: 'THE HOMES',
       title: 'Villas & apartments,\nthoughtfully planned.',
       image: '/images/project/lotusmeadows/configuration/building.webp',
       sketch: '/images/project/lotusmeadows/configuration/building-lines.svg',
       imageAlt: 'Infinium Lotus Meadows villas and apartments',
-      homes: [
+      configurations: [
         { type: '3 BHK · Villa', area: '2,247 sq.ft.', price: '₹2.59 Crs onwards*' },
         { type: '4 BHK · Villa', area: '3,363 sq.ft.', price: '₹2.75 Crs onwards*' },
         { type: '2 BHK · Apartment', area: '1,380 sq.ft.', price: '₹99 Lacs onwards*' },
         { type: '3 BHK · Apartment', area: '2,431 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureUrl: 'brochure/lotusmeadows.pdf',
+      brochureUrl: '/brochure/lotusmeadows.pdf',
     },
 
     specifications: {
@@ -1840,7 +1603,7 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+    location: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Saravanampatti,\nnear CHIL IT Park',
       description:
@@ -2244,7 +2007,7 @@ export const projects: Project[] = [
               title: 'Gym',
             },
             {
-              src: '/images/project/lotusmeadows/galler/Amenities/5yoga-room.jpg',
+              src: '/images/project/lotusmeadows/gallery/Amenities/5yoga-room.jpg',
               title: 'Yoga Room',
             },
             {
@@ -2390,9 +2153,11 @@ export const projects: Project[] = [
 
   {
     slug: '4bhk-villas-for-sale-coimbatore-central-16',
-  seo:{
-      title:"Infinium Central 16 | 4 BHK Luxury Villas, Ramanathapuram",
-      description:"16 Mediterranean-inspired 4 BHK villas (3,600-4,300 sq.ft) on the grounds of Central Studios, off Trichy Road. 100% Vaastu, private gardens."
+    seo: {
+      image: '/images/home/core/central16.webp',
+      title: 'Infinium Central 16 | 4 BHK Luxury Villas, Ramanathapuram',
+      description:
+        '16 Mediterranean-inspired 4 BHK villas (3,600-4,300 sq.ft) on the grounds of Central Studios, off Trichy Road. 100% Vaastu, private gardens.',
     },
     hero: {
       bannerImage: '/images/project/central16/hero/hero.webp',
@@ -2411,7 +2176,7 @@ export const projects: Project[] = [
     },
 
     overview: {
-      logoSrc:'/logo/central16.png',
+      logoSrc: '/logo/central16.png',
       eyebrow: 'THE RESIDENCES / CENTRAL 16',
       title: 'On the grounds of\nCentral Studios.',
       description:
@@ -2425,13 +2190,13 @@ export const projects: Project[] = [
       reraNumber: 'RERA: TN/11/building/00261/2023',
     },
 
-    homes: {
+    configurations: {
       eyebrow: 'THE HOMES',
       title: 'Sixteen villas.\nSixteen families.',
       image: '/images/project/central16/configuration/building.webp',
       sketch: '/images/project/central16/configuration/building-lines.svg',
       imageAlt: 'Infinium Central 16 villas',
-      homes: [
+      configurations: [
         {
           type: '4 BHK · Villa',
           landArea: '7.4 to 9.4 cents',
@@ -2625,7 +2390,7 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+    location: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Ramanathapuram,\noff Trichy Road',
       description:
@@ -2990,19 +2755,6 @@ export const projects: Project[] = [
 
       progress: [
         {
-          id: 'site',
-          label: 'Site Progress',
-          images: [
-            '/images/project/central16/gallery/Construction/1.jpg',
-            '/images/project/central16/gallery/Construction/2.jpg',
-            '/images/project/central16/gallery/Construction/3.jpg',
-            '/images/project/central16/gallery/Construction/4.jpg',
-            '/images/project/central16/gallery/Construction/5.jpg',
-            '/images/project/central16/gallery/Construction/6.jpg',
-          ],
-        },
-
-        {
           id: 'jan-2025',
           label: 'January 2025',
           images: [
@@ -3072,9 +2824,11 @@ export const projects: Project[] = [
   /* ----------------------------- COMPLETED ------------------------------ */
   {
     slug: 'crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
-  seo:{
-      title:"Infinium Crimson Crest | 2 & 3 BHK Flats in Peelamedu",
-      description:"2 & 3 BHK apartments (1,225-1,520 sq.ft) just 2 minutes from Tidel Park, Peelamedu, Coimbatore. 130 homes, 40+ amenities and a 15,000 sq.ft clubhouse."
+    seo: {
+      image: '/images/home/core/crimson.webp',
+      title: 'Infinium Crimson Crest | 2 & 3 BHK Flats in Peelamedu',
+      description:
+        '2 & 3 BHK apartments (1,225-1,520 sq.ft) just 2 minutes from Tidel Park, Peelamedu, Coimbatore. 130 homes, 40+ amenities and a 15,000 sq.ft clubhouse.',
     },
     hero: {
       bannerImage: '/images/project/crimson/hero/hero.webp',
@@ -3094,7 +2848,7 @@ export const projects: Project[] = [
     },
 
     overview: {
-      logoSrc:'/logo/crimson.png',
+      logoSrc: '/logo/crimson.png',
       eyebrow: 'THE RESIDENCES / CRIMSON CREST',
       title: 'A home of\nhigher standards.',
       description:
@@ -3108,13 +2862,13 @@ export const projects: Project[] = [
       reraNumber: 'RERA: TN/11/Building/0478/2024',
     },
 
-    homes: {
+    configurations: {
       eyebrow: 'THE HOMES',
       title: 'Spacious, by design.',
       image: '/images/project/crimson/configuration/building.webp',
       sketch: '/images/project/crimson/configuration/building-lines.svg',
       imageAlt: 'Infinium Crimson Crest apartments',
-      homes: [
+      configurations: [
         { type: '2 BHK · Apartment', area: '1,225 sq.ft.', soldOut: true },
         { type: '3 BHK · Apartment', area: '1,520 sq.ft.', soldOut: true },
       ],
@@ -3307,7 +3061,7 @@ export const projects: Project[] = [
         },
         { name: 'Toddler’s Park', image: "/images/project/crimson/amenities/Toddler's-Park.jpg" },
         { name: 'Dining Deck', image: '/images/project/crimson/Dining-Deck.jpg' },
-        { name: 'AV Room', image: '/images/project/crimson/Theatre-Room.jpg' },
+        { name: 'AV Room', image: '/images/project/crimson/gallery/Theatre-Room.jpg' },
       ],
       groups: [
         {
@@ -3362,7 +3116,7 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+    location: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Peelamedu, two minutes\nfrom Tidel Park',
       description:
@@ -3973,9 +3727,11 @@ export const projects: Project[] = [
 
   {
     slug: 'infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
-  seo:{
-      title:"Infinium Sky 9 | 2 & 3 BHK Apartments in Goldwins",
-      description:"216 premium 2 & 3 BHK apartments in Goldwins, 2 mins off Avinashi Road. 35+ amenities, 10,000 sq.ft clubhouse. Sold out: explore our current projects."
+    seo: {
+      image: '/images/home/core/sky9.webp',
+      title: 'Infinium Sky 9 | 2 & 3 BHK Apartments in Goldwins',
+      description:
+        '216 premium 2 & 3 BHK apartments in Goldwins, 2 mins off Avinashi Road. 35+ amenities, 10,000 sq.ft clubhouse. Sold out: explore our current projects.',
     },
     hero: {
       bannerImage: '/images/project/sky9/hero/hero.webp',
@@ -3995,7 +3751,7 @@ export const projects: Project[] = [
     },
 
     overview: {
-      logoSrc:'/logo/sky9.png',
+      logoSrc: '/logo/sky9.png',
       eyebrow: 'THE RESIDENCES / SKY 9',
       title: 'Celebrate life’s\nmoments in the clouds.',
       description:
@@ -4009,18 +3765,18 @@ export const projects: Project[] = [
       reraNumber: 'RERA: TN/11/Building/0515/2024',
     },
 
-    homes: {
+    configurations: {
       eyebrow: 'THE HOMES',
       title: 'Efficiently planned.',
       image: '/images/project/sky9/configuration/building.webp',
       sketch: '/images/project/sky9/configuration/building-lines.svg',
       imageAlt: 'Infinium Sky 9 apartments',
-      homes: [
+      configurations: [
         { type: '2 BHK · Apartment', area: '827 to 1,105 sq.ft.', soldOut: true },
         { type: '3 BHK · Apartment', area: '1,375 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureUrl: '/brochure/sky-9.pdf',
+      brochureUrl: '/brochure/sky9.pdf',
     },
 
     specifications: {
@@ -4257,7 +4013,7 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+    location: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Goldwins, two minutes\noff Avinashi Road',
       description:
@@ -4499,7 +4255,7 @@ export const projects: Project[] = [
               title: 'Outdoor Gym',
             },
             {
-              src: '/images/project/sky9/gallery/Amenities/Outdoor Kids Play area.jpg ',
+              src: '/images/project/sky9/gallery/Amenities/Outdoor Kids Play area.jpg',
               title: 'Outdoor Kids Play Area',
             },
             {

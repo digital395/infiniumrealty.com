@@ -15,6 +15,10 @@
 
 # next.js
 /.next/
+/.lighthouseci/
+/lighthouse-report/
+/playwright-report/
+/test-results/
 /out/
 
 # production

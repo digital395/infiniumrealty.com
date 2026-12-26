@@ -18,7 +18,7 @@ export const HomeData = {
       location: 'GANAPATHY',
       rera: 'TNRERA/11/BLG/0060/2026',
       reraUrl: 'www.rera.tn.gov.in',
-      reraQr: '/images/home/hero/reraqr/altitude.webp',
+      reraQr: '/images/home/hero/rera-qr/altitude.png',
     },
     {
       type: 'property',
@@ -33,7 +33,7 @@ export const HomeData = {
       location: 'RAMANATHAPURAM | COIMBATORE',
       rera: 'TN/11/building/00261/2023',
       reraUrl: 'https://www.rera.tn.gov.in/',
-      reraQr: '/images/home/hero/reraqr/central16.webp',
+      reraQr: '/images/home/hero/rera-qr/central16.png',
     },
     {
       type: 'property',
@@ -48,7 +48,7 @@ export const HomeData = {
       location: 'SARAVANAMPATTI | COIMBATORE',
       rera: 'TN/11/Building/0241/2025',
       reraUrl: 'https://www.rera.tn.gov.in/',
-      reraQr: '/images/home/hero/reraqr/lotusmeadows.webp',
+      reraQr: '/images/home/hero/rera-qr/lotusmeadows.png',
     },
     {
       type: 'property',
@@ -63,7 +63,7 @@ export const HomeData = {
       location: 'OFF AVINASHI ROAD | COIMBATORE',
       rera: 'TNRERA/11/BLG/0373/2026',
       reraUrl: 'https://www.rera.tn.gov.in/',
-      reraQr: '/images/home/hero/reraqr/harmony.webp',
+      reraQr: '/images/home/hero/rera-qr/harmony.png',
     },
 
     /*
