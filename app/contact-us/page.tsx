@@ -1,57 +1,45 @@
 import type { Metadata } from 'next';
-import EnquirySection from '@/components/commons/EnquirySection';
-import LeadForm from '@/components/commons/LeadForm';
+import Hero from '@/components/common/InnerHero/hero';
+import ContactSection from '@/components/common/cta';
 import ContactIntro from '@/components/section/contact/ContactIntro';
 import ContactMethods from '@/components/section/contact/ContactMethod';
 import OfficeMap from '@/components/section/contact/OfficeMap';
-import ContactFaq from '@/components/section/contact/ContactFaq';
 import { contactContent } from '@/data/contact';
-import { enquiryContent, footerContent } from '@/components/commons/site';
-// import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/InnerHero/hero';
-import ContactSection from '@/components/common/cta';
-import { InfiniHomeData } from '@/data/infinihome';
+
+const { seo } = contactContent;
 
 export const metadata: Metadata = {
-  title: contactContent.seo.title,
-  description: contactContent.seo.description,
+  title: { absolute: seo.title },
+  description: seo.description,
+  alternates: { canonical: seo.url },
+  openGraph: {
+    type: 'website',
+    locale: seo.locale,
+    siteName: seo.siteName,
+    url: seo.url,
+    title: seo.title,
+    description: seo.description,
+    images: [{ ...seo.image }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: seo.twitterHandle || undefined,
+    creator: seo.twitterHandle || undefined,
+    title: seo.title,
+    description: seo.description,
+    images: [{ ...seo.image }],
+  },
 };
 
-// Helps Google show your address and phone in search results
-// const businessJsonLd = {
-//   "@context": "https://schema.org",
-//   "@type": "RealEstateAgent",
-//   name: "Infinium Realty",
-//   url: "https://infiniumrealty.com",
-//   telephone: footerContent.getInTouch.phones[0],
-//   email: enquiryContent.email,
-//   address: {
-//     "@type": "PostalAddress",
-//     streetAddress: "No. 1733/1, 2nd Floor, Trichy Rd, Olympus, Ramanathapuram",
-//     addressLocality: "Coimbatore",
-//     addressRegion: "Tamil Nadu",
-//     postalCode: "641045",
-//     addressCountry: "IN",
-//   },
-// };
-
 export default function ContactUsPage() {
-  const { title, hero, breadcrumbs, enquiry } = contactContent;
-  const { contact } = InfiniHomeData;
-
+const { hero, intro, methods, office,contact } = contactContent;
   return (
     <main>
-      {/* <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
-      /> */}
       <Hero {...hero} />
-      {/* <PageHero data={contactContent.hero} /> */}
-      <ContactIntro />
-      <ContactMethods />
+      <ContactIntro data={intro} />
+<ContactMethods items={methods.items} />
       <ContactSection data={contact} />
-      <OfficeMap />
-      {/* <ContactFaq /> */}
+<OfficeMap data={office} />
     </main>
   );
 }

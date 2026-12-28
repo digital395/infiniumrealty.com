@@ -12,6 +12,7 @@ export type Award = {
 };
 
 export const awardsContent = {
+  
   title: 'Awards',
   hero: {
     title: 'Awards',
@@ -28,6 +29,21 @@ export const awardsContent = {
         href: '/awards',
       },
     ],
+  },
+    seo: {
+    title: 'Awards & Recognition | Infinium Realty Coimbatore',
+    description:
+      "Infinium Realty's recognitions: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and Great Place to Work.",
+    url: 'https://infiniumrealty.com/awards',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    twitterHandle: '@infinium_realty',
+    image: {
+      url: 'https://infiniumrealty.com/images/og-default.webp',
+      width: 1200,
+      height: 630,
+      alt: 'Infinium Realty awards and recognition',
+    },
   },
     ourStory: {
     eyebrow: 'Our Story',
@@ -82,4 +98,85 @@ export const awardsContent = {
       // no logos: the card simply renders without them
     },
   ] as Award[],
-};
+    showcase: {
+    eyebrow: 'Our Recognitions',
+    heading: 'Awards & Honours',
+    imageFallback: 'Image coming soon',
+    viewButton: 'View full size',
+    viewAriaLabel: 'View {title} full screen', // {title} is replaced with the award name
+    previousLabel: 'Previous award',
+    nextLabel: 'Next award',
+    closeButton: 'Close',
+  },
+    contact: {
+    eyebrow: 'GET IN TOUCH',
+
+    heading: {
+      lineOne: "Let's Begin a Conversation.",
+    },
+
+    description:
+      "Every great living experience begins with a conversation. Whether you're exploring a home, discovering our projects or seeking more information, our team is here to help you find the right possibilities.",
+
+    details: [
+      {
+        id: 1,
+        icon: 'location',
+        title: 'Location',
+        subtitle: 'INFINIUM Corporate Office',
+        lines: ['No. 1733/1, 2nd Floor, Trichy Rd,Olympus, Ramanathapuram,Coimbatore - 641 045'],
+      },
+      {
+        id: 2,
+        icon: 'email',
+        title: 'Email',
+        value: 'sales@infiniumrealty.com',
+        href: 'mailto:sales@infiniumrealty.com',
+      },
+    ],
+
+    form: {
+      eyebrow: 'Start a Conversation',
+
+      fields: [
+        {
+          id: 'name',
+          label: 'Name',
+          placeholder: 'Your Name*',
+          type: 'text',
+          required: true,
+        },
+        {
+          id: 'email',
+          label: 'Email',
+          placeholder: 'Email Address*',
+          type: 'email',
+          required: true,
+        },
+        {
+          id: 'phone',
+          label: 'Phone',
+          placeholder: 'Phone Number*',
+          type: 'tel',
+          required: true,
+        },
+        {
+          id: 'subject',
+          label: 'Subject',
+          placeholder: 'Subject (Optional)',
+          type: 'text',
+          required: false,
+        },
+        {
+          id: 'message',
+          label: 'Message',
+          placeholder: "Tell Us What You're Looking For",
+          type: 'textarea',
+          required: false,
+        },
+      ],
+
+      button: 'Send Enquiry',
+    },
+  },
+} as const;

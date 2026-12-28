@@ -1,4 +1,17 @@
 export const InfiniHomeData = {
+    seo: {
+    title: 'Infinihome | Thoughtfully Designed Homes by Infinium',
+    description:
+      'Discover the Infinihome philosophy: homes designed with precision, purpose and possibility for every stage of life, crafted by Infinium Developers, Coimbatore.',
+    url: 'https://infiniumrealty.com/infinihome',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/common/hero.jpg',
+      alt: 'Infinihome by Infinium',
+    },
+    twitterHandle: '', // add your @handle if you have one
+  },
   hero: {
     title: 'Infinihome',
 

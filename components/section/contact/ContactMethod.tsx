@@ -1,6 +1,6 @@
 import { ArrowUpRight, Headset, Mail, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
-import { contactContent, type ContactMethod } from '@/data/contact';
+import type { ContactMethod } from '@/data/contact';
 
 const icons = { phone: Phone, whatsapp: FaWhatsapp, mail: Mail, support: Headset };
 
@@ -68,9 +68,7 @@ function MethodCard({ m }: { m: ContactMethod }) {
   );
 }
 
-export default function ContactMethods() {
-  const { items } = contactContent.methods;
-
+export default function ContactMethods({ items }: { items: ContactMethod[] }) {
   return (
     <section className="px-6 pb-10 md:px-10 md:pb-14">
       <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-4">

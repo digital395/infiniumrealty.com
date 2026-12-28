@@ -1,27 +1,43 @@
-import ContactSection from '@/components/common/cta';
-import About from '@/components/section/infinihomes/about';
-import { InfiniHomeData } from '@/data/infinihome';
-// import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/InnerHero/hero';
-import VideoSection from '@/components/section/home/video';
-import InfiniteCarousel from '@/components/section/infinihomes/infinite';
 import type { Metadata } from 'next';
+import Hero from '@/components/common/InnerHero/hero';
+import About from '@/components/section/infinihomes/about';
+import VideoSection from '@/components/section/home/video';
+import ContactSection from '@/components/common/cta';
+import { InfiniHomeData } from '@/data/infinihome';
+
+const { seo } = InfiniHomeData;
 
 export const metadata: Metadata = {
-  title: "Infinihome | Thoughtfully Designed Homes by Infinium",
-  description: "Discover the Infinihome philosophy: homes designed with precision, purpose and possibility for every stage of life, crafted by Infinium Developers, Coimbatore.",
+  title: { absolute: seo.title },
+  description: seo.description,
+  alternates: { canonical: seo.url },
+  openGraph: {
+    type: 'website',
+    locale: seo.locale,
+    siteName: seo.siteName,
+    url: seo.url,
+    title: seo.title,
+    description: seo.description,
+    images: [{ ...seo.image }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: seo.twitterHandle || undefined,
+    creator: seo.twitterHandle || undefined,
+    title: seo.title,
+    description: seo.description,
+    images: [{ ...seo.image }],
+  },
 };
 
 export default function AboutUs() {
-  const { hero, contact, about } = InfiniHomeData;
+  const { hero, about, contact } = InfiniHomeData;
 
   return (
-    <main >
+    <main>
       <Hero {...hero} />
-      {/* <PageHero data={InfiniHomeData.hero} /> */}
       <About data={about} />
       <VideoSection />
-      {/* <InfiniteCarousel /> */}
       <ContactSection data={contact} />
     </main>
   );

@@ -1,11 +1,8 @@
-import type { Metadata } from 'next';
 import { LegalPage } from '@/components/section/legal/page';
-import { privacy } from '@/data/privacy';
+import { privacy, privacySeo } from '@/data/privacy';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Infinium Realty',
-  description:'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
-};
+export const metadata = buildMetadata(privacySeo);
 
 export default function PrivacyPolicyPage() {
   return <LegalPage doc={privacy} />;

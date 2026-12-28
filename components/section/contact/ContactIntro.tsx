@@ -1,7 +1,11 @@
-import { contactContent } from '@/data/contact';
+import type { contactContent } from '@/data/contact';
 
-export default function ContactIntro() {
-  const { label, heading, subheading } = contactContent.intro;
+type ContactIntroProps = {
+  data: (typeof contactContent)['intro'];
+};
+
+export default function ContactIntro({ data }: ContactIntroProps) {
+  const { label, heading, subheading } = data;
 
   return (
     <section className="px-6 pt-14 pb-10 md:px-10 md:pt-20 md:pb-14">

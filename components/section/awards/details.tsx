@@ -2,9 +2,14 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { awardsContent, type Award } from '@/data/awards';
+import type { awardsContent, Award } from '@/data/awards'; // types only
 
 const chevron = { prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7' };
+
+type AwardsShowcaseProps = {
+  data: (typeof awardsContent)['showcase'];
+  awards: Award[];
+};
 
 function Logo({ src, alt }: { src?: string; alt: string }) {
   if (!src) return null;
@@ -15,11 +20,12 @@ function Logo({ src, alt }: { src?: string; alt: string }) {
   );
 }
 
-export default function AwardsShowcase({ awards = awardsContent.awards }: { awards?: Award[] }) {
+export default function AwardsShowcase({ data: text, awards }: AwardsShowcaseProps) {
   const [open, setOpen] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   if (!awards.length) return null;
+
 
   const current = awards[open] ?? awards[0];
   const step = (by: number) => setOpen((i) => (i + by + awards.length) % awards.length);
@@ -31,8 +37,8 @@ export default function AwardsShowcase({ awards = awardsContent.awards }: { awar
   return (
     <section className="overflow-hidden bg-[radial-gradient(ellipse_at_top,#2a25a8_0%,#141160_45%,#0a0838_100%)] px-4 py-16 text-white md:py-24">
       <header className="mx-auto max-w-3xl text-center">
-        <p className="text-sm tracking-[0.35em] text-[#e6c47a] uppercase">Our Recognitions</p>
-        <h2 className="mt-4 text-4xl font-semibold sm:text-5xl lg:text-6xl">Awards &amp; Honours</h2>
+        <p className="text-sm tracking-[0.35em] text-[#e6c47a] uppercase">{text.eyebrow}</p>
+        <h2 className="mt-4 text-4xl font-semibold sm:text-5xl lg:text-6xl">{text.heading}</h2>
         <span className="mx-auto mt-6 block h-px w-32 bg-linear-to-r from-transparent via-[#e6c47a] to-transparent" />
       </header>
 
@@ -45,7 +51,7 @@ export default function AwardsShowcase({ awards = awardsContent.awards }: { awar
               <button
                 type="button"
                 onClick={() => view(i)}
-                aria-label={`View ${award.title} full screen`}
+                aria-label={text.viewAriaLabel.replace('{title}', award.title)}
                 className={`group relative block w-full cursor-zoom-in rounded-3xl bg-linear-to-br from-[#f6e2a8] via-[#b8893b] to-[#f1d48f] p-1 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] transition duration-500 hover:-translate-y-2 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transform-none lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}
               >
                 <span className="relative block aspect-568/455 overflow-hidden rounded-[1.3rem] bg-[#0d0a45]">
@@ -60,12 +66,12 @@ export default function AwardsShowcase({ awards = awardsContent.awards }: { awar
                     />
                   ) : (
                     <span className="flex h-full items-center justify-center text-white/50">
-                      Image coming soon
+                      {text.imageFallback}
                     </span>
                   )}
                 </span>
                 <span className="absolute right-4 bottom-4 rounded-full bg-black/60 px-4 py-2 text-xs backdrop-blur sm:text-sm">
-                  View full size
+                  {text.viewButton}
                 </span>
               </button>
 
@@ -124,7 +130,7 @@ export default function AwardsShowcase({ awards = awardsContent.awards }: { awar
             <button
               key={dir}
               type="button"
-              aria-label={dir === 'prev' ? 'Previous award' : 'Next award'}
+              aria-label={dir === 'prev' ? text.previousLabel : text.nextLabel}
               onClick={() => step(dir === 'prev' ? -1 : 1)}
               className={`grid size-12 cursor-pointer place-items-center rounded-full border border-white/30 hover:bg-white/15 ${dir === 'next' ? 'order-3' : ''}`}
             >
@@ -138,7 +144,7 @@ export default function AwardsShowcase({ awards = awardsContent.awards }: { awar
             onClick={() => dialogRef.current?.close()}
             className="order-2 cursor-pointer rounded-full bg-white px-8 py-3 font-semibold text-[#141160]"
           >
-            Close
+            {text.closeButton}
           </button>
         </div>
       </dialog>

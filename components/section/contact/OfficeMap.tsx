@@ -1,9 +1,21 @@
 import { Clock, MapPin, ArrowUpRight } from 'lucide-react';
-import { contactContent } from '@/data/contact';
+import type { contactContent } from '@/data/contact';
 
-export default function OfficeMap() {
-  const { label, heading, address, hours, directionsHref, directionsLabel, mapEmbedSrc } =
-    contactContent.office;
+type OfficeMapProps = {
+  data: (typeof contactContent)['office'];
+};
+
+export default function OfficeMap({ data }: OfficeMapProps) {
+  const {
+    label,
+    heading,
+    address,
+    hours,
+    directionsHref,
+    directionsLabel,
+    mapEmbedSrc,
+    mapTitle,
+  } = data;
 
   return (
     <section className="px-6 pb-14 md:px-10 md:pb-20">

@@ -111,6 +111,19 @@ const nriFaq: NriFaqData = {
 };
 
 export const nriData = {
+    seo: {
+    title: 'NRI Property in Coimbatore | Flats & Villas for NRIs',
+    description:
+      'NRI desk for buying flats & villas in Coimbatore: transparent pricing, remote-friendly booking, paperwork guidance and regular construction updates.',
+    url: 'https://infiniumrealty.com/nri',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/common/hero.jpg',
+      alt: 'NRI property in Coimbatore by Infinium Realty',
+    },
+    twitterHandle: '', // add your @handle if you have one
+  },
   hero: {
     title: 'NRI',
     homeLabel: 'Home',

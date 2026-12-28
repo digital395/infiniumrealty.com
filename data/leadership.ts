@@ -20,7 +20,19 @@ export type Value = {
 export const leadershipContent = {
   title: 'Leadership',
   // hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Leadership banner" },
-
+  seo: {
+    title: 'Leadership Team | Infinium Realty, Coimbatore',
+    description:
+      'Meet the leadership behind Infinium: MD D. Senthil Kumar, Directors P. K. Karthikeyan and P. G. Nagadevi, and Vice President Adharsh Gukan.',
+    url: 'https://infiniumrealty.com/leadership',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/common/hero.jpg',
+      alt: 'Infinium Realty leadership team',
+    },
+    twitterHandle: '', // add your @handle if you have one
+  },
   hero: {
     title: 'Leadership',
 
@@ -39,8 +51,8 @@ export const leadershipContent = {
   },
   team: {
     label: 'The People Behind Infinium',
-    heading: ['Shared vision.', 'Individual perspectives.'],
-    members: [
+    heading: ['Shared vision.', 'Individual perspectives.'] as string[],
+        members: [
       {
         id: 'senthil-kumar',
         name: 'D. Senthil Kumar',
@@ -136,4 +148,75 @@ export const leadershipContent = {
       },
     ] as Value[],
   },
-};
+    contact: {
+    eyebrow: 'GET IN TOUCH',
+
+    heading: {
+      lineOne: "Let's Begin a Conversation.",
+    },
+
+    description:
+      "Every great living experience begins with a conversation. Whether you're exploring a home, discovering our projects or seeking more information, our team is here to help you find the right possibilities.",
+
+    details: [
+      {
+        id: 1,
+        icon: 'location',
+        title: 'Location',
+        subtitle: 'INFINIUM Corporate Office',
+        lines: ['No. 1733/1, 2nd Floor, Trichy Rd,Olympus, Ramanathapuram,Coimbatore - 641 045'],
+      },
+      {
+        id: 2,
+        icon: 'email',
+        title: 'Email',
+        value: 'sales@infiniumrealty.com',
+        href: 'mailto:sales@infiniumrealty.com',
+      },
+    ],
+
+    form: {
+      eyebrow: 'Start a Conversation',
+
+      fields: [
+        {
+          id: 'name',
+          label: 'Name',
+          placeholder: 'Your Name*',
+          type: 'text',
+          required: true,
+        },
+        {
+          id: 'email',
+          label: 'Email',
+          placeholder: 'Email Address*',
+          type: 'email',
+          required: true,
+        },
+        {
+          id: 'phone',
+          label: 'Phone',
+          placeholder: 'Phone Number*',
+          type: 'tel',
+          required: true,
+        },
+        {
+          id: 'subject',
+          label: 'Subject',
+          placeholder: 'Subject (Optional)',
+          type: 'text',
+          required: false,
+        },
+        {
+          id: 'message',
+          label: 'Message',
+          placeholder: "Tell Us What You're Looking For",
+          type: 'textarea',
+          required: false,
+        },
+      ],
+
+      button: 'Send Enquiry',
+    },
+  },
+}as const;

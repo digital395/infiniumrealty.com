@@ -1,4 +1,17 @@
 export const projectOverviewData = {
+    seo: {
+    title: 'Residential Projects in Coimbatore | Infinium Realty',
+    description:
+      "Browse Infinium's ongoing and completed apartments & villas in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9.",
+    url: 'https://infiniumrealty.com/projects',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/common/hero.jpg',
+      alt: 'Infinium Realty residential projects in Coimbatore',
+    },
+    twitterHandle: '',
+  },
   hero: {
     title: 'Our Projects',
     homeLabel: 'Home',

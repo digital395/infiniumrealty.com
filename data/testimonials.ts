@@ -1,6 +1,26 @@
+export type Testimonial = {
+  id: string;
+  name: string;
+  location: string;
+  quote: string;
+  avatar?: string;
+};
+
 export const pageContent = {
   title: 'Testimonials',
-
+  seo: {
+    title: 'Customer Reviews & Testimonials | Infinium Realty',
+    description:
+      'Hear from Infinium homeowners in Coimbatore: real stories on build quality, transparency and timely delivery, plus video testimonials.',
+    url: 'https://infiniumrealty.com/testimonials',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/testimonials/story.jpg',
+      alt: 'Happy family at home',
+    },
+    twitterHandle: '', // add your @handle if you have one
+  },
   hero: {
     title: 'Testimonials',
 
@@ -87,7 +107,7 @@ export const pageContent = {
   },
   testimonials: {
     label: 'Our Story',
-    heading: ['WORDS FROM OUR HOMEOWNERS'],
+   heading: ['WORDS FROM OUR HOMEOWNERS'] as string[],
     items: [
       {
         id: 't1',
@@ -129,7 +149,8 @@ export const pageContent = {
         quote:
           'The finishing touches show their dedication to quality. The team worked diligently to meet our standards. The crew was on time, hardworking, and professional. The work quality exceeded our expectations.',
       },
-    ],
+     ] as Testimonial[],
+
   },
   enquiry: {
     heading: 'Let Our Team Help Plan Your Perfect Stay',
@@ -138,4 +159,76 @@ export const pageContent = {
     address: 'No. 1733/1, 2nd Floor, Trichy Rd, Olympus, Ramanathapuram, Coimbatore 641 045',
     email: 'sales@infiniumrealty.com',
   },
-};
+  
+  contact: {
+    eyebrow: 'GET IN TOUCH',
+
+    heading: {
+      lineOne: "Let's Begin a Conversation.",
+    },
+
+    description:
+      "Every great living experience begins with a conversation. Whether you're exploring a home, discovering our projects or seeking more information, our team is here to help you find the right possibilities.",
+
+    details: [
+      {
+        id: 1,
+        icon: 'location',
+        title: 'Location',
+        subtitle: 'INFINIUM Corporate Office',
+        lines: ['No. 1733/1, 2nd Floor, Trichy Rd,Olympus, Ramanathapuram,Coimbatore - 641 045'],
+      },
+      {
+        id: 2,
+        icon: 'email',
+        title: 'Email',
+        value: 'sales@infiniumrealty.com',
+        href: 'mailto:sales@infiniumrealty.com',
+      },
+    ],
+
+    form: {
+      eyebrow: 'Start a Conversation',
+
+      fields: [
+        {
+          id: 'name',
+          label: 'Name',
+          placeholder: 'Your Name*',
+          type: 'text',
+          required: true,
+        },
+        {
+          id: 'email',
+          label: 'Email',
+          placeholder: 'Email Address*',
+          type: 'email',
+          required: true,
+        },
+        {
+          id: 'phone',
+          label: 'Phone',
+          placeholder: 'Phone Number*',
+          type: 'tel',
+          required: true,
+        },
+        {
+          id: 'subject',
+          label: 'Subject',
+          placeholder: 'Subject (Optional)',
+          type: 'text',
+          required: false,
+        },
+        {
+          id: 'message',
+          label: 'Message',
+          placeholder: "Tell Us What You're Looking For",
+          type: 'textarea',
+          required: false,
+        },
+      ],
+
+      button: 'Send Enquiry',
+    },
+  },
+}as const;

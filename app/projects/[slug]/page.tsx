@@ -10,9 +10,8 @@ import Hero from '@/components/section/project/details/hero';
 import Location from '@/components/section/project/details/location';
 import Overview from '@/components/section/project/details/overview';
 import Specifications from '@/components/section/project/details/specifications';
-import { contact, getProjectBySlug, projects } from '@/data/project';
-
-const DEFAULT_SEO_IMAGE = '/images/og-default.webp';
+import { contact, getProjectBySlug, getProjectSeo, projects } from '@/data/project';
+import { buildMetadata } from '@/lib/seo';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -26,27 +25,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  if (!project) return {};
-
-  const { title, description, image = DEFAULT_SEO_IMAGE } = project.seo;
-  const url = `/projects/${slug}`;
-  const images = [{ url: image, alt: title }];
-
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      images,
-      siteName: 'Infinium Realty',
-      locale: 'en_IN',
-      type: 'website',
-    },
-    twitter: { card: 'summary_large_image', title, description, images },
-  };
+  return project ? buildMetadata(getProjectSeo(project)) : {};
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -67,7 +46,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   } = project;
 
   return (
-    <div >
+    <div>
       {hero && <Hero project={project} />}
       {overview && <Overview {...overview} />}
       {configurations && <Configurations {...configurations} />}

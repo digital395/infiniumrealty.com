@@ -118,6 +118,7 @@ export type Project = {
     title: string;
     description: string;
     image?: string;
+    imageAlt?: string;
   };
 
   hero?: {

@@ -7,6 +7,14 @@ const r = (label: string, value: string | string[]): SpecRow => ({ label, value 
 /** comparison row (one value per column) */
 const c = (label: string, ...values: string[]): SpecRow => ({ label, values });
 
+const SITE_URL = 'https://infiniumrealty.com';
+
+const seoDefaults = {
+  siteName: 'Infinium Realty',
+  locale: 'en_IN',
+  image: '/images/og-default.webp',
+  twitterHandle: '',
+};
 export const projects: Project[] = [
   /* ------------------------------ ONGOING ------------------------------ */
   {
@@ -14,6 +22,7 @@ export const projects: Project[] = [
     seo: {
       image: '/images/home/core/harmony.webp',
       title: 'Infinium Harmony | 3 BHK Villas & Flats, Avinashi Road',
+      imageAlt: 'Infinium Harmony villas and apartments off Avinashi Road, Coimbatore',
       description:
         '3 BHK apartments and 3 & 4 BHK villas in a gated community off Avinashi Road, opposite Reeds World School. Near the airport & Kalapatti IT corridor.',
     },
@@ -763,6 +772,7 @@ export const projects: Project[] = [
     seo: {
       image: '/images/home/core/altitude.webp',
       title: 'Infinium Altitude | 2, 3, 3.5 & 4 BHK Flats in Ganapathy',
+      imageAlt: 'Infinium Altitude apartments in Ganapathy, Coimbatore',
       description:
         'Premium 2, 3, 3.5 & 4 BHK apartments on Sathy Road, Ganapathy, Coimbatore. 4.13 acres, 232 homes, 50+ amenities. Starting ₹1.07 Cr. Book a site visit.',
     },
@@ -1191,6 +1201,7 @@ export const projects: Project[] = [
     seo: {
       image: '/images/home/core/lotusmeadows.webp',
       title: 'Infinium Lotus Meadows | Villas & Flats, Saravanampatti',
+      imageAlt: 'Infinium Lotus Meadows villas and apartments in Saravanampatti',
       description:
         '2 BHK apartments and 3 & 4 BHK villas ~2 km from CHIL IT Park, Saravanampatti. 4.21 acres, 60% open space, 10,000 sq.ft clubhouse. Apartments from ₹99 Lacs.',
     },
@@ -2155,6 +2166,7 @@ export const projects: Project[] = [
     slug: '4bhk-villas-for-sale-coimbatore-central-16',
     seo: {
       image: '/images/home/core/central16.webp',
+      imageAlt: 'Infinium Central 16 villas in Ramanathapuram, Coimbatore',
       title: 'Infinium Central 16 | 4 BHK Luxury Villas, Ramanathapuram',
       description:
         '16 Mediterranean-inspired 4 BHK villas (3,600-4,300 sq.ft) on the grounds of Central Studios, off Trichy Road. 100% Vaastu, private gardens.',
@@ -2827,6 +2839,7 @@ export const projects: Project[] = [
     seo: {
       image: '/images/home/core/crimson.webp',
       title: 'Infinium Crimson Crest | 2 & 3 BHK Flats in Peelamedu',
+      imageAlt: 'Infinium Crimson Crest apartments in Peelamedu, Coimbatore',
       description:
         '2 & 3 BHK apartments (1,225-1,520 sq.ft) just 2 minutes from Tidel Park, Peelamedu, Coimbatore. 130 homes, 40+ amenities and a 15,000 sq.ft clubhouse.',
     },
@@ -3729,6 +3742,7 @@ export const projects: Project[] = [
     slug: 'infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
     seo: {
       image: '/images/home/core/sky9.webp',
+      imageAlt: 'Infinium Sky 9 apartments in Goldwins, Coimbatore',
       title: 'Infinium Sky 9 | 2 & 3 BHK Apartments in Goldwins',
       description:
         '216 premium 2 & 3 BHK apartments in Goldwins, 2 mins off Avinashi Road. 35+ amenities, 10,000 sq.ft clubhouse. Sold out: explore our current projects.',
@@ -4597,4 +4611,17 @@ export const contact: ContactData = {
 
 export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+export function getProjectSeo(project: Project) {
+  const { title, description, image = seoDefaults.image, imageAlt = title } = project.seo;
+
+  return {
+    title,
+    description,
+    url: `${SITE_URL}/projects/${project.slug}`,
+    siteName: seoDefaults.siteName,
+    locale: seoDefaults.locale,
+    image: { url: `${SITE_URL}${image}`, alt: imageAlt },
+    twitterHandle: seoDefaults.twitterHandle,
+  };
 }
