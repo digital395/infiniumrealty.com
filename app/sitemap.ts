@@ -31,22 +31,11 @@ const pages: Entry[] = [
   { path: '/terms-and-conditions', changeFrequency: 'yearly', priority: 0.4 },
 ];
 
-// Projects not listed here get weekly / 0.9
-const projectSettings: Record<string, Pick<Entry, 'changeFrequency' | 'priority'>> = {
-  'crimson-crest-2-3bhk-apartments-peelamedu-coimbatore': {
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  },
-  'infinium-sky-9-luxury-2-3bhk-apartments-coimbatore': {
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  },
-};
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries: Entry[] = projects.map(({ slug }) => ({
     path: `/projects/${slug}`,
-    ...(projectSettings[slug] ?? { changeFrequency: 'weekly', priority: 0.9 }),
+    changeFrequency: 'weekly',
+    priority: 0.9,
   }));
 
   const blogEntries: Entry[] = getAllPosts().map(({ slug, isoDate }) => ({
