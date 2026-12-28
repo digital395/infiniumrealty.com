@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { getAllPosts } from '@/data/blogs';
+import { projects } from '@/data/project';
 
 const BASE_URL = 'https://infiniumrealty.com';
 
@@ -10,8 +12,7 @@ type Entry = {
   lastModified?: string;
 };
 
-// Priorities come from Infinium_SEO.xlsx.
-const entries: Entry[] = [
+const pages: Entry[] = [
   // Core pages
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/projects', changeFrequency: 'weekly', priority: 0.9 },
@@ -20,38 +21,42 @@ const entries: Entry[] = [
   { path: '/nri', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact-us', changeFrequency: 'yearly', priority: 0.7 },
   { path: '/blogs', changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/careers', changeFrequency: 'weekly', priority: 0.5 },
   { path: '/testimonials', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/awards', changeFrequency: 'yearly', priority: 0.4 },
-  { path: '/team', changeFrequency: 'yearly', priority: 0.4 },
-
-  // Projects
-  { path: '/projects/infinium-altitude-apartments', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/projects/infinium-harmony', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/projects/infinium-lotus-meadows', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/projects/4bhk-villas-for-sale-coimbatore-central-16', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore', changeFrequency: 'monthly', priority: 0.6 },
-
-  // Blog posts
-  { path: '/blogs/property-investment-in-coimbatore-apartments-investment', changeFrequency: 'monthly', priority: 0.6, lastModified: '2026-10-25' },
-  { path: '/blogs/gated-community-apartments-coimbatore-infinium', changeFrequency: 'monthly', priority: 0.6, lastModified: '2026-10-20' },
-  { path: '/blogs/future-ready-homes-coimbatore-infinium', changeFrequency: 'monthly', priority: 0.6, lastModified: '2026-10-15' },
-  { path: '/blogs/high-rise-living-coimbatore-luxury-apartments', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/blogs/modern-living-apartments-coimbatore-infinium', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/blogs/multi-functional-home-flexible-design-guide', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/blogs/what-infiniums-customers-say-real-stories', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/blogs/ganapathy-vs-saravanampatti-coimbatore-micro-markets', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/blogs/inside-infiniums-design-philosophy-aspirational-living', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/blogs/real-estate-investment-in-coimbatore-guide', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/blogs/smart-home-energy-efficient-blueprint', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/leadership', changeFrequency: 'yearly', priority: 0.4 },
 
   // Legal
   { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/terms-and-conditions', changeFrequency: 'yearly', priority: 0.4 },
 ];
 
+// Projects not listed here get weekly / 0.9
+const projectSettings: Record<string, Pick<Entry, 'changeFrequency' | 'priority'>> = {
+  'crimson-crest-2-3bhk-apartments-peelamedu-coimbatore': {
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  },
+  'infinium-sky-9-luxury-2-3bhk-apartments-coimbatore': {
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  },
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return entries.map(({ path, lastModified, ...rest }) => ({
+  const projectEntries: Entry[] = projects.map(({ slug }) => ({
+    path: `/projects/${slug}`,
+    ...(projectSettings[slug] ?? { changeFrequency: 'weekly', priority: 0.9 }),
+  }));
+
+  const blogEntries: Entry[] = getAllPosts().map(({ slug, isoDate }) => ({
+    path: `/blogs/${slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+    lastModified: isoDate,
+  }));
+
+  return [...pages, ...projectEntries, ...blogEntries].map(({ path, lastModified, ...rest }) => ({
     url: path === '/' ? BASE_URL : `${BASE_URL}${path}`,
     ...(lastModified ? { lastModified } : {}),
     ...rest,
