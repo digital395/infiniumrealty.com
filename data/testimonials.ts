@@ -78,7 +78,7 @@ export const pageContent = {
       'Discover the experiences of our homeowners and hear what makes their journey with Infinium special.',
     ],
     image: {
-      src: '/images/testimonials/story.jpg',
+      src: '/images/testimonials/story.jpeg',
       alt: 'Happy family at home',
     },
   },

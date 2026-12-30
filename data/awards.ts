@@ -86,7 +86,7 @@ export const awardsContent = {
       'From natural light and ventilation to greenery and open space, we believe every detail can make daily life more meaningful.',
     ],
     image: {
-      src: '/images/awards/Aspirational living.webp',
+      src: '/images/awards/story.png',
       alt: 'Aspirational living',
     },
   },
