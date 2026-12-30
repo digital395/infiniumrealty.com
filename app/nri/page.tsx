@@ -5,37 +5,18 @@ import NriFaq from '@/components/section/nri/faq';
 import NriIntro from '@/components/section/nri/intro';
 import NriWhy from '@/components/section/nri/why';
 import { nriData } from '@/data/nri';
+import { buildMetadata } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
-const { seo } = nriData;
+export const metadata = buildMetadata(nriData.seo);
 
-export const metadata: Metadata = {
-  title: { absolute: seo.title },
-  description: seo.description,
-  alternates: { canonical: seo.url },
-  openGraph: {
-    type: 'website',
-    locale: seo.locale,
-    siteName: seo.siteName,
-    url: seo.url,
-    title: seo.title,
-    description: seo.description,
-    images: [{ ...seo.image }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: seo.twitterHandle || undefined,
-    creator: seo.twitterHandle || undefined,
-    title: seo.title,
-    description: seo.description,
-    images: [{ ...seo.image }],
-  },
-};
 
 export default function NriPage() {
   const { hero, intro, why, faq, contact } = nriData;
 
   return (
     <main>
+      <JsonLd data={nriData.schema} />
       <Hero {...hero} />
       <NriIntro data={intro} />
       <NriWhy data={why} />

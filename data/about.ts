@@ -1,18 +1,52 @@
 export const AboutData = {
-  seo: {
-    title: 'About Infinium Realty | Builders in Coimbatore',
-    description:
-      'Know Infinium Realty, a Coimbatore developer creating vibrant, sustainable homes built on transparency, quality, customer-first service and thoughtful design.',
+   seo: {
+    title: 'About Infinium Realty | Real Estate Developers Coimbatore',
+    description: 'Meet Infinium Realty, a Coimbatore developer building sustainable, vibrant homes with transparency, quality and a customer-first approach.',
+    keywords: [
+      'real estate developers in Coimbatore',
+      'best builders in Coimbatore',
+      'residential builders in Coimbatore',
+    ],
     url: 'https://infiniumrealty.com/about-us',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
-    twitterHandle: '@infinium_realty',
     image: {
-      url: 'https://infiniumrealty.com/images/og-default.webp',
-      width: 1200,
-      height: 630,
-      alt: 'Infinium Realty - Premium Homes in Coimbatore',
+      url: 'https://infiniumrealty.com/images/about/about.webp',
+      alt: 'Sustainable living space designed by Infinium Realty',
     },
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        url: 'https://infiniumrealty.com/about-us',
+        name: 'About Infinium Realty | Real Estate Developers Coimbatore',
+        description: 'Meet Infinium Realty, a Coimbatore developer building sustainable, vibrant homes with transparency, quality and a customer-first approach.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/about/about.webp',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'About Us',
+            item: 'https://infiniumrealty.com/about-us',
+          },
+        ],
+      },
+    ],
   },
   hero: {
     title: 'About Us',

@@ -7,12 +7,11 @@ import { blogCategories, blogsPageContent as c, getBlogCards } from '@/data/blog
 import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
-import { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
-export const metadata: Metadata = {
-  title: "Real Estate Blog | Coimbatore Property Insights | Infinium",
-  description: "Property insights for Coimbatore homebuyers: investment guides, micro-market comparisons, gated community living and home design ideas from Infinium Realty.",
-};
+export const metadata = buildMetadata(c.seo);
+
 
 export default function BlogsPage() {
   const { contact } = InfiniHomeData;
@@ -20,6 +19,7 @@ export default function BlogsPage() {
 
   return (
     <main className="overflow-x-hidden">
+      <JsonLd data={c.schema} />
       <Hero {...c.hero} />
 
       <BlogsSection

@@ -1,4 +1,37 @@
 export const HomeData = {
+  seo: {
+    title: 'Flats & Villas for Sale in Coimbatore | Infinium Realty',
+    description: 'Buy RERA-registered 2, 3 & 4 BHK apartments and luxury villas in Coimbatore from Infinium Realty. Explore Ganapathy, Saravanampatti and more.',
+    keywords: [
+      'flats for sale in Coimbatore',
+      'villas for sale in Coimbatore',
+      'apartments in Coimbatore',
+      'builders in Coimbatore',
+    ],
+    url: 'https://infiniumrealty.com',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/og-default.webp',
+      alt: 'Premium apartments and villas in Coimbatore by Infinium Realty',
+    },
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        url: 'https://infiniumrealty.com',
+        name: 'Flats & Villas for Sale in Coimbatore | Infinium Realty',
+        description: 'Buy RERA-registered 2, 3 & 4 BHK apartments and luxury villas in Coimbatore from Infinium Realty. Explore Ganapathy, Saravanampatti and more.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/og-default.webp',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+    ],
+  },
    heroLabels: {
     rera: 'RERA',
     reraQrAlt: 'RERA QR code',

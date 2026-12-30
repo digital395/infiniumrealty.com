@@ -12,7 +12,54 @@ export type Award = {
 };
 
 export const awardsContent = {
-  
+    seo: {
+    title: 'Awards & Recognition | Infinium Realty, Coimbatore',
+    description: 'Infinium Realty awards: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and more.',
+    keywords: [
+      'Infinium Realty awards',
+      'award winning developer Coimbatore',
+    ],
+    url: 'https://infiniumrealty.com/awards',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/awards/real-estate.jpg',
+      alt: 'Real Estate Developer of the Year 2025 award',
+    },
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        url: 'https://infiniumrealty.com/awards',
+        name: 'Awards & Recognition | Infinium Realty, Coimbatore',
+        description: 'Infinium Realty awards: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and more.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/awards/real-estate.jpg',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Awards',
+            item: 'https://infiniumrealty.com/awards',
+          },
+        ],
+      },
+    ],
+  },
   title: 'Awards',
   hero: {
     title: 'Awards',
@@ -30,21 +77,7 @@ export const awardsContent = {
       },
     ],
   },
-    seo: {
-    title: 'Awards & Recognition | Infinium Realty Coimbatore',
-    description:
-      "Infinium Realty's recognitions: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and Great Place to Work.",
-    url: 'https://infiniumrealty.com/awards',
-    siteName: 'Infinium Realty',
-    locale: 'en_IN',
-    twitterHandle: '@infinium_realty',
-    image: {
-      url: 'https://infiniumrealty.com/images/og-default.webp',
-      width: 1200,
-      height: 630,
-      alt: 'Infinium Realty awards and recognition',
-    },
-  },
+  
     ourStory: {
     eyebrow: 'Our Story',
     headingLines: ['A considered approach.', 'A richer way to live.'],

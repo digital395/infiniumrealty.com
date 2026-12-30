@@ -56,10 +56,54 @@ export const blogsPageContent = {
     loadMoreLabel: 'Load more',
     pageSize: 9,
   },
-  seo: {
-    title: 'Blogs | Infinium Realty',
-    description:
-      'Insights on Coimbatore real estate, home design, construction and property investment from the Infinium team.',
+    seo: {
+    title: 'Coimbatore Real Estate Blog & Buying Guides | Infinium',
+    description: 'Coimbatore property insights from Infinium Realty: investment guides, locality comparisons, gated community living and home design ideas.',
+    keywords: [
+      'Coimbatore real estate blog',
+      'property investment in Coimbatore',
+      'home buying guide Coimbatore',
+    ],
+    url: 'https://infiniumrealty.com/blogs',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/about/philosophy/aspirational.webp',
+      alt: 'Home buying guides from Infinium Realty',
+    },
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        url: 'https://infiniumrealty.com/blogs',
+        name: 'Coimbatore Real Estate Blog & Buying Guides | Infinium',
+        description: 'Coimbatore property insights from Infinium Realty: investment guides, locality comparisons, gated community living and home design ideas.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/aspirational.webp',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blogs',
+            item: 'https://infiniumrealty.com/blogs',
+          },
+        ],
+      },
+    ],
   },
 };
 

@@ -112,17 +112,53 @@ const nriFaq: NriFaqData = {
 
 export const nriData = {
     seo: {
-    title: 'NRI Property in Coimbatore | Flats & Villas for NRIs',
-    description:
-      'NRI desk for buying flats & villas in Coimbatore: transparent pricing, remote-friendly booking, paperwork guidance and regular construction updates.',
+    title: 'NRI Property in Coimbatore: Flats & Villas | Infinium',
+    description: 'Buy a home in Coimbatore from abroad. Infinium’s NRI desk helps with documents, NRE/NRO payments, remote booking and construction updates.',
+    keywords: [
+      'NRI property in Coimbatore',
+      'NRI flats in Coimbatore',
+      'buy property in Coimbatore from abroad',
+    ],
     url: 'https://infiniumrealty.com/nri',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
     image: {
-      url: 'https://infiniumrealty.com/images/common/hero.jpg',
-      alt: 'NRI property in Coimbatore by Infinium Realty',
+      url: 'https://infiniumrealty.com/images/nri/about.webp',
+      alt: 'Infinium home in Coimbatore for NRI buyers',
     },
-    twitterHandle: '', // add your @handle if you have one
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        url: 'https://infiniumrealty.com/nri',
+        name: 'NRI Property in Coimbatore: Flats & Villas | Infinium',
+        description: 'Buy a home in Coimbatore from abroad. Infinium’s NRI desk helps with documents, NRE/NRO payments, remote booking and construction updates.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/nri/about.webp',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'NRI',
+            item: 'https://infiniumrealty.com/nri',
+          },
+        ],
+      },
+    ],
   },
   hero: {
     title: 'NRI',

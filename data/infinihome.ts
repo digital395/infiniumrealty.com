@@ -1,16 +1,52 @@
 export const InfiniHomeData = {
-    seo: {
-    title: 'Infinihome | Thoughtfully Designed Homes by Infinium',
-    description:
-      'Discover the Infinihome philosophy: homes designed with precision, purpose and possibility for every stage of life, crafted by Infinium Developers, Coimbatore.',
+     seo: {
+    title: 'Infinihome: Thoughtfully Designed Homes | Infinium',
+    description: 'Discover Infinihome, the Infinium approach to home design built on precision, purpose and possibility, for families in Coimbatore.',
+    keywords: [
+      'Infinihome',
+      'thoughtfully designed homes Coimbatore',
+      'premium homes in Coimbatore',
+    ],
     url: 'https://infiniumrealty.com/infinihome',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
     image: {
-      url: 'https://infiniumrealty.com/images/common/hero.jpg',
-      alt: 'Infinihome by Infinium',
+      url: 'https://infiniumrealty.com/infinihome.png',
+      alt: 'Infinihome living space by Infinium',
     },
-    twitterHandle: '', // add your @handle if you have one
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        url: 'https://infiniumrealty.com/infinihome',
+        name: 'Infinihome: Thoughtfully Designed Homes | Infinium',
+        description: 'Discover Infinihome, the Infinium approach to home design built on precision, purpose and possibility, for families in Coimbatore.',
+        primaryImageOfPage: 'https://infiniumrealty.com/infinihome.png',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Infinihome',
+            item: 'https://infiniumrealty.com/infinihome',
+          },
+        ],
+      },
+    ],
   },
   hero: {
     title: 'Infinihome',

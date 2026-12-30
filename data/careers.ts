@@ -14,6 +14,55 @@ export type FeaturedItem = { id: string; label: string; image: Img };
 const INDEED_COMPANY_URL = 'https://in.indeed.com/cmp/Infinium-Developers/jobs';
 
 export const careersContent = {
+    seo: {
+    title: 'Careers at Infinium Realty | Real Estate Jobs Coimbatore',
+    description: 'Build your career at Infinium Realty, Coimbatore. Explore roles in sales, engineering, marketing, operations and customer service. Apply today.',
+    keywords: [
+      'real estate jobs in Coimbatore',
+      'Infinium Realty careers',
+      'construction jobs in Coimbatore',
+    ],
+    url: 'https://infiniumrealty.com/careers',
+    siteName: 'Infinium Realty',
+    locale: 'en_IN',
+    image: {
+      url: 'https://infiniumrealty.com/images/awards/great.jpg',
+      alt: 'Great Place to Work certificate, Infinium',
+    },
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        url: 'https://infiniumrealty.com/careers',
+        name: 'Careers at Infinium Realty | Real Estate Jobs Coimbatore',
+        description: 'Build your career at Infinium Realty, Coimbatore. Explore roles in sales, engineering, marketing, operations and customer service. Apply today.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/awards/great.jpg',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Careers',
+            item: 'https://infiniumrealty.com/careers',
+          },
+        ],
+      },
+    ],
+  },
   title: 'Careers',
   hero: {
     title: 'Careers',

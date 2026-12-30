@@ -8,18 +8,45 @@ export type Testimonial = {
 
 export const pageContent = {
   title: 'Testimonials',
-  seo: {
-    title: 'Customer Reviews & Testimonials | Infinium Realty',
+   seo: {
+    title: 'Infinium Realty Reviews & Homeowner Testimonials',
     description:
-      'Hear from Infinium homeowners in Coimbatore: real stories on build quality, transparency and timely delivery, plus video testimonials.',
+      'Watch and read what Infinium homeowners in Coimbatore say about location, build quality, paperwork support and the team behind their homes.',
+    keywords: ['Infinium Realty reviews', 'Infinium Developers reviews', 'builder reviews Coimbatore'],
     url: 'https://infiniumrealty.com/testimonials',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
     image: {
       url: 'https://infiniumrealty.com/images/testimonials/story.jpg',
-      alt: 'Happy family at home',
+      alt: 'Happy Infinium homeowner family at home',
     },
-    twitterHandle: '', // add your @handle if you have one
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        url: 'https://infiniumrealty.com/testimonials',
+        name: 'Infinium Realty Reviews & Homeowner Testimonials',
+        description:
+          'Watch and read what Infinium homeowners in Coimbatore say about location, build quality, paperwork support and the team behind their homes.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/testimonials/story.jpg',
+        about: { '@id': 'https://infiniumrealty.com/#organization' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://infiniumrealty.com' },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Testimonials',
+            item: 'https://infiniumrealty.com/testimonials',
+          },
+        ],
+      },
+    ],
   },
   hero: {
     title: 'Testimonials',

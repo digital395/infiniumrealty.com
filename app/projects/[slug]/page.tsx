@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import JsonLd from '@/components/JsonLd';
 import CTA from '@/components/common/cta';
 import Amenities from '@/components/section/project/details/amenities';
 import Configurations from '@/components/section/project/details/configurations';
@@ -47,6 +48,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div>
+      <JsonLd data={project.schema} />
       {hero && <Hero project={project} />}
       {overview && <Overview {...overview} />}
       {configurations && <Configurations {...configurations} />}

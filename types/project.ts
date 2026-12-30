@@ -115,11 +115,16 @@ export type NeighbourhoodFact = {
 export type Project = {
   slug: string;
   seo: {
-    title: string;
-    description: string;
-    image?: string;
-    imageAlt?: string;
-  };
+  title: string;
+  description: string;
+  keywords: string[];
+  url: string;
+  siteName: string;
+  locale: string;
+  image: { url: string; alt: string };
+  twitterHandle?: string;
+};
+schema: object;
 
   hero?: {
     bannerImage: string;

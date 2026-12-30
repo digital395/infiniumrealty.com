@@ -266,14 +266,49 @@ export const privacy: LegalDoc = {
 };
 export const privacySeo = {
   title: 'Privacy Policy | Infinium Realty',
-  description:
-    'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
+  description: 'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
+  keywords: [
+    'Infinium Realty privacy policy',
+  ],
   url: 'https://infiniumrealty.com/privacy-policy',
   siteName: 'Infinium Realty',
   locale: 'en_IN',
   image: {
-    url: 'https://infiniumrealty.com/images/common/hero.jpg',
-    alt: 'Infinium Realty',
+    url: 'https://infiniumrealty.com/images/about/philosophy/sustainable.webp',
+    alt: 'Infinium Realty privacy policy',
   },
-  twitterHandle: '',
+  twitterHandle: '@infinium_realty',
+};
+
+export const privacySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      url: 'https://infiniumrealty.com/privacy-policy',
+      name: 'Privacy Policy | Infinium Realty',
+      description: 'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
+      primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/sustainable.webp',
+      about: {
+        '@id': 'https://infiniumrealty.com/#organization',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://infiniumrealty.com',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Privacy Policy',
+          item: 'https://infiniumrealty.com/privacy-policy',
+        },
+      ],
+    },
+  ],
 };

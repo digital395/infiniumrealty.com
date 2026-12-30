@@ -50,18 +50,54 @@ const mapQuery = encodeURIComponent(enquiryContent.address);
 
 export const contactContent = {
   title: 'Contact Us',
-  seo: {
-    title: 'Contact Infinium Realty | Site Visit & Enquiry, Coimbatore',
-    description:
-      'Call +91 97870 10000 or WhatsApp us to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
+   seo: {
+    title: 'Contact Infinium Realty | Book a Site Visit, Coimbatore',
+    description: 'Call +91 97870 10000 or WhatsApp Infinium Realty to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
+    keywords: [
+      'Infinium Realty contact number',
+      'book site visit Coimbatore',
+      'Infinium office Coimbatore',
+    ],
     url: 'https://infiniumrealty.com/contact-us',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
     image: {
-      url: 'https://infiniumrealty.com/images/common/hero.jpg',
+      url: 'https://infiniumrealty.com/images/about/philosophy/vibrant.webp',
       alt: 'Contact Infinium Realty, Coimbatore',
     },
-    twitterHandle: '', // add your @handle if you have one
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        url: 'https://infiniumrealty.com/contact-us',
+        name: 'Contact Infinium Realty | Book a Site Visit, Coimbatore',
+        description: 'Call +91 97870 10000 or WhatsApp Infinium Realty to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/vibrant.webp',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Contact',
+            item: 'https://infiniumrealty.com/contact-us',
+          },
+        ],
+      },
+    ],
   },
   hero: {
     title: 'Contact Us',

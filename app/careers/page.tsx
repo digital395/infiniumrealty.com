@@ -9,20 +9,20 @@ import { careersContent as c } from '@/data/careers';
 import { getJobs } from '@/lib/jobs';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/InnerHero/hero';
-
+import { buildMetadata } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 // Re-fetch jobs at most every 30 minutes, so visitors never trigger a lookup
 // export const revalidate = 1800;
 
-export const metadata: Metadata = {
-  title: "Careers at Infinium Realty | Real Estate Jobs Coimbatore",
-  description: "Build your career with Infinium Realty, a Coimbatore developer. Explore sales, engineering, marketing, operations and customer service roles. Apply today.",
-};
+export const metadata = buildMetadata(c.seo);
 
 export default async function CareersPage() {
   const jobs = await getJobs();
 
   return (
+    
     <main className="overflow-x-hidden">
+      <JsonLd data={c.schema} />
       <Hero {...c.hero} />
       <PageIntro {...c.intro} />
       <JobsSection {...c.jobs} jobs={jobs} />

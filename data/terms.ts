@@ -329,14 +329,49 @@ export const terms: LegalDoc = {
 
 export const termsSeo = {
   title: 'Terms & Conditions | Infinium Realty',
-  description:
-    'Terms and conditions for using the Infinium Realty website and enquiring about our residential apartment and villa projects in Coimbatore.',
+  description: 'Terms and conditions for using the Infinium Realty website and enquiring about our apartment and villa projects in Coimbatore.',
+  keywords: [
+    'Infinium Realty terms and conditions',
+  ],
   url: 'https://infiniumrealty.com/terms-and-conditions',
   siteName: 'Infinium Realty',
   locale: 'en_IN',
   image: {
-    url: 'https://infiniumrealty.com/images/common/hero.jpg',
-    alt: 'Infinium Realty',
+    url: 'https://infiniumrealty.com/images/common/footer-bg.jpg',
+    alt: 'Infinium Realty terms and conditions',
   },
-  twitterHandle: '',
+  twitterHandle: '@infinium_realty',
+};
+
+export const termsSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      url: 'https://infiniumrealty.com/terms-and-conditions',
+      name: 'Terms & Conditions | Infinium Realty',
+      description: 'Terms and conditions for using the Infinium Realty website and enquiring about our apartment and villa projects in Coimbatore.',
+      primaryImageOfPage: 'https://infiniumrealty.com/images/common/footer-bg.jpg',
+      about: {
+        '@id': 'https://infiniumrealty.com/#organization',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://infiniumrealty.com',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Terms & Conditions',
+          item: 'https://infiniumrealty.com/terms-and-conditions',
+        },
+      ],
+    },
+  ],
 };

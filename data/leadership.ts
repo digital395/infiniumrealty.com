@@ -20,18 +20,53 @@ export type Value = {
 export const leadershipContent = {
   title: 'Leadership',
   // hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Leadership banner" },
-  seo: {
-    title: 'Leadership Team | Infinium Realty, Coimbatore',
-    description:
-      'Meet the leadership behind Infinium: MD D. Senthil Kumar, Directors P. K. Karthikeyan and P. G. Nagadevi, and Vice President Adharsh Gukan.',
+   seo: {
+    title: 'Our Leadership Team | Infinium Realty, Coimbatore',
+    description: 'Meet the leadership of Infinium, including Managing Director D. Senthil Kumar and Vice President Adharsh Gukan, shaping homes in Coimbatore.',
+    keywords: [
+      'Infinium Developers team',
+      'Infinium Realty management',
+    ],
     url: 'https://infiniumrealty.com/leadership',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
     image: {
-      url: 'https://infiniumrealty.com/images/common/hero.jpg',
-      alt: 'Infinium Realty leadership team',
+      url: 'https://infiniumrealty.com/images/about/philosophy/innovation.webp',
+      alt: 'Leadership at Infinium Realty',
     },
-    twitterHandle: '', // add your @handle if you have one
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        url: 'https://infiniumrealty.com/leadership',
+        name: 'Our Leadership Team | Infinium Realty, Coimbatore',
+        description: 'Meet the leadership of Infinium, including Managing Director D. Senthil Kumar and Vice President Adharsh Gukan, shaping homes in Coimbatore.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/innovation.webp',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Leadership',
+            item: 'https://infiniumrealty.com/leadership',
+          },
+        ],
+      },
+    ],
   },
   hero: {
     title: 'Leadership',

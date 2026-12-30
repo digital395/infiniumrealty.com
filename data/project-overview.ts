@@ -1,8 +1,12 @@
 export const projectOverviewData = {
-    seo: {
-    title: 'Residential Projects in Coimbatore | Infinium Realty',
-    description:
-      "Browse Infinium's ongoing and completed apartments & villas in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9.",
+      seo: {
+    title: 'Apartment & Villa Projects in Coimbatore | Infinium Realty',
+    description: 'See Infinium apartment and villa projects in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9. Book a site visit.',
+    keywords: [
+      'residential projects in Coimbatore',
+      'RERA approved apartments in Coimbatore',
+      'new projects in Coimbatore',
+    ],
     url: 'https://infiniumrealty.com/projects',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
@@ -10,7 +14,80 @@ export const projectOverviewData = {
       url: 'https://infiniumrealty.com/images/common/hero.jpg',
       alt: 'Infinium Realty residential projects in Coimbatore',
     },
-    twitterHandle: '',
+    twitterHandle: '@infinium_realty',
+  },
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        url: 'https://infiniumrealty.com/projects',
+        name: 'Apartment & Villa Projects in Coimbatore | Infinium Realty',
+        description: 'See Infinium apartment and villa projects in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9. Book a site visit.',
+        primaryImageOfPage: 'https://infiniumrealty.com/images/common/hero.jpg',
+        about: {
+          '@id': 'https://infiniumrealty.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://infiniumrealty.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Projects',
+            item: 'https://infiniumrealty.com/projects',
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Infinium Altitude',
+            url: 'https://infiniumrealty.com/projects/infinium-altitude-apartments',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Infinium Central 16',
+            url: 'https://infiniumrealty.com/projects/4bhk-villas-for-sale-coimbatore-central-16',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Infinium Lotus Meadows',
+            url: 'https://infiniumrealty.com/projects/infinium-lotus-meadows',
+          },
+          {
+            '@type': 'ListItem',
+            position: 4,
+            name: 'Infinium Harmony',
+            url: 'https://infiniumrealty.com/projects/infinium-harmony',
+          },
+          {
+            '@type': 'ListItem',
+            position: 5,
+            name: 'Crimson Crest',
+            url: 'https://infiniumrealty.com/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
+          },
+          {
+            '@type': 'ListItem',
+            position: 6,
+            name: 'Infinium Sky 9',
+            url: 'https://infiniumrealty.com/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
+          },
+        ],
+      },
+    ],
   },
   hero: {
     title: 'Our Projects',

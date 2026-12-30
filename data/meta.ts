@@ -76,3 +76,29 @@ export const siteViewport: Viewport = {
   initialScale: 1,
   themeColor: '#0B1F3A', // replace with your brand navy
 };
+
+export const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': 'https://infiniumrealty.com/#organization',
+  name: 'Infinium Realty',
+  url: 'https://infiniumrealty.com',
+  logo: 'https://infiniumrealty.com/logo/logo-white.png',
+  telephone: '+91-97870-10000',
+  email: 'sales@infiniumrealty.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'No. 1733/1, 2nd Floor, Olympus, Trichy Road, Ramanathapuram',
+    addressLocality: 'Coimbatore',
+    addressRegion: 'Tamil Nadu',
+    postalCode: '641045',
+    addressCountry: 'IN',
+  },
+  sameAs: [
+    'https://www.facebook.com/InfiniumDevelopers',
+    'https://www.instagram.com/infiniumdevelopers/',
+    'https://www.linkedin.com/company/infinium-developers/',
+    'https://www.youtube.com/@InfiniumDevelopers',
+    'https://twitter.com/infinium_realty',
+  ],
+};
