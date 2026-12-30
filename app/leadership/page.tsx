@@ -10,7 +10,6 @@ import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(leadershipContent.seo);
 
-
 export default function LeadershipPage() {
   const { hero, team, careers, contact } = leadershipContent;
 

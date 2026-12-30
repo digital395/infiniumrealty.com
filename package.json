@@ -8,8 +8,8 @@
     "start": "next start -p 3000",
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
-"test:e2e": "playwright test",
-"test:speed": "next build && lhci autorun"
+    "test:e2e": "playwright test",
+    "test:speed": "next build && lhci autorun"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

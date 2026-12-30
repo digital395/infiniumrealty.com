@@ -4,7 +4,6 @@ import Image, { getImageProps } from 'next/image';
 import { memo, useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
 import { Cormorant_Garamond, Great_Vibes, Inter } from 'next/font/google';
 
-
 export type PropertySlideData = {
   type: 'property';
   backgroundImage: string;
@@ -72,7 +71,6 @@ const chipStyle: CSSProperties = {
 };
 
 const isProperty = (s: { type: string }): s is PropertySlideData => s.type === 'property';
-
 
 const OFFSETS = [0, 0.18, 0.5, 0.85, 1];
 
@@ -199,7 +197,9 @@ function PropertyHeroSlide({ slides, active, slideMs = 5000, labels }: Props) {
       warm(
         getImageProps({
           alt: '',
-          src: desktop ? next.backgroundImage : (next.mobileBackgroundImage ?? next.backgroundImage),
+          src: desktop
+            ? next.backgroundImage
+            : (next.mobileBackgroundImage ?? next.backgroundImage),
           fill: true,
           sizes: '100vw',
           quality: 75,

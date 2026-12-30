@@ -21,7 +21,7 @@ export default function ProjectOverview({
   reraNumber,
 }: ProjectOverviewProps) {
   return (
-    <section className="bg-white px-6 w-full py-16 text-[#071a38] md:px-12 md:py-24 lg:px-11.5 lg:py-21.5">
+    <section className="w-full bg-white px-6 py-16 text-[#071a38] md:px-12 md:py-24 lg:px-11.5 lg:py-21.5">
       <div className="mx-auto grid w-full max-w-380 grid-cols-1 gap-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
         {/* LEFT */}
         <div className="flex flex-col">

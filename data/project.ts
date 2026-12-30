@@ -11,19 +11,20 @@ export const projects: Project[] = [
   /* ------------------------------ ONGOING ------------------------------ */
   {
     slug: 'infinium-harmony',
-   seo: {
+    seo: {
       title: 'Villas & 3 BHK Flats off Avinashi Road | Infinium Harmony',
-      description: 'Infinium Harmony: 3 BHK apartments and 3 & 4 BHK villas off Avinashi Road, opposite Reeds World School. From ₹1.10 Cr*. TNRERA registered.',
+      description:
+        'Infinium Harmony: 3 BHK apartments and 3 & 4 BHK villas off Avinashi Road, opposite Reeds World School. From ₹1.10 Cr*. TNRERA registered.',
       keywords: [
-  'villas on Avinashi Road',
-  '3 BHK flats off Avinashi Road',
-  '3 BHK villas in Coimbatore',
-  '4 BHK villas in Coimbatore',
-  '3 BHK flats near Coimbatore airport',
-  'villas near Kalapatti',
-  'gated community villas Coimbatore',
-  'Infinium Harmony',
-],
+        'villas on Avinashi Road',
+        '3 BHK flats off Avinashi Road',
+        '3 BHK villas in Coimbatore',
+        '4 BHK villas in Coimbatore',
+        '3 BHK flats near Coimbatore airport',
+        'villas near Kalapatti',
+        'gated community villas Coimbatore',
+        'Infinium Harmony',
+      ],
       url: 'https://infiniumrealty.com/projects/infinium-harmony',
       siteName: 'Infinium Realty',
       locale: 'en_IN',
@@ -40,7 +41,8 @@ export const projects: Project[] = [
           '@type': 'WebPage',
           url: 'https://infiniumrealty.com/projects/infinium-harmony',
           name: 'Villas & 3 BHK Flats off Avinashi Road | Infinium Harmony',
-          description: 'Infinium Harmony: 3 BHK apartments and 3 & 4 BHK villas off Avinashi Road, opposite Reeds World School. From ₹1.10 Cr*. TNRERA registered.',
+          description:
+            'Infinium Harmony: 3 BHK apartments and 3 & 4 BHK villas off Avinashi Road, opposite Reeds World School. From ₹1.10 Cr*. TNRERA registered.',
           primaryImageOfPage: 'https://infiniumrealty.com/images/project/harmony.webp',
           about: {
             '@id': 'https://infiniumrealty.com/#organization',
@@ -74,7 +76,8 @@ export const projects: Project[] = [
           name: 'Infinium Harmony',
           url: 'https://infiniumrealty.com/projects/infinium-harmony',
           image: 'https://infiniumrealty.com/images/project/harmony.webp',
-          description: 'Infinium Harmony: 3 BHK apartments and 3 & 4 BHK villas off Avinashi Road, opposite Reeds World School. From ₹1.10 Cr*. TNRERA registered.',
+          description:
+            'Infinium Harmony: 3 BHK apartments and 3 & 4 BHK villas off Avinashi Road, opposite Reeds World School. From ₹1.10 Cr*. TNRERA registered.',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Off Avinashi Road',
@@ -830,17 +833,18 @@ export const projects: Project[] = [
     slug: 'infinium-altitude-apartments',
     seo: {
       title: '2, 3 & 4 BHK Flats in Ganapathy | Infinium Altitude',
-      description: 'Infinium Altitude on Sathy Road, Ganapathy: 232 apartments on 4.13 acres, 2 to 4 BHK, 50+ amenities, from ₹1.07 Cr*. TNRERA registered.',
+      description:
+        'Infinium Altitude on Sathy Road, Ganapathy: 232 apartments on 4.13 acres, 2 to 4 BHK, 50+ amenities, from ₹1.07 Cr*. TNRERA registered.',
       keywords: [
-  'flats for sale in Ganapathy',
-  '2 BHK flats in Ganapathy',
-  '3 BHK flats in Ganapathy',
-  '4 BHK apartments in Coimbatore',
-  'apartments on Sathy Road',
-  'luxury apartments in Coimbatore',
-  'gated community apartments Ganapathy',
-  'Infinium Altitude',
-],
+        'flats for sale in Ganapathy',
+        '2 BHK flats in Ganapathy',
+        '3 BHK flats in Ganapathy',
+        '4 BHK apartments in Coimbatore',
+        'apartments on Sathy Road',
+        'luxury apartments in Coimbatore',
+        'gated community apartments Ganapathy',
+        'Infinium Altitude',
+      ],
       url: 'https://infiniumrealty.com/projects/infinium-altitude-apartments',
       siteName: 'Infinium Realty',
       locale: 'en_IN',
@@ -857,7 +861,8 @@ export const projects: Project[] = [
           '@type': 'WebPage',
           url: 'https://infiniumrealty.com/projects/infinium-altitude-apartments',
           name: '2, 3 & 4 BHK Flats in Ganapathy | Infinium Altitude',
-          description: 'Infinium Altitude on Sathy Road, Ganapathy: 232 apartments on 4.13 acres, 2 to 4 BHK, 50+ amenities, from ₹1.07 Cr*. TNRERA registered.',
+          description:
+            'Infinium Altitude on Sathy Road, Ganapathy: 232 apartments on 4.13 acres, 2 to 4 BHK, 50+ amenities, from ₹1.07 Cr*. TNRERA registered.',
           primaryImageOfPage: 'https://infiniumrealty.com/images/project/altitude.webp',
           about: {
             '@id': 'https://infiniumrealty.com/#organization',
@@ -891,7 +896,8 @@ export const projects: Project[] = [
           name: 'Infinium Altitude',
           url: 'https://infiniumrealty.com/projects/infinium-altitude-apartments',
           image: 'https://infiniumrealty.com/images/project/altitude.webp',
-          description: 'Infinium Altitude on Sathy Road, Ganapathy: 232 apartments on 4.13 acres, 2 to 4 BHK, 50+ amenities, from ₹1.07 Cr*. TNRERA registered.',
+          description:
+            'Infinium Altitude on Sathy Road, Ganapathy: 232 apartments on 4.13 acres, 2 to 4 BHK, 50+ amenities, from ₹1.07 Cr*. TNRERA registered.',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Ganapathy',
@@ -1326,17 +1332,18 @@ export const projects: Project[] = [
     slug: 'infinium-lotus-meadows',
     seo: {
       title: 'Villas & Flats in Saravanampatti | Infinium Lotus Meadows',
-      description: 'Infinium Lotus Meadows, Saravanampatti: 2 BHK flats from ₹99 Lacs* and 3 & 4 BHK villas near CHIL IT Park, with 60% open space and a clubhouse.',
+      description:
+        'Infinium Lotus Meadows, Saravanampatti: 2 BHK flats from ₹99 Lacs* and 3 & 4 BHK villas near CHIL IT Park, with 60% open space and a clubhouse.',
       keywords: [
-  'villas for sale in Saravanampatti',
-  '2 BHK flats in Saravanampatti',
-  '3 BHK villas in Saravanampatti',
-  '4 BHK villas in Saravanampatti',
-  'villas near CHIL IT Park',
-  'homes near KGiSL',
-  'gated community in Saravanampatti',
-  'Infinium Lotus Meadows',
-],
+        'villas for sale in Saravanampatti',
+        '2 BHK flats in Saravanampatti',
+        '3 BHK villas in Saravanampatti',
+        '4 BHK villas in Saravanampatti',
+        'villas near CHIL IT Park',
+        'homes near KGiSL',
+        'gated community in Saravanampatti',
+        'Infinium Lotus Meadows',
+      ],
       url: 'https://infiniumrealty.com/projects/infinium-lotus-meadows',
       siteName: 'Infinium Realty',
       locale: 'en_IN',
@@ -1353,7 +1360,8 @@ export const projects: Project[] = [
           '@type': 'WebPage',
           url: 'https://infiniumrealty.com/projects/infinium-lotus-meadows',
           name: 'Villas & Flats in Saravanampatti | Infinium Lotus Meadows',
-          description: 'Infinium Lotus Meadows, Saravanampatti: 2 BHK flats from ₹99 Lacs* and 3 & 4 BHK villas near CHIL IT Park, with 60% open space and a clubhouse.',
+          description:
+            'Infinium Lotus Meadows, Saravanampatti: 2 BHK flats from ₹99 Lacs* and 3 & 4 BHK villas near CHIL IT Park, with 60% open space and a clubhouse.',
           primaryImageOfPage: 'https://infiniumrealty.com/images/project/lotusmeadows-villa.webp',
           about: {
             '@id': 'https://infiniumrealty.com/#organization',
@@ -1387,7 +1395,8 @@ export const projects: Project[] = [
           name: 'Infinium Lotus Meadows',
           url: 'https://infiniumrealty.com/projects/infinium-lotus-meadows',
           image: 'https://infiniumrealty.com/images/project/lotusmeadows-villa.webp',
-          description: 'Infinium Lotus Meadows, Saravanampatti: 2 BHK flats from ₹99 Lacs* and 3 & 4 BHK villas near CHIL IT Park, with 60% open space and a clubhouse.',
+          description:
+            'Infinium Lotus Meadows, Saravanampatti: 2 BHK flats from ₹99 Lacs* and 3 & 4 BHK villas near CHIL IT Park, with 60% open space and a clubhouse.',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Saravanampatti',
@@ -2357,19 +2366,20 @@ export const projects: Project[] = [
 
   {
     slug: '4bhk-villas-for-sale-coimbatore-central-16',
-   seo: {
+    seo: {
       title: '4 BHK Luxury Villas in Ramanathapuram | Infinium Central 16',
-      description: '16 Mediterranean-style 4 BHK villas, 3,600 to 4,300 sq.ft, at the historic Central Studios site off Trichy Road. 100% Vaastu, private gardens.',
-     keywords: [
-  '4 BHK villas for sale in Coimbatore',
-  'luxury villas in Coimbatore',
-  'villas in Ramanathapuram',
-  'villas on Trichy Road',
-  'Mediterranean villas Coimbatore',
-  'Vaastu compliant villas Coimbatore',
-  'Central Studios villas',
-  'Infinium Central 16',
-],
+      description:
+        '16 Mediterranean-style 4 BHK villas, 3,600 to 4,300 sq.ft, at the historic Central Studios site off Trichy Road. 100% Vaastu, private gardens.',
+      keywords: [
+        '4 BHK villas for sale in Coimbatore',
+        'luxury villas in Coimbatore',
+        'villas in Ramanathapuram',
+        'villas on Trichy Road',
+        'Mediterranean villas Coimbatore',
+        'Vaastu compliant villas Coimbatore',
+        'Central Studios villas',
+        'Infinium Central 16',
+      ],
       url: 'https://infiniumrealty.com/projects/4bhk-villas-for-sale-coimbatore-central-16',
       siteName: 'Infinium Realty',
       locale: 'en_IN',
@@ -2386,7 +2396,8 @@ export const projects: Project[] = [
           '@type': 'WebPage',
           url: 'https://infiniumrealty.com/projects/4bhk-villas-for-sale-coimbatore-central-16',
           name: '4 BHK Luxury Villas in Ramanathapuram | Infinium Central 16',
-          description: '16 Mediterranean-style 4 BHK villas, 3,600 to 4,300 sq.ft, at the historic Central Studios site off Trichy Road. 100% Vaastu, private gardens.',
+          description:
+            '16 Mediterranean-style 4 BHK villas, 3,600 to 4,300 sq.ft, at the historic Central Studios site off Trichy Road. 100% Vaastu, private gardens.',
           primaryImageOfPage: 'https://infiniumrealty.com/images/project/central16.webp',
           about: {
             '@id': 'https://infiniumrealty.com/#organization',
@@ -2420,7 +2431,8 @@ export const projects: Project[] = [
           name: 'Infinium Central 16',
           url: 'https://infiniumrealty.com/projects/4bhk-villas-for-sale-coimbatore-central-16',
           image: 'https://infiniumrealty.com/images/project/central16.webp',
-          description: '16 Mediterranean-style 4 BHK villas, 3,600 to 4,300 sq.ft, at the historic Central Studios site off Trichy Road. 100% Vaastu, private gardens.',
+          description:
+            '16 Mediterranean-style 4 BHK villas, 3,600 to 4,300 sq.ft, at the historic Central Studios site off Trichy Road. 100% Vaastu, private gardens.',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Ramanathapuram',
@@ -3096,17 +3108,18 @@ export const projects: Project[] = [
   /* ----------------------------- COMPLETED ------------------------------ */
   {
     slug: 'crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
-   seo: {
+    seo: {
       title: '2 & 3 BHK Flats in Peelamedu | Infinium Crimson Crest',
-      description: 'Infinium Crimson Crest: 130 completed 2 & 3 BHK apartments near Tidel Park, Peelamedu, with a 15,000 sq.ft clubhouse. Now sold out.',
-     keywords: [
-  'flats in Peelamedu',
-  '2 BHK flats in Peelamedu',
-  '3 BHK flats in Peelamedu',
-  'apartments near Tidel Park Coimbatore',
-  'completed apartments in Coimbatore',
-  'Infinium Crimson Crest',
-],
+      description:
+        'Infinium Crimson Crest: 130 completed 2 & 3 BHK apartments near Tidel Park, Peelamedu, with a 15,000 sq.ft clubhouse. Now sold out.',
+      keywords: [
+        'flats in Peelamedu',
+        '2 BHK flats in Peelamedu',
+        '3 BHK flats in Peelamedu',
+        'apartments near Tidel Park Coimbatore',
+        'completed apartments in Coimbatore',
+        'Infinium Crimson Crest',
+      ],
       url: 'https://infiniumrealty.com/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
       siteName: 'Infinium Realty',
       locale: 'en_IN',
@@ -3123,7 +3136,8 @@ export const projects: Project[] = [
           '@type': 'WebPage',
           url: 'https://infiniumrealty.com/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
           name: '2 & 3 BHK Flats in Peelamedu | Infinium Crimson Crest',
-          description: 'Infinium Crimson Crest: 130 completed 2 & 3 BHK apartments near Tidel Park, Peelamedu, with a 15,000 sq.ft clubhouse. Now sold out.',
+          description:
+            'Infinium Crimson Crest: 130 completed 2 & 3 BHK apartments near Tidel Park, Peelamedu, with a 15,000 sq.ft clubhouse. Now sold out.',
           primaryImageOfPage: 'https://infiniumrealty.com/images/project/crimson-crest.webp',
           about: {
             '@id': 'https://infiniumrealty.com/#organization',
@@ -3157,7 +3171,8 @@ export const projects: Project[] = [
           name: 'Crimson Crest',
           url: 'https://infiniumrealty.com/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
           image: 'https://infiniumrealty.com/images/project/crimson-crest.webp',
-          description: 'Infinium Crimson Crest: 130 completed 2 & 3 BHK apartments near Tidel Park, Peelamedu, with a 15,000 sq.ft clubhouse. Now sold out.',
+          description:
+            'Infinium Crimson Crest: 130 completed 2 & 3 BHK apartments near Tidel Park, Peelamedu, with a 15,000 sq.ft clubhouse. Now sold out.',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Peelamedu',
@@ -4065,17 +4080,18 @@ export const projects: Project[] = [
 
   {
     slug: 'infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
-      seo: {
+    seo: {
       title: '2 & 3 BHK Apartments in Goldwins | Infinium Sky 9',
-      description: 'Infinium Sky 9: 216 apartments off Avinashi Road, Goldwins, with 35 amenities and a 10,000 sq.ft clubhouse. Sold out; see our current projects.',
-     keywords: [
-  'apartments in Goldwins',
-  '2 BHK flats in Goldwins',
-  '3 BHK flats in Goldwins',
-  'apartments off Avinashi Road',
-  'completed apartments in Coimbatore',
-  'Infinium Sky 9',
-],
+      description:
+        'Infinium Sky 9: 216 apartments off Avinashi Road, Goldwins, with 35 amenities and a 10,000 sq.ft clubhouse. Sold out; see our current projects.',
+      keywords: [
+        'apartments in Goldwins',
+        '2 BHK flats in Goldwins',
+        '3 BHK flats in Goldwins',
+        'apartments off Avinashi Road',
+        'completed apartments in Coimbatore',
+        'Infinium Sky 9',
+      ],
       url: 'https://infiniumrealty.com/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
       siteName: 'Infinium Realty',
       locale: 'en_IN',
@@ -4092,7 +4108,8 @@ export const projects: Project[] = [
           '@type': 'WebPage',
           url: 'https://infiniumrealty.com/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
           name: '2 & 3 BHK Apartments in Goldwins | Infinium Sky 9',
-          description: 'Infinium Sky 9: 216 apartments off Avinashi Road, Goldwins, with 35 amenities and a 10,000 sq.ft clubhouse. Sold out; see our current projects.',
+          description:
+            'Infinium Sky 9: 216 apartments off Avinashi Road, Goldwins, with 35 amenities and a 10,000 sq.ft clubhouse. Sold out; see our current projects.',
           primaryImageOfPage: 'https://infiniumrealty.com/images/project/sky-9.webp',
           about: {
             '@id': 'https://infiniumrealty.com/#organization',
@@ -4126,7 +4143,8 @@ export const projects: Project[] = [
           name: 'Infinium Sky 9',
           url: 'https://infiniumrealty.com/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
           image: 'https://infiniumrealty.com/images/project/sky-9.webp',
-          description: 'Infinium Sky 9: 216 apartments off Avinashi Road, Goldwins, with 35 amenities and a 10,000 sq.ft clubhouse. Sold out; see our current projects.',
+          description:
+            'Infinium Sky 9: 216 apartments off Avinashi Road, Goldwins, with 35 amenities and a 10,000 sq.ft clubhouse. Sold out; see our current projects.',
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Goldwins',

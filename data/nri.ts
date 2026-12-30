@@ -1,4 +1,4 @@
-import type { NriIntroData, NriWhyData, NriFaqData  } from '@/types/nri';
+import type { NriIntroData, NriWhyData, NriFaqData } from '@/types/nri';
 
 const nriIntro: NriIntroData = {
   eyebrow: 'NRI Corner',
@@ -111,9 +111,10 @@ const nriFaq: NriFaqData = {
 };
 
 export const nriData = {
-    seo: {
+  seo: {
     title: 'NRI Property in Coimbatore: Flats & Villas | Infinium',
-    description: 'Buy a home in Coimbatore from abroad. Infinium’s NRI desk helps with documents, NRE/NRO payments, remote booking and construction updates.',
+    description:
+      'Buy a home in Coimbatore from abroad. Infinium’s NRI desk helps with documents, NRE/NRO payments, remote booking and construction updates.',
     keywords: [
       'NRI property in Coimbatore',
       'NRI flats in Coimbatore',
@@ -135,7 +136,8 @@ export const nriData = {
         '@type': 'WebPage',
         url: 'https://infiniumrealty.com/nri',
         name: 'NRI Property in Coimbatore: Flats & Villas | Infinium',
-        description: 'Buy a home in Coimbatore from abroad. Infinium’s NRI desk helps with documents, NRE/NRO payments, remote booking and construction updates.',
+        description:
+          'Buy a home in Coimbatore from abroad. Infinium’s NRI desk helps with documents, NRE/NRO payments, remote booking and construction updates.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/nri/about.webp',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',
@@ -172,7 +174,7 @@ export const nriData = {
   why: nriWhy,
 
   faq: nriFaq,
-  
+
   contact: {
     eyebrow: 'GET IN TOUCH',
     heading: {
@@ -226,5 +228,4 @@ export const nriData = {
       button: 'Send Enquiry',
     },
   },
-
 } as const;

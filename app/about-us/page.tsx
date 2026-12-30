@@ -10,7 +10,6 @@ import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(AboutData.seo);
 
-
 export default function AboutUs() {
   const { hero, ourStory, philosophy, contact } = AboutData;
 

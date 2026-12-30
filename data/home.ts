@@ -1,7 +1,8 @@
 export const HomeData = {
   seo: {
     title: 'Flats & Villas for Sale in Coimbatore | Infinium Realty',
-    description: 'Buy RERA-registered 2, 3 & 4 BHK apartments and luxury villas in Coimbatore from Infinium Realty. Explore Ganapathy, Saravanampatti and more.',
+    description:
+      'Buy RERA-registered 2, 3 & 4 BHK apartments and luxury villas in Coimbatore from Infinium Realty. Explore Ganapathy, Saravanampatti and more.',
     keywords: [
       'flats for sale in Coimbatore',
       'villas for sale in Coimbatore',
@@ -24,7 +25,8 @@ export const HomeData = {
         '@type': 'WebPage',
         url: 'https://infiniumrealty.com',
         name: 'Flats & Villas for Sale in Coimbatore | Infinium Realty',
-        description: 'Buy RERA-registered 2, 3 & 4 BHK apartments and luxury villas in Coimbatore from Infinium Realty. Explore Ganapathy, Saravanampatti and more.',
+        description:
+          'Buy RERA-registered 2, 3 & 4 BHK apartments and luxury villas in Coimbatore from Infinium Realty. Explore Ganapathy, Saravanampatti and more.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/og-default.webp',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',
@@ -32,7 +34,7 @@ export const HomeData = {
       },
     ],
   },
-   heroLabels: {
+  heroLabels: {
     rera: 'RERA',
     reraQrAlt: 'RERA QR code',
     goToSlide: 'Go to slide',

@@ -26,7 +26,6 @@ export default function AwardsShowcase({ data: text, awards }: AwardsShowcasePro
 
   if (!awards.length) return null;
 
-
   const current = awards[open] ?? awards[0];
   const step = (by: number) => setOpen((i) => (i + by + awards.length) % awards.length);
   const view = (i: number) => {

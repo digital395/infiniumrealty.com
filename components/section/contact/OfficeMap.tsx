@@ -6,16 +6,8 @@ type OfficeMapProps = {
 };
 
 export default function OfficeMap({ data }: OfficeMapProps) {
-  const {
-    label,
-    heading,
-    address,
-    hours,
-    directionsHref,
-    directionsLabel,
-    mapEmbedSrc,
-    mapTitle,
-  } = data;
+  const { label, heading, address, hours, directionsHref, directionsLabel, mapEmbedSrc, mapTitle } =
+    data;
 
   return (
     <section className="px-6 pb-14 md:px-10 md:pb-20">

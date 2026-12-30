@@ -329,10 +329,9 @@ export const terms: LegalDoc = {
 
 export const termsSeo = {
   title: 'Terms & Conditions | Infinium Realty',
-  description: 'Terms and conditions for using the Infinium Realty website and enquiring about our apartment and villa projects in Coimbatore.',
-  keywords: [
-    'Infinium Realty terms and conditions',
-  ],
+  description:
+    'Terms and conditions for using the Infinium Realty website and enquiring about our apartment and villa projects in Coimbatore.',
+  keywords: ['Infinium Realty terms and conditions'],
   url: 'https://infiniumrealty.com/terms-and-conditions',
   siteName: 'Infinium Realty',
   locale: 'en_IN',
@@ -350,7 +349,8 @@ export const termsSchema = {
       '@type': 'WebPage',
       url: 'https://infiniumrealty.com/terms-and-conditions',
       name: 'Terms & Conditions | Infinium Realty',
-      description: 'Terms and conditions for using the Infinium Realty website and enquiring about our apartment and villa projects in Coimbatore.',
+      description:
+        'Terms and conditions for using the Infinium Realty website and enquiring about our apartment and villa projects in Coimbatore.',
       primaryImageOfPage: 'https://infiniumrealty.com/images/common/footer-bg.jpg',
       about: {
         '@id': 'https://infiniumrealty.com/#organization',

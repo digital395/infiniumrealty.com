@@ -5,10 +5,10 @@ import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(termsSeo);
 export default function TermsPage() {
-   return (
+  return (
     <>
       <JsonLd data={termsSchema} />
-       <LegalPage doc={terms} />
+      <LegalPage doc={terms} />
     </>
   );
 }

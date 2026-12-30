@@ -27,9 +27,7 @@ export default function FloatingContactButtons() {
           key={label}
           href={href}
           aria-label={label}
-          {...(external
-            ? { target: '_blank', rel: 'noopener noreferrer' }
-            : {})}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           style={{ transitionDelay: delay }}
           className="block aspect-square w-[max(2.5rem,min(var(--fc),14dvh))] rounded-[27%] drop-shadow-md transition-[filter,opacity] duration-300 outline-none hover:drop-shadow-xl focus-visible:ring-2 focus-visible:ring-[#191638] focus-visible:ring-offset-4 active:opacity-80 motion-reduce:transition-none"
         >

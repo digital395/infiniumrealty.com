@@ -1,7 +1,8 @@
 export const projectOverviewData = {
-      seo: {
+  seo: {
     title: 'Apartment & Villa Projects in Coimbatore | Infinium Realty',
-    description: 'See Infinium apartment and villa projects in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9. Book a site visit.',
+    description:
+      'See Infinium apartment and villa projects in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9. Book a site visit.',
     keywords: [
       'residential projects in Coimbatore',
       'RERA approved apartments in Coimbatore',
@@ -23,7 +24,8 @@ export const projectOverviewData = {
         '@type': 'CollectionPage',
         url: 'https://infiniumrealty.com/projects',
         name: 'Apartment & Villa Projects in Coimbatore | Infinium Realty',
-        description: 'See Infinium apartment and villa projects in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9. Book a site visit.',
+        description:
+          'See Infinium apartment and villa projects in Coimbatore: Altitude, Harmony, Lotus Meadows, Central 16, Crimson Crest and Sky 9. Book a site visit.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/common/hero.jpg',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',

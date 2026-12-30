@@ -10,13 +10,12 @@ import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(pageContent.seo);
 
-
 export default function TestimonialsPage() {
-  const { hero, ourStory, testimonial, testimonials, contact,schema } = pageContent;
+  const { hero, ourStory, testimonial, testimonials, contact, schema } = pageContent;
 
   return (
     <main className="overflow-x-hidden">
-            <JsonLd data={schema} />
+      <JsonLd data={schema} />
 
       <Hero {...hero} />
       <OurStory data={ourStory} />

@@ -10,7 +10,6 @@ import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(nriData.seo);
 
-
 export default function NriPage() {
   const { hero, intro, why, faq, contact } = nriData;
 

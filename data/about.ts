@@ -1,7 +1,8 @@
 export const AboutData = {
-   seo: {
+  seo: {
     title: 'About Infinium Realty | Real Estate Developers Coimbatore',
-    description: 'Meet Infinium Realty, a Coimbatore developer building sustainable, vibrant homes with transparency, quality and a customer-first approach.',
+    description:
+      'Meet Infinium Realty, a Coimbatore developer building sustainable, vibrant homes with transparency, quality and a customer-first approach.',
     keywords: [
       'real estate developers in Coimbatore',
       'best builders in Coimbatore',
@@ -23,7 +24,8 @@ export const AboutData = {
         '@type': 'AboutPage',
         url: 'https://infiniumrealty.com/about-us',
         name: 'About Infinium Realty | Real Estate Developers Coimbatore',
-        description: 'Meet Infinium Realty, a Coimbatore developer building sustainable, vibrant homes with transparency, quality and a customer-first approach.',
+        description:
+          'Meet Infinium Realty, a Coimbatore developer building sustainable, vibrant homes with transparency, quality and a customer-first approach.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/about/about.webp',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',
@@ -120,10 +122,28 @@ export const AboutData = {
       eyebrow: 'Start a Conversation',
       fields: [
         { id: 'name', label: 'Name', placeholder: 'Your Name*', type: 'text', required: true },
-        { id: 'email', label: 'Email', placeholder: 'Email Address*', type: 'email', required: true },
+        {
+          id: 'email',
+          label: 'Email',
+          placeholder: 'Email Address*',
+          type: 'email',
+          required: true,
+        },
         { id: 'phone', label: 'Phone', placeholder: 'Phone Number*', type: 'tel', required: true },
-        { id: 'subject', label: 'Subject', placeholder: 'Subject (Optional)', type: 'text', required: false },
-        { id: 'message', label: 'Message', placeholder: "Tell Us What You're Looking For", type: 'textarea', required: false },
+        {
+          id: 'subject',
+          label: 'Subject',
+          placeholder: 'Subject (Optional)',
+          type: 'text',
+          required: false,
+        },
+        {
+          id: 'message',
+          label: 'Message',
+          placeholder: "Tell Us What You're Looking For",
+          type: 'textarea',
+          required: false,
+        },
       ],
       button: 'Send Enquiry',
     },

@@ -191,7 +191,7 @@ function useSketchDraw(sketch: string | undefined, active: boolean) {
 function PriceCell({ home }: { home: ProjectHome }) {
   if (home.soldOut) {
     return (
-      <span className="inline-block rounded-md bg-red-500/20 px-3 py-1.5 text-[length:calc(var(--u)*0.625)] font-bold tracking-[0.12em] whitespace-nowrap text-red-300 uppercase">
+      <span className="inline-block rounded-md bg-red-500/20 px-3 py-1.5 text-[calc(var(--u)*0.625)] font-bold tracking-[0.12em] whitespace-nowrap text-red-300 uppercase">
         Sold Out
       </span>
     );
@@ -322,7 +322,7 @@ export default function ProjectHomes({
             <div className="w-full max-w-[calc(var(--u)*48)]">
               {eyebrow && (
                 <div {...reveal(100)}>
-                  <p className="text-[length:calc(var(--u)*0.5625)] font-medium tracking-[0.22em] text-white/60 uppercase">
+                  <p className="text-[calc(var(--u)*0.5625)] font-medium tracking-[0.22em] text-white/60 uppercase">
                     {eyebrow}
                   </p>
                 </div>
@@ -330,7 +330,7 @@ export default function ProjectHomes({
 
               {title && (
                 <div {...reveal(250)}>
-                  <h2 className="mt-5 text-[length:clamp(calc(var(--u)*2.375),min(7vw,9svh),calc(var(--u)*3.625))] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line text-white md:mt-6">
+                  <h2 className="mt-5 text-[clamp(calc(var(--u)*2.375),min(7vw,9svh),calc(var(--u)*3.625))] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line text-white md:mt-6">
                     {title}
                   </h2>
                 </div>
@@ -352,7 +352,7 @@ export default function ProjectHomes({
                       <div>
                         <p className={`${LABEL} mb-1 md:hidden`}>HOME TYPE</p>
                         <p
-                          className={`${VALUE} max-md:text-[length:calc(var(--u)*0.9375)] max-md:font-normal`}
+                          className={`${VALUE} max-md:text-[calc(var(--u)*0.9375)] max-md:font-normal`}
                         >
                           {home.type}
                         </p>
@@ -385,7 +385,7 @@ export default function ProjectHomes({
                   onClick={handleBrochureClick}
                   onPointerEnter={loadPopup}
                   disabled={!brochureUrl}
-                  className="mt-8 flex min-h-12 w-full cursor-pointer items-center justify-center border border-white/25 px-5 text-[length:calc(var(--u)*0.625)] font-medium tracking-[0.2em] text-white/90 uppercase transition-colors duration-300 hover:border-white/60 hover:text-white active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 md:mt-12 md:w-auto md:border-0 md:px-0 md:text-white/75"
+                  className="mt-8 flex min-h-12 w-full cursor-pointer items-center justify-center border border-white/25 px-5 text-[calc(var(--u)*0.625)] font-medium tracking-[0.2em] text-white/90 uppercase transition-colors duration-300 hover:border-white/60 hover:text-white active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 md:mt-12 md:w-auto md:border-0 md:px-0 md:text-white/75"
                 >
                   {brochureLabel}
                 </button>

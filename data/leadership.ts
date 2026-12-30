@@ -20,13 +20,11 @@ export type Value = {
 export const leadershipContent = {
   title: 'Leadership',
   // hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Leadership banner" },
-   seo: {
+  seo: {
     title: 'Our Leadership Team | Infinium Realty, Coimbatore',
-    description: 'Meet the leadership of Infinium, including Managing Director D. Senthil Kumar and Vice President Adharsh Gukan, shaping homes in Coimbatore.',
-    keywords: [
-      'Infinium Developers team',
-      'Infinium Realty management',
-    ],
+    description:
+      'Meet the leadership of Infinium, including Managing Director D. Senthil Kumar and Vice President Adharsh Gukan, shaping homes in Coimbatore.',
+    keywords: ['Infinium Developers team', 'Infinium Realty management'],
     url: 'https://infiniumrealty.com/leadership',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
@@ -43,7 +41,8 @@ export const leadershipContent = {
         '@type': 'AboutPage',
         url: 'https://infiniumrealty.com/leadership',
         name: 'Our Leadership Team | Infinium Realty, Coimbatore',
-        description: 'Meet the leadership of Infinium, including Managing Director D. Senthil Kumar and Vice President Adharsh Gukan, shaping homes in Coimbatore.',
+        description:
+          'Meet the leadership of Infinium, including Managing Director D. Senthil Kumar and Vice President Adharsh Gukan, shaping homes in Coimbatore.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/innovation.webp',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',
@@ -87,7 +86,7 @@ export const leadershipContent = {
   team: {
     label: 'The People Behind Infinium',
     heading: ['Shared vision.', 'Individual perspectives.'] as string[],
-        members: [
+    members: [
       {
         id: 'senthil-kumar',
         name: 'D. Senthil Kumar',
@@ -183,7 +182,7 @@ export const leadershipContent = {
       },
     ] as Value[],
   },
-    contact: {
+  contact: {
     eyebrow: 'GET IN TOUCH',
 
     heading: {
@@ -254,4 +253,4 @@ export const leadershipContent = {
       button: 'Send Enquiry',
     },
   },
-}as const;
+} as const;

@@ -12,13 +12,11 @@ export type Award = {
 };
 
 export const awardsContent = {
-    seo: {
+  seo: {
     title: 'Awards & Recognition | Infinium Realty, Coimbatore',
-    description: 'Infinium Realty awards: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and more.',
-    keywords: [
-      'Infinium Realty awards',
-      'award winning developer Coimbatore',
-    ],
+    description:
+      'Infinium Realty awards: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and more.',
+    keywords: ['Infinium Realty awards', 'award winning developer Coimbatore'],
     url: 'https://infiniumrealty.com/awards',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
@@ -35,7 +33,8 @@ export const awardsContent = {
         '@type': 'WebPage',
         url: 'https://infiniumrealty.com/awards',
         name: 'Awards & Recognition | Infinium Realty, Coimbatore',
-        description: 'Infinium Realty awards: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and more.',
+        description:
+          'Infinium Realty awards: Luxury Project of the Year 2025, Real Estate Developer of the Year 2025, Top 10 Residential Projects and more.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/awards/real-estate.jpg',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',
@@ -77,8 +76,8 @@ export const awardsContent = {
       },
     ],
   },
-  
-    ourStory: {
+
+  ourStory: {
     eyebrow: 'Our Story',
     headingLines: ['A considered approach.', 'A richer way to live.'],
     subheading: 'Aspirational living. Sustainable thinking. Vibrant spaces.',
@@ -131,7 +130,7 @@ export const awardsContent = {
       // no logos: the card simply renders without them
     },
   ] as Award[],
-    showcase: {
+  showcase: {
     eyebrow: 'Our Recognitions',
     heading: 'Awards & Honours',
     imageFallback: 'Image coming soon',
@@ -141,7 +140,7 @@ export const awardsContent = {
     nextLabel: 'Next award',
     closeButton: 'Close',
   },
-    contact: {
+  contact: {
     eyebrow: 'GET IN TOUCH',
 
     heading: {

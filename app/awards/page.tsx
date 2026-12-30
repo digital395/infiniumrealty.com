@@ -9,12 +9,10 @@ import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(awardsContent.seo);
 
-
 export default function AwardsPage() {
   const { hero, ourStory, showcase, awards, contact } = awardsContent;
 
   return (
-    
     <main className="overflow-x-hidden">
       <JsonLd data={awardsContent.schema} />
       <Hero {...hero} />

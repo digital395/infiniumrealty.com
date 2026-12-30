@@ -18,18 +18,12 @@ const reveal =
 
 const delay = (step: number): CSSProperties => ({ transitionDelay: `${80 + step * 150}ms` });
 
-export default function AboutInfinium({
-  data,
-  fill = false,
-}: {
-  data: AboutData;
-  fill?: boolean;
-}) {
+export default function AboutInfinium({ data, fill = false }: { data: AboutData; fill?: boolean }) {
   const { eyebrow, title, description, image } = data;
 
   const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false); 
-  const [active, setActive] = useState(false); 
+  const [visible, setVisible] = useState(false);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     const el = ref.current;

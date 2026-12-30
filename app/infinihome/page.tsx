@@ -5,10 +5,9 @@ import VideoSection from '@/components/section/home/video';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 import { buildMetadata } from '@/lib/seo';
-import JsonLd from '@/components/JsonLd'; 
+import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(InfiniHomeData.seo);
-
 
 export default function AboutUs() {
   const { hero, about, contact } = InfiniHomeData;

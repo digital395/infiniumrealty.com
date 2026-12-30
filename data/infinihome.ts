@@ -1,7 +1,8 @@
 export const InfiniHomeData = {
-     seo: {
+  seo: {
     title: 'Infinihome: Thoughtfully Designed Homes | Infinium',
-    description: 'Discover Infinihome, the Infinium approach to home design built on precision, purpose and possibility, for families in Coimbatore.',
+    description:
+      'Discover Infinihome, the Infinium approach to home design built on precision, purpose and possibility, for families in Coimbatore.',
     keywords: [
       'Infinihome',
       'thoughtfully designed homes Coimbatore',
@@ -23,7 +24,8 @@ export const InfiniHomeData = {
         '@type': 'WebPage',
         url: 'https://infiniumrealty.com/infinihome',
         name: 'Infinihome: Thoughtfully Designed Homes | Infinium',
-        description: 'Discover Infinihome, the Infinium approach to home design built on precision, purpose and possibility, for families in Coimbatore.',
+        description:
+          'Discover Infinihome, the Infinium approach to home design built on precision, purpose and possibility, for families in Coimbatore.',
         primaryImageOfPage: 'https://infiniumrealty.com/infinihome.png',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',

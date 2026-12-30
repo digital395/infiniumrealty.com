@@ -12,7 +12,6 @@ import JsonLd from '@/components/JsonLd';
 
 export const metadata = buildMetadata(c.seo);
 
-
 export default function BlogsPage() {
   const { contact } = InfiniHomeData;
   const cards = getBlogCards();

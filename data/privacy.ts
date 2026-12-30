@@ -266,10 +266,9 @@ export const privacy: LegalDoc = {
 };
 export const privacySeo = {
   title: 'Privacy Policy | Infinium Realty',
-  description: 'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
-  keywords: [
-    'Infinium Realty privacy policy',
-  ],
+  description:
+    'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
+  keywords: ['Infinium Realty privacy policy'],
   url: 'https://infiniumrealty.com/privacy-policy',
   siteName: 'Infinium Realty',
   locale: 'en_IN',
@@ -287,7 +286,8 @@ export const privacySchema = {
       '@type': 'WebPage',
       url: 'https://infiniumrealty.com/privacy-policy',
       name: 'Privacy Policy | Infinium Realty',
-      description: 'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
+      description:
+        'How Infinium Realty collects, uses and protects your personal information when you enquire about our homes or use our website.',
       primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/sustainable.webp',
       about: {
         '@id': 'https://infiniumrealty.com/#organization',

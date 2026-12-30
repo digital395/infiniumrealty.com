@@ -50,9 +50,10 @@ const mapQuery = encodeURIComponent(enquiryContent.address);
 
 export const contactContent = {
   title: 'Contact Us',
-   seo: {
+  seo: {
     title: 'Contact Infinium Realty | Book a Site Visit, Coimbatore',
-    description: 'Call +91 97870 10000 or WhatsApp Infinium Realty to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
+    description:
+      'Call +91 97870 10000 or WhatsApp Infinium Realty to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
     keywords: [
       'Infinium Realty contact number',
       'book site visit Coimbatore',
@@ -74,7 +75,8 @@ export const contactContent = {
         '@type': 'ContactPage',
         url: 'https://infiniumrealty.com/contact-us',
         name: 'Contact Infinium Realty | Book a Site Visit, Coimbatore',
-        description: 'Call +91 97870 10000 or WhatsApp Infinium Realty to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
+        description:
+          'Call +91 97870 10000 or WhatsApp Infinium Realty to book a site visit. Office: Olympus, Trichy Road, Ramanathapuram, Coimbatore 641 045.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/vibrant.webp',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',
@@ -112,8 +114,6 @@ export const contactContent = {
       },
     ],
   },
-
- 
 
   intro: {
     label: 'Contact Infinium',
@@ -161,7 +161,7 @@ export const contactContent = {
   },
 
   office: {
-        mapTitle: 'Infinium Realty office location map',
+    mapTitle: 'Infinium Realty office location map',
     label: 'Visit our office',
     heading: 'Find us in Ramanathapuram',
     address: enquiryContent.address,
@@ -197,7 +197,7 @@ export const contactContent = {
       },
     ] as FaqItem[],
   },
-    contact: {
+  contact: {
     eyebrow: 'GET IN TOUCH',
 
     heading: {
@@ -268,4 +268,4 @@ export const contactContent = {
       button: 'Send Enquiry',
     },
   },
-}as const;
+} as const;

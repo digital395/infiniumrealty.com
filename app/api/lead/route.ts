@@ -32,23 +32,17 @@ const PROJECT_MAP: Record<string, string> = {
 
   'Infinium Central 16 – Ramanathapuram': 'Infinium Central 16',
 
-  'Infinium Harmony Apartment – Avinashi Road':
-    'Infinium Harmony Apartment',
+  'Infinium Harmony Apartment – Avinashi Road': 'Infinium Harmony Apartment',
 
-  'Infinium Harmony Villa – Avinashi Road':
-    'Infinium Harmony Villa',
+  'Infinium Harmony Villa – Avinashi Road': 'Infinium Harmony Villa',
 
-  'Infinium Lotus Meadows - Apartment – Saravanampatti':
-    'Infinium Lotus Meadows - Apartment',
+  'Infinium Lotus Meadows - Apartment – Saravanampatti': 'Infinium Lotus Meadows - Apartment',
 
-  'Infinium Lotus Meadows - Villa – Saravanampatti':
-    'Infinium Lotus Meadows - Villa',
+  'Infinium Lotus Meadows - Villa – Saravanampatti': 'Infinium Lotus Meadows - Villa',
 
-  'Infinium Onelife – Vedapatti':
-    'Infinium Onelife Vedapatti',
+  'Infinium Onelife – Vedapatti': 'Infinium Onelife Vedapatti',
 
-  'Infinium Crimson Crest – Peelamedu':
-    'Infinium Crimson Crest',
+  'Infinium Crimson Crest – Peelamedu': 'Infinium Crimson Crest',
 };
 
 function getRequiredEnv(name: string): string {
@@ -102,19 +96,13 @@ async function getSalesforceAccessToken(): Promise<string> {
   }>(response);
 
   if (!response.ok || !data?.access_token) {
-    throw new Error(
-      data?.error_description ||
-        `Salesforce auth failed (${response.status})`,
-    );
+    throw new Error(data?.error_description || `Salesforce auth failed (${response.status})`);
   }
 
   return data.access_token;
 }
 
-async function createSalesforceLead(
-  accessToken: string,
-  lead: SalesforceLeadPayload,
-) {
+async function createSalesforceLead(accessToken: string, lead: SalesforceLeadPayload) {
   const response = await fetch(getRequiredEnv('SALESFORCE_LEAD_URL'), {
     method: 'POST',
     headers: {
@@ -128,9 +116,7 @@ async function createSalesforceLead(
   const data = await readJson<{ id?: string }>(response);
 
   if (!response.ok) {
-    throw new Error(
-      `Salesforce lead failed (${response.status}): ${JSON.stringify(data)}`,
-    );
+    throw new Error(`Salesforce lead failed (${response.status}): ${JSON.stringify(data)}`);
   }
 
   return data ?? {};
@@ -167,9 +153,7 @@ async function sendLeadEmail(lead: {
 }) {
   const transporter = getMailTransporter();
 
-  const recipient =
-    process.env.LEAD_NOTIFICATION_EMAIL ||
-    'online@infiniumrealty.com';
+  const recipient = process.env.LEAD_NOTIFICATION_EMAIL || 'online@infiniumrealty.com';
 
   await transporter.sendMail({
     from: `"Infinium Realty Website" <${getRequiredEnv('EMAIL_USER')}>`,
@@ -343,8 +327,7 @@ export async function POST(request: NextRequest) {
   const email = body.email?.trim() ?? '';
   const phone = body.phone?.trim() ?? '';
   const project = body.project?.trim() ?? '';
-  const message =
-    body.message?.trim().slice(0, 2000) || DEFAULT_MESSAGE;
+  const message = body.message?.trim().slice(0, 2000) || DEFAULT_MESSAGE;
 
   // Validate name
   if (!name || !NAME_RE.test(name)) {
@@ -401,10 +384,7 @@ export async function POST(request: NextRequest) {
      */
     const accessToken = await getSalesforceAccessToken();
 
-    const result = await createSalesforceLead(
-      accessToken,
-      leadPayload,
-    );
+    const result = await createSalesforceLead(accessToken, leadPayload);
 
     /**
      * ---------------------------------------------------------
@@ -424,18 +404,13 @@ export async function POST(request: NextRequest) {
         salesforceId: result.id ?? null,
       });
 
-      console.log(
-        'Lead notification email sent successfully.',
-      );
+      console.log('Lead notification email sent successfully.');
     } catch (emailError) {
       /**
        * Do NOT fail the lead submission because of email.
        * Salesforce already has the lead.
        */
-      console.error(
-        'Lead email notification failed:',
-        emailError,
-      );
+      console.error('Lead email notification failed:', emailError);
     }
 
     /**
@@ -451,16 +426,12 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error(
-      'Salesforce lead submission failed:',
-      error,
-    );
+    console.error('Salesforce lead submission failed:', error);
 
     return NextResponse.json(
       {
         error: true,
-        message:
-          'Unable to submit your request. Please try again later.',
+        message: 'Unable to submit your request. Please try again later.',
       },
       {
         status: 500,

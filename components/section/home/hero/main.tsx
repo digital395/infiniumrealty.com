@@ -11,7 +11,6 @@ import {
 } from 'react';
 import PropertyHeroSlide, { type PropertyLabels, type PropertySlideData } from './property';
 
-
 export type HeroSlide =
   | { type: 'video'; src: string }
   | { type: 'banner'; desktopSrc?: string; mobileSrc?: string; alt?: string }
@@ -73,9 +72,7 @@ const Dots = memo(function Dots({
         >
           <span
             className={`block h-2 rounded-full transition-[width,background-color] min-[120rem]:h-3 ${
-              i === active
-                ? 'w-8 bg-white min-[120rem]:w-12'
-                : 'w-2 bg-white/50 min-[120rem]:w-3'
+              i === active ? 'w-8 bg-white min-[120rem]:w-12' : 'w-2 bg-white/50 min-[120rem]:w-3'
             }`}
           />
         </button>
@@ -83,7 +80,6 @@ const Dots = memo(function Dots({
     </div>
   );
 });
-
 
 export default function HeroCarousel({ slides, labels, interval = 5000 }: HeroCarouselProps) {
   const isDesktop = useIsDesktop();
@@ -102,7 +98,7 @@ export default function HeroCarousel({ slides, labels, interval = 5000 }: HeroCa
   const keys = useMemo(() => visible.map(slideKey), [visible]);
 
   const count = visible.length;
-  const active = index >= count ? 0 : index; 
+  const active = index >= count ? 0 : index;
   const slide = visible[active];
 
   const go = (n: number) => setIndex(((n % count) + count) % count);

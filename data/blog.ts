@@ -197,148 +197,169 @@ export const blogListingContent: BlogListItem[] = [
       'The real estate market in Kovai is evolving rapidly as homebuyers prioritize long-term asset value and upscale living. Modern families look beyond mere square footage, demanding excellent construction, prime locations, and top-tier amenities. Infinium Realty perfectly answers this call, establishing a strong reputation among the best builders in Coimbatore.',
   },
   {
-    "title": "How to Evaluate a Builder Before Buying a Home",
-    "date": "28th June 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/june/5.1.webp",
-    "url": "/blogs/how-to-evaluate-a-builder-before-buying-a-home",
-    "description": "Avoiding wrong developers saves stress, making it vital to learn how to evaluate a builder before buying a home. When filtering the best builders in Coimbatore, check past delivery records. A solid builder credibility checklist helps you partner with trusted teams like Infinium Realty at Infinium Altitude. {/* {\" \"} Infinium Altitude {\" \"} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{\" \"} */}"
+    title: 'How to Evaluate a Builder Before Buying a Home',
+    date: '28th June 2026',
+    author: 'Infinium',
+    image: '/images/blogs/june/5.1.webp',
+    url: '/blogs/how-to-evaluate-a-builder-before-buying-a-home',
+    description:
+      'Avoiding wrong developers saves stress, making it vital to learn how to evaluate a builder before buying a home. When filtering the best builders in Coimbatore, check past delivery records. A solid builder credibility checklist helps you partner with trusted teams like Infinium Realty at Infinium Altitude. {/* {" "} Infinium Altitude {" "} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{" "} */}',
   },
   {
-    "title": "Secure Your Value in Apartments in Ganapathy",
-    "date": "21st June 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/june/4.1.webp",
-    "url": "/blogs/premium-apartments-in-ganapathy",
-    "description": "Ganapathy is a fully developed micro-city with established infrastructure. Buyers choose modern apartments in Ganapathy because the location offers instant daily utility and strong connectivity. Those tracking luxury apartments on Sathy Main Road favor this area for its rapid growth. Infinium Altitude by Infinium Realty offers the perfect property investment in Ganapathy. {/* {\" \"} Infinium Altitude {\" \"} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{\" \"} */}"
+    title: 'Secure Your Value in Apartments in Ganapathy',
+    date: '21st June 2026',
+    author: 'Infinium',
+    image: '/images/blogs/june/4.1.webp',
+    url: '/blogs/premium-apartments-in-ganapathy',
+    description:
+      'Ganapathy is a fully developed micro-city with established infrastructure. Buyers choose modern apartments in Ganapathy because the location offers instant daily utility and strong connectivity. Those tracking luxury apartments on Sathy Main Road favor this area for its rapid growth. Infinium Altitude by Infinium Realty offers the perfect property investment in Ganapathy. {/* {" "} Infinium Altitude {" "} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{" "} */}',
   },
   {
-    "title": "How Smart Buyers Secure Their Investment via RERA Approved Projects in Coimbatore",
-    "date": "14th June 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/june/3.1.webp",
-    "url": "/blogs/rera-approved-projects-in-coimbatore",
-    "description": "Smart property investors look past marketing fluff to find verified compliance. Understanding the direct benefits of RERA for homebuyers is essential to protecting your savings from risk. Opting for certified properties ensures total legal safety in home buying by making every layout promise legally binding. To provide this peace of mind, premium developments by Infinium Realty, like Infinium Altitude, are built entirely as RERA approved projects in Coimbatore. {/* {\" \"} Infinium Altitude {\" \"} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{\" \"} */}"
+    title: 'How Smart Buyers Secure Their Investment via RERA Approved Projects in Coimbatore',
+    date: '14th June 2026',
+    author: 'Infinium',
+    image: '/images/blogs/june/3.1.webp',
+    url: '/blogs/rera-approved-projects-in-coimbatore',
+    description:
+      'Smart property investors look past marketing fluff to find verified compliance. Understanding the direct benefits of RERA for homebuyers is essential to protecting your savings from risk. Opting for certified properties ensures total legal safety in home buying by making every layout promise legally binding. To provide this peace of mind, premium developments by Infinium Realty, like Infinium Altitude, are built entirely as RERA approved projects in Coimbatore. {/* {" "} Infinium Altitude {" "} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{" "} */}',
   },
   {
-    "title": "The True Cost of Delaying Your Property Investment in Coimbatore",
-    "date": "7th June 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/june/2.1.webp",
-    "url": "/blogs/property-investment-in-coimbatore-cost-of-waiting",
-    "description": "Waiting to buy home in Coimbatore is a costly mistake disguised as patience. In a fast-developing city, delaying your property investment in Coimbatore means watching prices rise while top inventory disappears. Early buyers at Infinium Altitude by Infinium Realty secured premium luxury apartments in Coimbatore at launch prices, gaining an immediate financial edge. {/* {\" \"} Infinium Altitude {\" \"} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{\" \"} */}"
+    title: 'The True Cost of Delaying Your Property Investment in Coimbatore',
+    date: '7th June 2026',
+    author: 'Infinium',
+    image: '/images/blogs/june/2.1.webp',
+    url: '/blogs/property-investment-in-coimbatore-cost-of-waiting',
+    description:
+      'Waiting to buy home in Coimbatore is a costly mistake disguised as patience. In a fast-developing city, delaying your property investment in Coimbatore means watching prices rise while top inventory disappears. Early buyers at Infinium Altitude by Infinium Realty secured premium luxury apartments in Coimbatore at launch prices, gaining an immediate financial edge. {/* {" "} Infinium Altitude {" "} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{" "} */}',
   },
   {
-    "title": "Why Saravanampatti is Coimbatore's Most Exciting Address Right Now",
-    "date": "1st June 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/june/1.1.webp",
-    "url": "/blogs/apartments-in-saravanampatti-coimbatore-guide",
-    "description": "Saravanampatti, once a quiet outskirt of Coimbatore, has been gaining a lot of traction over the last decade as it has rapidly become one of the city’s most active residential and commercial hubs, and for all good reasons. {/* {\" \"} Infinium Altitude {\" \"} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{\" \"} */}"
+    title: "Why Saravanampatti is Coimbatore's Most Exciting Address Right Now",
+    date: '1st June 2026',
+    author: 'Infinium',
+    image: '/images/blogs/june/1.1.webp',
+    url: '/blogs/apartments-in-saravanampatti-coimbatore-guide',
+    description:
+      'Saravanampatti, once a quiet outskirt of Coimbatore, has been gaining a lot of traction over the last decade as it has rapidly become one of the city’s most active residential and commercial hubs, and for all good reasons. {/* {" "} Infinium Altitude {" "} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{" "} */}',
   },
   {
-    "title": "This Is What Your Best Life in Coimbatore Looks Like. And It Starts at ₹97 Lakhs",
-    "date": "16th May 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/may/altitude1x1.webp",
-    "url": "/blogs/this-is-what-your-best-life-in-coimbatore-looks-like-and-it-starts-at-rs97-lakhs",
-    "description": "There is a moment every homebuyer knows. You walk into a space, look around, and think: yes, this is it. This is the life I have been working towards. {\" \"} Infinium Altitude {\" \"} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{\" \"}"
+    title: 'This Is What Your Best Life in Coimbatore Looks Like. And It Starts at ₹97 Lakhs',
+    date: '16th May 2026',
+    author: 'Infinium',
+    image: '/images/blogs/may/altitude1x1.webp',
+    url: '/blogs/this-is-what-your-best-life-in-coimbatore-looks-like-and-it-starts-at-rs97-lakhs',
+    description:
+      'There is a moment every homebuyer knows. You walk into a space, look around, and think: yes, this is it. This is the life I have been working towards. {" "} Infinium Altitude {" "} on Sathy Main Road, Ganapathy is built for exactly that moment. Not just a home. A complete lifestyle upgrade in the right location, at a price that makes it possible right now.{" "}',
   },
   {
-    "title": "Coimbatore Has Been Waiting for This. Infinium Altitude on Sathy Main Road Is Finally Here",
-    "date": "15th May 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/may/2altitude1x1.webp",
-    "url": "/blogs/coimbatore-has-been-waiting-for-this-infinium-altitude-on-sathy-main-road-isfinally-here",
-    "description": "If you have been looking for luxury apartments in Coimbatore that genuinely deliver on that promise, the wait is over. Infinium Developers has launched Infinium Altitude, a landmark high-rise residential community on Sathy Main Road, Ganapathy, and it is already redefining what premium living looks like in this city.{\" \"}"
-  },
- {
-    "title": "Infinium Central 16: Luxury, Premium & Mediterranean Style Villas in Coimbatore",
-    "date": "30th January 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/award-mobile.jpeg",
-    "url": "/blogs/infinium-central-16-luxury-premium-mediterranean-style-villas-coimbatore",
-    "description": "Infinium Central 16 is an exclusive villa project that blends heritage, sophistication, and contemporary luxury, redefining premium villas in Coimbatore. Designed for discerning homeowners who value legacy, craftsmanship, and modern comforts, this enclave is more than an address it is a tribute to Coimbatore real estate and the city’s cultural and architectural history."
+    title:
+      'Coimbatore Has Been Waiting for This. Infinium Altitude on Sathy Main Road Is Finally Here',
+    date: '15th May 2026',
+    author: 'Infinium',
+    image: '/images/blogs/may/2altitude1x1.webp',
+    url: '/blogs/coimbatore-has-been-waiting-for-this-infinium-altitude-on-sathy-main-road-isfinally-here',
+    description:
+      'If you have been looking for luxury apartments in Coimbatore that genuinely deliver on that promise, the wait is over. Infinium Developers has launched Infinium Altitude, a landmark high-rise residential community on Sathy Main Road, Ganapathy, and it is already redefining what premium living looks like in this city.{" "}',
   },
   {
-    "title": "Why NRI Investment in Coimbatore Real Estate Is Growing Rapidly",
-    "date": "22nd December 2025",
-    "author": "Infinium",
-    "image": "/images/blogs/infinium-blog471.jpg",
-    "url": "/blogs/why-nri-coimbatore-real-estate",
-    "description": "For many Non-Resident Indians (NRIs) from Tamil Nadu, Coimbatore is more than just a city, it’s an emotion. Known for its safety, pleasant climate, strong culture, and welcoming lifestyle, Coimbatore has emerged as one of the top real estate investment destinations for NRIs in South India. Today, NRI investment in Coimbatore real estate is driven by both emotional connection and strong financial returns."
+    title: 'Infinium Central 16: Luxury, Premium & Mediterranean Style Villas in Coimbatore',
+    date: '30th January 2026',
+    author: 'Infinium',
+    image: '/images/blogs/award-mobile.jpeg',
+    url: '/blogs/infinium-central-16-luxury-premium-mediterranean-style-villas-coimbatore',
+    description:
+      'Infinium Central 16 is an exclusive villa project that blends heritage, sophistication, and contemporary luxury, redefining premium villas in Coimbatore. Designed for discerning homeowners who value legacy, craftsmanship, and modern comforts, this enclave is more than an address it is a tribute to Coimbatore real estate and the city’s cultural and architectural history.',
   },
   {
-    "title": "Top Upcoming Developments Shaping the Next Chapter for Coimbatore",
-    "date": "22nd November 2025",
-    "author": "Infinium",
-    "image": "/images/blogs/mobile-connectivity.jpg",
-    "url": "/blogs/transport-connectivity",
-    "description": "Coimbatore is poised for a new era of infrastructure-driven growth. With its strong industrial foundation and growing reputation as a tech-friendly city, Coimbatore’s future depends heavily on strategic upgrades in connectivity and urban amenities. This blog highlights key verified developments that are likely to reshape the city’s landscape and potential."
+    title: 'Why NRI Investment in Coimbatore Real Estate Is Growing Rapidly',
+    date: '22nd December 2025',
+    author: 'Infinium',
+    image: '/images/blogs/infinium-blog471.jpg',
+    url: '/blogs/why-nri-coimbatore-real-estate',
+    description:
+      'For many Non-Resident Indians (NRIs) from Tamil Nadu, Coimbatore is more than just a city, it’s an emotion. Known for its safety, pleasant climate, strong culture, and welcoming lifestyle, Coimbatore has emerged as one of the top real estate investment destinations for NRIs in South India. Today, NRI investment in Coimbatore real estate is driven by both emotional connection and strong financial returns.',
   },
   {
-    "title": "The Grand Launch of Lotus Meadows: A New Chapter in Coimbatore Living",
-    "date": "12th September 2025",
-    "author": "Infinium",
-    "image": "/images/blogs/lotus-final-392.jpg",
-    "url": "/blogs/lotus-meadows",
-    "description": "We are thrilled to announce the grand launch of Infinium Lotus Meadows, a premium residential community that redefines luxury living in Coimbatore. Located in the fast-growing and well-connected neighborhood of Saravanampatti. The grand launch event is set for September 12th, 13th, and 14th, offering a unique opportunity to explore this exceptional project."
+    title: 'Top Upcoming Developments Shaping the Next Chapter for Coimbatore',
+    date: '22nd November 2025',
+    author: 'Infinium',
+    image: '/images/blogs/mobile-connectivity.jpg',
+    url: '/blogs/transport-connectivity',
+    description:
+      'Coimbatore is poised for a new era of infrastructure-driven growth. With its strong industrial foundation and growing reputation as a tech-friendly city, Coimbatore’s future depends heavily on strategic upgrades in connectivity and urban amenities. This blog highlights key verified developments that are likely to reshape the city’s landscape and potential.',
   },
   {
-    "title": "Myth vs Reality: What You Need to Know Before Buying an Apartment - An Infinium Perspective",
-    "date": "25th August 2025",
-    "author": "Infinium",
-    "image": "/images/blogs/myth-400.jpg",
-    "url": "/blogs/myth-vs-reality",
-    "description": "Buying an apartment is one of life’s biggest dreams. But with glossy advertisements everywhere, constant advice from friends and family and the fear of making the wrong move, it’s easy to fall for myths instead of facts. At Infinium, we’ve met countless homebuyers who started their journey with doubts but ended up making confident, well - informed decisions. Let’s bust some of the common myths around home buying and focus on what really matters."
+    title: 'The Grand Launch of Lotus Meadows: A New Chapter in Coimbatore Living',
+    date: '12th September 2025',
+    author: 'Infinium',
+    image: '/images/blogs/lotus-final-392.jpg',
+    url: '/blogs/lotus-meadows',
+    description:
+      'We are thrilled to announce the grand launch of Infinium Lotus Meadows, a premium residential community that redefines luxury living in Coimbatore. Located in the fast-growing and well-connected neighborhood of Saravanampatti. The grand launch event is set for September 12th, 13th, and 14th, offering a unique opportunity to explore this exceptional project.',
   },
   {
-    "title": "Top 5 - Reasons Why You Should Invest in Coimbatore Real Estate",
-    "date": "24th April 2023",
-    "author": "Infinium",
-    "image": "/images/blogs/top_5_reasons_to_invest_in_cbe.jpg",
-    "url": "/blogs/top-5-reasons-why-you-should-invest-in-coimbatore-real-estate",
-    "description": "Coimbatore, which is also known as the “Manchester of South India”, has become a prospect for premium real estate investment. Discover why the city is the ideal place for you to make the leap, whether as a first-time homebuyer or experienced investor, combining growth, affordability, and lifestyle. Continuing on that note, here is a low down on the top five reasons why Coimbatore deserves a spot on your real estate radar."
+    title:
+      'Myth vs Reality: What You Need to Know Before Buying an Apartment - An Infinium Perspective',
+    date: '25th August 2025',
+    author: 'Infinium',
+    image: '/images/blogs/myth-400.jpg',
+    url: '/blogs/myth-vs-reality',
+    description:
+      'Buying an apartment is one of life’s biggest dreams. But with glossy advertisements everywhere, constant advice from friends and family and the fear of making the wrong move, it’s easy to fall for myths instead of facts. At Infinium, we’ve met countless homebuyers who started their journey with doubts but ended up making confident, well - informed decisions. Let’s bust some of the common myths around home buying and focus on what really matters.',
   },
   {
-    "title": "Sky High Living: Exclusive Living for those who demand the Best",
-    "date": "29th November 2023",
-    "author": "Infinium",
-    "image": "/images/blogs/Blog-banner-sky9.jpg",
-    "url": "/blogs/sky-high-living-exclusive-living-for-those-who-demand-the-best",
-    "description": "In the heart of Coimbatore, a city known for its rich cultural heritage and rapid modernization, lies a residential haven that redefines the concept of premium living. Launching Infinium Sky9, a majestic 2 and 3 BHK apartment located on Veeriyampalayam Road, Goldwins, just a stone's throw away from Avinashi Road."
+    title: 'Top 5 - Reasons Why You Should Invest in Coimbatore Real Estate',
+    date: '24th April 2023',
+    author: 'Infinium',
+    image: '/images/blogs/top_5_reasons_to_invest_in_cbe.jpg',
+    url: '/blogs/top-5-reasons-why-you-should-invest-in-coimbatore-real-estate',
+    description:
+      'Coimbatore, which is also known as the “Manchester of South India”, has become a prospect for premium real estate investment. Discover why the city is the ideal place for you to make the leap, whether as a first-time homebuyer or experienced investor, combining growth, affordability, and lifestyle. Continuing on that note, here is a low down on the top five reasons why Coimbatore deserves a spot on your real estate radar.',
   },
   {
-    "title": "Launching Infinium Crimson Crest: A New Benchmark for Astounding Living in Coimbatore",
-    "date": "17th October 2024",
-    "author": "Infinium",
-    "image": "/images/blogs/Blog1.jpg",
-    "url": "/blogs/infinium-crimson-crest-luxury-living-peelamedu-coimbatore/",
-    "description": "At Infinium Developers, we are thrilled to announce the launch of Infinium Crimson Crest, premier 2 and 3 BHK apartments in Coimbatore that set a new standard for premium living."
+    title: 'Sky High Living: Exclusive Living for those who demand the Best',
+    date: '29th November 2023',
+    author: 'Infinium',
+    image: '/images/blogs/Blog-banner-sky9.jpg',
+    url: '/blogs/sky-high-living-exclusive-living-for-those-who-demand-the-best',
+    description:
+      "In the heart of Coimbatore, a city known for its rich cultural heritage and rapid modernization, lies a residential haven that redefines the concept of premium living. Launching Infinium Sky9, a majestic 2 and 3 BHK apartment located on Veeriyampalayam Road, Goldwins, just a stone's throw away from Avinashi Road.",
   },
   {
-    "title": "From Concept to Reality: All things you need to know about our Soon-to-Be-Launched Project",
-    "date": "13th August 2024",
-    "author": "Infinium",
-    "image": "/images/blogs/reality.jpg",
-    "url": "/blogs/launching-central-16-all-things-you-need-to-know/",
-    "description": "At Infinium Developers, we are delighted to unveil our latest project: Infinium Central 16, a collection of luxurious Mediterranean-style villas situated in the heart of Coimbatore."
+    title: 'Launching Infinium Crimson Crest: A New Benchmark for Astounding Living in Coimbatore',
+    date: '17th October 2024',
+    author: 'Infinium',
+    image: '/images/blogs/Blog1.jpg',
+    url: '/blogs/infinium-crimson-crest-luxury-living-peelamedu-coimbatore/',
+    description:
+      'At Infinium Developers, we are thrilled to announce the launch of Infinium Crimson Crest, premier 2 and 3 BHK apartments in Coimbatore that set a new standard for premium living.',
   },
   {
-    "title": "Why Coimbatore Is the Best Place to Invest in Real Estate: A City of Opportunities",
-    "date": "5th June 2023",
-    "author": "Infinium",
-    "image": "/images/blogs/coimbatore.jpg",
-    "url": "/blogs/reasons-to-invest-in-coimbatore-prime-location/",
-    "description": "When it comes to real estate investment, choosing the right location is crucial for long-term growth and returns."
+    title:
+      'From Concept to Reality: All things you need to know about our Soon-to-Be-Launched Project',
+    date: '13th August 2024',
+    author: 'Infinium',
+    image: '/images/blogs/reality.jpg',
+    url: '/blogs/launching-central-16-all-things-you-need-to-know/',
+    description:
+      'At Infinium Developers, we are delighted to unveil our latest project: Infinium Central 16, a collection of luxurious Mediterranean-style villas situated in the heart of Coimbatore.',
   },
   {
-    "title": "Unlocking the Power of Home Loans: Exploring the Benefits in India",
-    "date": "7th June 2023",
-    "author": "Infinium",
-    "image": "/images/blogs/home-loan.jpg",
-    "url": "/blogs/benefits-of-home-loans-in-india/",
-    "description": "Buying a home is a significant milestone in one's life, and for most people, it requires financial support"
+    title: 'Why Coimbatore Is the Best Place to Invest in Real Estate: A City of Opportunities',
+    date: '5th June 2023',
+    author: 'Infinium',
+    image: '/images/blogs/coimbatore.jpg',
+    url: '/blogs/reasons-to-invest-in-coimbatore-prime-location/',
+    description:
+      'When it comes to real estate investment, choosing the right location is crucial for long-term growth and returns.',
+  },
+  {
+    title: 'Unlocking the Power of Home Loans: Exploring the Benefits in India',
+    date: '7th June 2023',
+    author: 'Infinium',
+    image: '/images/blogs/home-loan.jpg',
+    url: '/blogs/benefits-of-home-loans-in-india/',
+    description:
+      "Buying a home is a significant milestone in one's life, and for most people, it requires financial support",
   },
 ];
 

@@ -67,10 +67,10 @@ export const navbarData = {
       label: 'Infinihome',
       href: '/infinihome',
     },
-      {
-              label: 'Onelife',
-              href: 'https://onelifehomes.com/',
-            },
+    {
+      label: 'Onelife',
+      href: 'https://onelifehomes.com/',
+    },
     {
       label: 'Projects',
       href: '/projects',

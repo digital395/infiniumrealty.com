@@ -51,10 +51,7 @@ function JourneyStop({
       : 'border-[#0B1F3A]/20 bg-white text-[#bb8753]';
 
   return (
-    <motion.li
-      {...reveal(reduced, { y: 24, duration: 0.6 })}
-      className="relative pl-18 sm:pl-20"
-    >
+    <motion.li {...reveal(reduced, { y: 24, duration: 0.6 })} className="relative pl-18 sm:pl-20">
       {/* Marks this stop as active when it crosses the middle of the screen */}
       <motion.span
         aria-hidden

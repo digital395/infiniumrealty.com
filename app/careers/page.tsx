@@ -20,7 +20,6 @@ export default async function CareersPage() {
   const jobs = await getJobs();
 
   return (
-    
     <main className="overflow-x-hidden">
       <JsonLd data={c.schema} />
       <Hero {...c.hero} />

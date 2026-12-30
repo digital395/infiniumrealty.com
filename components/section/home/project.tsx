@@ -39,13 +39,11 @@ export type ProjectsData = {
   items: readonly ProjectItem[];
 };
 
-
 const loadPopup = () => import('@/components/common/popup');
 const EnquiryModal = dynamic(loadPopup, { ssr: false });
 
 const AUTOPLAY_MS = 5000;
 const SHOWCASE_SIZES = '(max-width: 1919px) 100vw, 1800px';
-
 
 export default function ProjectsSection({ data }: { data: ProjectsData }) {
   const { eyebrow, title, description, categories, labels, items } = data;

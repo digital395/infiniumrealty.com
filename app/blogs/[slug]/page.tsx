@@ -7,12 +7,7 @@ import RelatedPosts from '@/components/section/blogs/RelatedPosts';
 import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 
-import {
-  SITE_URL,
-  getAllPosts,
-  getPostBySlug,
-  getRelatedPosts,
-} from '@/data/blogs';
+import { SITE_URL, getAllPosts, getPostBySlug, getRelatedPosts } from '@/data/blogs';
 
 import { InfiniHomeData } from '@/data/infinihome';
 

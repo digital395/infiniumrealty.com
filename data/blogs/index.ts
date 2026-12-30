@@ -5,7 +5,7 @@ import { julyBlogDetails } from './julyBlogDetails';
 import { octoberBlogDetails } from './octoberBlogDetails';
 import { septemberBlogDetails } from './septemberBlogDetails';
 import { juneBlogDetails } from './juneBlogDetails';
-import {mayBlogDetails} from './mayBlogDetails';
+import { mayBlogDetails } from './mayBlogDetails';
 import { blogCategories, type BlogCardData, type BlogCategory, type BlogPost } from './types';
 import { oldBlogDetails } from './oldBlogDetails';
 
@@ -56,9 +56,10 @@ export const blogsPageContent = {
     loadMoreLabel: 'Load more',
     pageSize: 9,
   },
-    seo: {
+  seo: {
     title: 'Coimbatore Real Estate Blog & Buying Guides | Infinium',
-    description: 'Coimbatore property insights from Infinium Realty: investment guides, locality comparisons, gated community living and home design ideas.',
+    description:
+      'Coimbatore property insights from Infinium Realty: investment guides, locality comparisons, gated community living and home design ideas.',
     keywords: [
       'Coimbatore real estate blog',
       'property investment in Coimbatore',
@@ -80,7 +81,8 @@ export const blogsPageContent = {
         '@type': 'CollectionPage',
         url: 'https://infiniumrealty.com/blogs',
         name: 'Coimbatore Real Estate Blog & Buying Guides | Infinium',
-        description: 'Coimbatore property insights from Infinium Realty: investment guides, locality comparisons, gated community living and home design ideas.',
+        description:
+          'Coimbatore property insights from Infinium Realty: investment guides, locality comparisons, gated community living and home design ideas.',
         primaryImageOfPage: 'https://infiniumrealty.com/images/about/philosophy/aspirational.webp',
         about: {
           '@id': 'https://infiniumrealty.com/#organization',

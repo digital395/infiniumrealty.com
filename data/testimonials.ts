@@ -8,11 +8,15 @@ export type Testimonial = {
 
 export const pageContent = {
   title: 'Testimonials',
-   seo: {
+  seo: {
     title: 'Infinium Realty Reviews & Homeowner Testimonials',
     description:
       'Watch and read what Infinium homeowners in Coimbatore say about location, build quality, paperwork support and the team behind their homes.',
-    keywords: ['Infinium Realty reviews', 'Infinium Developers reviews', 'builder reviews Coimbatore'],
+    keywords: [
+      'Infinium Realty reviews',
+      'Infinium Developers reviews',
+      'builder reviews Coimbatore',
+    ],
     url: 'https://infiniumrealty.com/testimonials',
     siteName: 'Infinium Realty',
     locale: 'en_IN',
@@ -73,12 +77,12 @@ export const pageContent = {
       'With thoughtfully designed spaces, quality craftsmanship, modern amenities, and a commitment to comfortable living, we create homes that bring lasting value to everyday life.',
       'Discover the experiences of our homeowners and hear what makes their journey with Infinium special.',
     ],
-     image: {
-     src: '/images/testimonials/story.jpg',
+    image: {
+      src: '/images/testimonials/story.jpg',
       alt: 'Happy family at home',
     },
   },
-   testimonial: {
+  testimonial: {
     eyebrow: 'Stories Behind Infinium',
     title: 'The Origin Collective of Infinium',
     items: [
@@ -134,7 +138,7 @@ export const pageContent = {
   },
   testimonials: {
     label: 'Our Story',
-   heading: ['WORDS FROM OUR HOMEOWNERS'] as string[],
+    heading: ['WORDS FROM OUR HOMEOWNERS'] as string[],
     items: [
       {
         id: 't1',
@@ -176,8 +180,7 @@ export const pageContent = {
         quote:
           'The finishing touches show their dedication to quality. The team worked diligently to meet our standards. The crew was on time, hardworking, and professional. The work quality exceeded our expectations.',
       },
-     ] as Testimonial[],
-
+    ] as Testimonial[],
   },
   enquiry: {
     heading: 'Let Our Team Help Plan Your Perfect Stay',
@@ -186,7 +189,7 @@ export const pageContent = {
     address: 'No. 1733/1, 2nd Floor, Trichy Rd, Olympus, Ramanathapuram, Coimbatore 641 045',
     email: 'sales@infiniumrealty.com',
   },
-  
+
   contact: {
     eyebrow: 'GET IN TOUCH',
 
@@ -258,4 +261,4 @@ export const pageContent = {
       button: 'Send Enquiry',
     },
   },
-}as const;
+} as const;

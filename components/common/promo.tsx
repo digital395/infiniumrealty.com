@@ -123,7 +123,7 @@ export default function PromoOverlay({
           {/* Rotating circular text (HTML letters, 1cqw = 1 unit of the old 100-unit viewBox) */}
           <span
             aria-hidden="true"
-            className="text-brand-navy absolute inset-0.75 @container animate-[spin_16s_linear_infinite] group-hover:animate-[spin_6s_linear_infinite] motion-reduce:animate-none"
+            className="text-brand-navy @container absolute inset-0.75 animate-[spin_16s_linear_infinite] group-hover:animate-[spin_6s_linear_infinite] motion-reduce:animate-none"
           >
             {RING_LETTERS.map(({ char, angle }, i) =>
               char === ' ' ? null : (
@@ -243,14 +243,14 @@ export default function PromoOverlay({
                     <div className="border-brand-gold/40 mt-2 border-t border-dashed min-[120rem]:mt-3 min-[160rem]:mt-5" />
 
                     <div className="font-secondary text-text-secondary mt-2 flex items-center justify-center gap-1 text-[8px] leading-tight font-medium sm:text-[9px] 2xl:text-[10px] min-[120rem]:mt-3 min-[120rem]:gap-1.5 min-[120rem]:text-[12px] min-[160rem]:mt-5 min-[160rem]:gap-2 min-[160rem]:text-[16px]">
-                     <span className="relative inline-flex shrink-0">
-  <MapPin
-    aria-hidden="true"
-    strokeWidth={1.5}
-    className="text-brand-gold fill-brand-gold size-2.5 sm:size-3 min-[120rem]:size-4 min-[160rem]:size-5"
-  />
-  <span className="bg-background absolute top-[36%] left-1/2 size-[28%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
-</span>
+                      <span className="relative inline-flex shrink-0">
+                        <MapPin
+                          aria-hidden="true"
+                          strokeWidth={1.5}
+                          className="text-brand-gold fill-brand-gold size-2.5 sm:size-3 min-[120rem]:size-4 min-[160rem]:size-5"
+                        />
+                        <span className="bg-background absolute top-[36%] left-1/2 size-[28%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+                      </span>
                       <span className="truncate">{offer.location}</span>
                     </div>
                   </div>

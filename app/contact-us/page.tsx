@@ -11,16 +11,15 @@ import JsonLd from '@/components/JsonLd';
 export const metadata = buildMetadata(contactContent.seo);
 
 export default function ContactUsPage() {
-  
-const { hero, intro, methods, office,contact } = contactContent;
+  const { hero, intro, methods, office, contact } = contactContent;
   return (
     <main>
       <JsonLd data={contactContent.schema} />
       <Hero {...hero} />
       <ContactIntro data={intro} />
-<ContactMethods items={methods.items} />
+      <ContactMethods items={methods.items} />
       <ContactSection data={contact} />
-<OfficeMap data={office} />
+      <OfficeMap data={office} />
     </main>
   );
 }

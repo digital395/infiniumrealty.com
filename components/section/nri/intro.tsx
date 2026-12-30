@@ -72,9 +72,7 @@ function WhatsAppBadge({ whatsapp, reduced }: RevealProps & { whatsapp: NriWhats
         <FaWhatsapp size={22} aria-hidden />
       </span>
       <div className="min-w-0">
-        <p className="text-[11px] tracking-[0.16em] text-[#bb8753] uppercase">
-          {whatsapp.eyebrow}
-        </p>
+        <p className="text-[11px] tracking-[0.16em] text-[#bb8753] uppercase">{whatsapp.eyebrow}</p>
         <p className="text-[15px] sm:text-[16px]">{whatsapp.text}</p>
       </div>
     </motion.a>
@@ -107,12 +105,7 @@ function Intro({ data }: { data: NriIntroData }) {
 
           <ul className="mt-6 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 2xl:max-w-3xl">
             {promises.map((promise, index) => (
-              <PromiseCard
-                key={promise.label}
-                promise={promise}
-                index={index}
-                reduced={reduced}
-              />
+              <PromiseCard key={promise.label} promise={promise} index={index} reduced={reduced} />
             ))}
           </ul>
         </motion.div>
