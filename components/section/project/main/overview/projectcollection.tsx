@@ -467,3 +467,28 @@ export default function ProjectCollection(props: ProjectCollectionProps) {
     </LazyMotion>
   );
 }
+export function ProjectGrid({
+  items,
+  discoverLabel,
+}: {
+  items: readonly Project[];
+  discoverLabel: string;
+}) {
+  const reduce = useReducedMotion() ?? false;
+
+  return (
+    <LazyMotion features={domAnimation}>
+      <div className="grid grid-cols-1 gap-x-10 gap-y-14 px-2 sm:grid-cols-2 sm:gap-y-16 md:px-10 lg:gap-x-[5vw] lg:gap-y-[4.5vw] xl:gap-x-[5.5vw] 2xl:px-[44.8px] min-[120rem]:px-[53.2px] min-[160rem]:px-[66.8px]">
+        {items.map((project, index) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={index}
+            discoverLabel={discoverLabel}
+            reduce={reduce}
+          />
+        ))}
+      </div>
+    </LazyMotion>
+  );
+}

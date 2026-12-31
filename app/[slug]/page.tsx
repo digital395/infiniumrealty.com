@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import ProjectCollection from '@/components/section/project/main/overview/projectcollection'; // adjust path
-import { projectOverviewData } from '@/data/project-overview'; // adjust path
+import SeoListing from '@/components/section/seo/seoListing';
 import { getProjects, seoPages } from '@/data/seoPages';
 
 const SITE = 'https://infiniumrealty.com';
@@ -51,16 +49,7 @@ export default async function SeoLandingPage({ params }: Props) {
     <main className="bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="bg-brand-navy px-5 pt-32 pb-10 text-white sm:px-8 lg:px-[5vw]">
-        <nav aria-label="Breadcrumb" className="text-[11px] tracking-widest uppercase opacity-70">
-          <Link href="/">Home</Link> / <Link href="/projects">Projects</Link>
-        </nav>
-        <h1 className="font-primary mt-3 text-[34px] leading-tight sm:text-[52px]">{page.label}</h1>
-        <p className="mt-3 max-w-3xl text-[14px] leading-relaxed opacity-80">{description}</p>
-      </section>
-
-      {/* key resets the status tab when moving between slugs */}
-      <ProjectCollection key={page.slug} data={{ ...projectOverviewData.projects, items }} />
+      <SeoListing page={page} items={items} description={description} />
     </main>
   );
 }
