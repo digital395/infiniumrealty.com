@@ -757,13 +757,7 @@ export const projects: Project[] = [
             '/images/project/harmony/gallery/exterior/22.webp',
             '/images/project/harmony/gallery/exterior/23.webp',
             '/images/project/harmony/gallery/exterior/24.webp',
-          ],
-        },
-        {
-          id: 'elevation',
-          label: 'Elevation',
-          images: [
-            '/images/project/harmony/gallery/elevations/1.webp',
+             '/images/project/harmony/gallery/elevations/1.webp',
             '/images/project/harmony/gallery/elevations/2.webp',
             '/images/project/harmony/gallery/elevations/3.webp',
             '/images/project/harmony/gallery/elevations/4.webp',
@@ -1243,34 +1237,29 @@ export const projects: Project[] = [
               src: '/images/project/altitude/gallery/Exterior/entrence-view.jpeg',
               title: 'Entrance View',
             },
-          ],
-        },
-        {
-          id: 'elevation',
-          label: 'Elevation',
-          images: [
-            {
-              src: '/images/project/altitude/gallery/elevation/aerial-view.jpg',
+             {
+              src: '/images/project/altitude/gallery/Exterior/aerial-view.jpg',
               title: 'Aerial View',
             },
             {
-              src: '/images/project/altitude/gallery/elevation/apartment-day-view.jpeg',
+              src: '/images/project/altitude/gallery/Exterior/apartment-day-view.jpeg',
               title: 'Apartment Day View',
             },
             {
-              src: '/images/project/altitude/gallery/elevation/apartment1-day-view.jpg',
+              src: '/images/project/altitude/gallery/Exterior/apartment1-day-view.jpg',
               title: 'Apartment Day View 2',
             },
             {
-              src: '/images/project/altitude/gallery/elevation/apartment-dusk-view.jpg',
+              src: '/images/project/altitude/gallery/Exterior/apartment-dusk-view.jpg',
               title: 'Apartment Dusk View',
             },
             {
-              src: '/images/project/altitude/gallery/elevation/swimming-pool-view.jpg',
+              src: '/images/project/altitude/gallery/Exterior/swimming-pool-view.jpg',
               title: 'Swimming Pool View',
             },
           ],
         },
+        
         {
           id: 'amenities',
           label: 'Amenities',
@@ -2151,13 +2140,7 @@ export const projects: Project[] = [
               src: '/images/project/lotusmeadows/gallery/Exterior/10water-body.jpg',
               title: 'Water Body',
             },
-          ],
-        },
-        {
-          id: 'elevation',
-          label: 'Elevation',
-          images: [
-            {
+             {
               src: '/images/project/lotusmeadows/gallery/Elevation/1aerial-day.jpg',
               title: 'Aerial View Day',
             },
@@ -2199,6 +2182,7 @@ export const projects: Project[] = [
             },
           ],
         },
+
         {
           id: 'amenities',
           label: 'Amenities',
@@ -2944,6 +2928,18 @@ export const projects: Project[] = [
               src: '/images/project/central16/gallery/Exterior/13. Balcony View (Dusk).jpg',
               title: 'Balcony View - Dusk',
             },
+             {
+              src: '/images/project/central16/gallery/Elevation/1. Villa Elevation (Day).jpg',
+              title: 'Villa Elevation - Day',
+            },
+            {
+              src: '/images/project/central16/gallery/Elevation/2. Villa Elevation (Dusk).jpg',
+              title: 'Villa Elevation - Dusk',
+            },
+            {
+              src: '/images/project/central16/gallery/Elevation/3. Villa Elevation (Day).jpg',
+              title: 'Villa Elevation - Day',
+            },
           ],
         },
 
@@ -2990,25 +2986,6 @@ export const projects: Project[] = [
             {
               src: '/images/project/central16/gallery/Interior/10. Home Theatre.jpg',
               title: 'Home Theatre',
-            },
-          ],
-        },
-
-        {
-          id: 'elevation',
-          label: 'Elevation',
-          images: [
-            {
-              src: '/images/project/central16/gallery/Elevation/1. Villa Elevation (Day).jpg',
-              title: 'Villa Elevation - Day',
-            },
-            {
-              src: '/images/project/central16/gallery/Elevation/2. Villa Elevation (Dusk).jpg',
-              title: 'Villa Elevation - Dusk',
-            },
-            {
-              src: '/images/project/central16/gallery/Elevation/3. Villa Elevation (Day).jpg',
-              title: 'Villa Elevation - Day',
             },
           ],
         },
@@ -3723,14 +3700,7 @@ export const projects: Project[] = [
               src: '/images/project/crimson/gallery/Exterior/Vehicle-Free-Podium2.jpg',
               title: 'Vehicle Free Podium 2',
             },
-          ],
-        },
-
-        {
-          id: 'elevation',
-          label: 'Elevation',
-          images: [
-            {
+              {
               src: '/images/project/crimson/gallery/Elevation/Aerial-View-Day.jpg',
               title: 'Aerial View Day',
             },
@@ -4606,14 +4576,7 @@ export const projects: Project[] = [
               src: '/images/project/sky9/gallery/Exterior/Water feature wall.jpg',
               title: 'Water feature wall',
             },
-          ],
-        },
-
-        {
-          id: 'elevation',
-          label: 'Elevation',
-          images: [
-            {
+              {
               src: '/images/project/sky9/gallery/Elevation/Aerial-View-Day.jpg',
               title: 'Aerial View Day',
             },

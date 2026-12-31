@@ -154,7 +154,7 @@ export default function ProjectGallery({
                   setMi(0);
                   reset();
                 }}
-                className={`-mb-px shrink-0 border-b-2 pb-3 text-2xl transition-colors sm:text-3xl ${focus} ${
+                className={`-mb-px shrink-0 border-b-2 pb-2 text-lg transition-colors sm:text-xl ${focus} ${
                   k === ti
                     ? 'border-brand-gold text-brand-navy'
                     : 'text-brand-navy/45 hover:text-brand-navy/75 border-transparent'
