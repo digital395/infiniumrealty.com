@@ -8,6 +8,8 @@ import { juneBlogDetails } from './juneBlogDetails';
 import { mayBlogDetails } from './mayBlogDetails';
 import { blogCategories, type BlogCardData, type BlogCategory, type BlogPost } from './types';
 import { oldBlogDetails } from './oldBlogDetails';
+import { novBlogDetails } from './novBlogDetails';
+import { decBlogDetails } from './decBlogDetail';
 
 export { blogCategories };
 export type { BlogCardData, BlogCategory, BlogPost };
@@ -144,6 +146,9 @@ addDetails(septemberBlogDetails);
 addDetails(juneBlogDetails);
 addDetails(mayBlogDetails);
 addDetails(oldBlogDetails);
+addDetails(novBlogDetails);
+addDetails(decBlogDetails);
+
 const MONTHS = [
   'january',
   'february',

@@ -15,6 +15,86 @@ export type BlogListItem = {
 
 export const blogListingContent: BlogListItem[] = [
   {
+    "title": "3.5 BHK Apartment in Coimbatore: 3.5 BHK vs 3 BHK | Infinium",
+    "date": "25th December 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/dec/1.webp",
+    "url": "/blogs/3-5-bhk-apartment-coimbatore-infinium-altitude/",
+    "description": "Compare 3.5 BHK vs 3 BHK apartment layouts and explore Infinium Altitude 3.5 BHK residences on Ganapathy-Sathy Road with Infinium."
+  },
+  {
+    "title": "Apartment Balconies in Coimbatore & Ventilation | Infinium",
+    "date": "20th December 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/dec/2.webp",
+    "url": "/blogs/apartment-balconies-coimbatore-infinihome-infinium/",
+    "description": "See how apartment balconies in Coimbatore improve natural light and ventilation in apartments through the Infinihome design philosophy by Infinium."
+  },
+  {
+    "title": "Twin-Tower Apartments in Coimbatore | Infinium Altitude",
+    "date": "15th December 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/dec/3.webp",
+    "url": "/blogs/twin-tower-apartments-coimbatore-infinium-altitude/",
+    "description": "Learn how a twin-tower residential development works and explore twin-tower apartments in Coimbatore at Infinium Altitude Ganapathy Sathy Road by Infinium."
+  },
+  {
+    "title": "IT Corridor Apartments in Coimbatore | Infinium Realty",
+    "date": "10th December 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/dec/4.webp",
+    "url": "/blogs/it-corridor-apartments-coimbatore-infinium/",
+    "description": "See how Coimbatore IT growth real estate shapes Saravanampatti and Vilankurichi housing and IT corridor apartments in Coimbatore with Infinium."
+  },
+  {
+    "title": "First-Time Apartment Buyer Guide Coimbatore | Infinium",
+    "date": "5th December 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/dec/5.webp",
+    "url": "/blogs/first-time-apartment-buyer-guide-coimbatore-infinium/",
+    "description": "Follow this first-time apartment buyer guide Coimbatore with a RERA registration check before buying flat and explore residential apartments in Coimbatore by Infinium."
+  },
+  {
+    "title": "Coimbatore Real Estate Market 2027: Trends & Outlook | Infinium",
+    "date": "25th November 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/nov/1.webp",
+    "url": "/blogs/coimbatore-real-estate-market-2027-trends-infinium/",
+    "description": "Explore key trends shaping the Coimbatore real estate market 2027, emerging residential areas in Coimbatore, and modern residential properties in Coimbatore by Infinium."
+  },
+  {
+    "title": "Residential Growth Corridors in Coimbatore | Infinium Realty",
+    "date": "20th November 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/nov/2.webp",
+    "url": "/blogs/residential-growth-corridors-coimbatore-infinium/",
+    "description": "Discover the top residential growth corridors in Coimbatore, including Ganapathy and Saravanampatti real estate, and explore apartments and villas in Coimbatore with Infinium."
+  },
+  {
+    "title": "Coimbatore Ring Road Real Estate Impact & Growth | Infinium",
+    "date": "15th November 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/nov/3.webp",
+    "url": "/blogs/coimbatore-ring-road-real-estate-impact-infinium/",
+    "description": "Understand the Coimbatore ring road real estate impact, Western Ring Road Coimbatore updates, and infrastructure development in Coimbatore with Infinium Realty."
+  },
+  {
+    "title": "Real Estate Investment in Coimbatore: Long-Term Guide | Infinium",
+    "date": "10th November 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/nov/4.webp",
+    "url": "/blogs/real-estate-investment-coimbatore-long-term-infinium/",
+    "description": "Learn what drives Tier-2 city real estate growth and how to evaluate a long-term property investment or real estate investment in Coimbatore with Infinium Realty."
+  },
+  {
+    "title": "Public Transport and Real Estate Coimbatore | Infinium Realty",
+    "date": "5th November 2026",
+    "author": "Infinium",
+    "image": "/images/blogs/nov/5.webp",
+    "url": "/blogs/public-transport-real-estate-coimbatore-infinium/",
+    "description": "Discover how urban mobility in Coimbatore, transit-oriented development, and bus upgrades shape public transport and real estate Coimbatore with Infinium."
+  },
+  {
     title: 'Property Investment in Coimbatore: What Makes a Home a Long-Term Choice?',
     date: '25th October 2026',
     author: 'Infinium',
