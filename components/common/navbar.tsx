@@ -43,11 +43,7 @@ import {
 const loadPopup = () => import('@/components/common/popup');
 const EnquiryModal = dynamic(loadPopup, { ssr: false });
 
-/*
- * All motion is plain CSS (transform + opacity only), so framer-motion is no
- * longer loaded by the navbar. That removes its JS from the critical path,
- * which is what Lighthouse measures as Total Blocking Time.
- */
+
 const NAV_CSS = `
 .nv-backdrop{opacity:0;transition:opacity .3s ease}
 .nv-backdrop[data-show="true"]{opacity:1}
@@ -74,7 +70,6 @@ const NAV_CSS = `
 
 const idx = (n: number) => ({ '--i': n }) as CSSProperties;
 
-/** Keeps an element mounted while its CSS exit transition plays. */
 function usePresence(open: boolean, ms: number) {
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
@@ -104,11 +99,13 @@ const navLinkClass =
 
 let desktopMql: MediaQueryList | undefined;
 const getMql = () => (desktopMql ??= window.matchMedia('(min-width: 64rem)'));
+
 const subscribeDesktop = (notify: () => void) => {
   const mql = getMql();
   mql.addEventListener('change', notify);
   return () => mql.removeEventListener('change', notify);
 };
+
 const useIsDesktop = () =>
   useSyncExternalStore(
     subscribeDesktop,
@@ -241,8 +238,8 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
         className="bg-brand-gold/10 pointer-events-none absolute -top-32 left-1/3 h-72 w-72 rounded-full blur-3xl"
       />
 
-      <div className="relative grid grid-cols-[230px_250px_1fr] items-stretch px-8 py-8 xl:grid-cols-[260px_270px_1fr] 2xl:grid-cols-[270px_280px_1fr_300px]">
-        {/* 1. Categories */}
+<div className="relative grid grid-cols-[230px_250px_1fr] items-stretch px-8 py-8 xl:grid-cols-[260px_270px_1fr] 2xl:grid-cols-[270px_280px_1fr]">
+          {/* 1. Categories */}
         <div className="min-w-0 pr-6">
           <h3 className="mb-5 text-[20px] text-white">{title}</h3>
           <ul className="flex flex-col gap-1.5">
@@ -352,7 +349,7 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* 3. Featured projects: only these cards navigate */}
-        <div className="min-w-0 border-l border-white/10 px-6">
+      <div className="flex min-w-0 flex-col border-l border-white/10 pl-6">
           <div className="mb-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="bg-brand-gold/15 flex h-11 w-11 items-center justify-center rounded-full">
@@ -411,18 +408,18 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
                       )}
                     </div>
                     <div className="flex flex-1 items-end justify-between gap-3 p-3.5">
-                      <div className="min-w-0">
-                        <p
-                          className={`truncate text-[19px] leading-tight text-white ${
-                            soon ? '' : 'transition-colors duration-300 group-hover:text-[#e8bd88]'
-                          }`}
-                        >
-                          {project.label}
-                        </p>
-                        <p className="mt-1 truncate text-[12px] leading-snug text-white/75">
-                          {project.type ?? labelOf(project.category)} | {project.location}
-                        </p>
-                      </div>
+                     <div className="min-w-0">
+  <p
+    className={`text-[18px] leading-tight wrap-break-word text-white ${
+      soon ? '' : 'transition-colors duration-300 group-hover:text-[#e8bd88]'
+    }`}
+  >
+    {project.label}
+  </p>
+  <p className="mt-1 text-[12px] leading-snug wrap-break-word text-white/75">
+    {project.type ?? labelOf(project.category)} | {project.location}
+  </p>
+</div>
                       {!soon && (
                         <span className="group-hover:bg-brand-gold flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-[transform,background-color] duration-300 group-hover:translate-x-1">
                           <ArrowIcon />
@@ -453,33 +450,12 @@ function ProjectsMegaMenu({ onClose }: { onClose: () => void }) {
               })}
             </div>
           )}
-        </div>
-
-        {/* 4. Discover panel (2xl and up) */}
-        <div className="group/discover relative ml-2 hidden self-stretch overflow-hidden rounded-2xl ring-1 ring-white/10 2xl:block">
-          <Image
-            src={discover.image}
-            alt=""
-            fill
-            sizes="300px"
-            className="object-cover transition-transform duration-1000 group-hover/discover:scale-105"
-          />
-
-          <div className="from-brand-navy/95 via-brand-navy/65 to-brand-navy/20 absolute inset-0 bg-linear-to-r" />
-          <div className="from-brand-navy/90 via-brand-navy/20 absolute inset-0 bg-linear-to-t to-transparent" />
-
-          <div className="relative flex h-full flex-col justify-between p-6">
-            <div>
-              <h3 className="text-[32px] leading-[1.15] text-white">{discover.title}</h3>
-              <h3 className="text-[32px] leading-[1.15] text-white">{discover.subtitle}</h3>
-              <h3 className="text-[32px] leading-[1.15] text-white">{discover.location}</h3>
-              <span className="from-brand-gold mt-4 block h-0.5 w-14 rounded-full bg-linear-to-r to-transparent" />
-            </div>
-
+                  {/* Bottom-right button */}
+          <div className="mt-auto flex justify-end pt-5">
             <SmartLink
               href={discover.href}
               onClick={onClose}
-              className="group/cta bg-brand-gold text-brand-navy inline-flex items-center justify-center gap-2 self-start rounded-xl px-4 py-2.5 text-[14px] shadow-lg shadow-black/30 transition-colors duration-300 hover:bg-white"
+              className="group/cta bg-brand-gold text-brand-navy inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13px] shadow-lg shadow-black/30 transition-colors duration-300 hover:bg-white"
             >
               {discover.cta}
               <ArrowIcon className="transition-transform duration-300 group-hover/cta:translate-x-1" />
