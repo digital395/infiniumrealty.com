@@ -1,21 +1,12 @@
-'use client';
-
-import dynamic from 'next/dynamic';
+/* Server component: the heading and breadcrumbs ship no JS. Only the canvas hydrates. */
 import Link from 'next/link';
-
-/* Canvas is loaded after hydration, so it never blocks the heading's first paint */
-const HeroCanvas = dynamic(() => import('./canvas'), { ssr: false });
-
-interface BreadcrumbItem {
-  label: string;
-  href?: string;
-}
+import HeroCanvas from './canvas';
 
 interface HeroProps {
   title: string;
   homeLabel: string;
   homeHref: string;
-  breadcrumbs?: readonly BreadcrumbItem[];
+  breadcrumbs?: readonly { label: string; href?: string }[];
   eyebrow?: string;
   locationLabel?: string;
 }
@@ -25,7 +16,7 @@ const HERO_CSS = `
 .bp-bar{transform:translateX(101%)}
 @media (prefers-reduced-motion:no-preference){
   .bp-word{animation:bp-show 1ms linear backwards;animation-delay:calc(var(--d) + .4s)}
-  .bp-bar{animation:bp-wipe .8s cubic-bezier(.42,0,.58,1) var(--d) backwards;will-change:transform}
+  .bp-bar{animation:bp-wipe .8s cubic-bezier(.42,0,.58,1) var(--d) backwards}
   .bp-rule{animation:bp-grow 1s cubic-bezier(.22,1,.36,1) .1s backwards}
   .bp-nav{animation:bp-up .7s cubic-bezier(.42,0,.58,1) 1.1s backwards}
 }
@@ -40,7 +31,6 @@ export default function Hero({ title, homeLabel, homeHref, breadcrumbs = [] }: H
     <section className="bg-brand-navy relative flex min-h-80 w-full items-center overflow-hidden sm:min-h-90 md:min-h-100 lg:min-h-112 min-[120rem]:min-h-136 min-[160rem]:min-h-184">
       <style>{HERO_CSS}</style>
 
-      {/* Radial gradient instead of a 120px blur filter (much cheaper to composite) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 right-[4%] h-96 w-96 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(201,169,110,0.2),transparent)] sm:h-136 sm:w-136 min-[120rem]:h-192 min-[120rem]:w-3xl min-[160rem]:h-256 min-[160rem]:w-5xl"
@@ -70,7 +60,7 @@ export default function Hero({ title, homeLabel, homeHref, breadcrumbs = [] }: H
                 style={{ '--d': `${0.25 + i * 0.14}s` } as React.CSSProperties}
                 className="relative mr-[0.25em] inline-block max-w-full overflow-hidden pb-[0.12em] align-bottom"
               >
-                <span className="bp-word inline-block">{word}</span>
+                <span className="bp-word inline-block">{word}</span>{' '}
                 <span className="bp-bar bg-brand-gold absolute inset-0" />
               </span>
             ))}
@@ -82,7 +72,7 @@ export default function Hero({ title, homeLabel, homeHref, breadcrumbs = [] }: H
           >
             <Link
               href={homeHref}
-              className="hover:text-brand-gold font-bold text-white transition-colors duration-300"
+              className="hover:text-brand-gold -my-1 py-1 font-bold text-white transition-colors duration-300"
             >
               {homeLabel}
             </Link>
@@ -100,7 +90,7 @@ export default function Hero({ title, homeLabel, homeHref, breadcrumbs = [] }: H
                   {item.href && !isLast ? (
                     <Link
                       href={item.href}
-                      className="hover:text-brand-gold text-white/80 transition-colors duration-300"
+                      className="hover:text-brand-gold -my-1 py-1 text-white/80 transition-colors duration-300"
                     >
                       {item.label}
                     </Link>

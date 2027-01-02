@@ -1,27 +1,9 @@
 'use client';
 
-import { memo, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
-interface Building {
-  x: number;
-  z: number;
-  w: number;
-  d: number;
-  h: number;
-  dist: number;
-}
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  z: number;
-  r: number;
-  p: number;
-  s: number;
-  sx: number;
-  sy: number;
-}
+type Building = Record<'x' | 'z' | 'w' | 'd' | 'h' | 'dist', number>;
+type Particle = Record<'x' | 'y' | 'vx' | 'vy' | 'z' | 'r' | 'p' | 's' | 'sx' | 'sy', number>;
 
 /** Seeded PRNG so the city is the same on every visit */
 function mulberry32(seed: number) {
@@ -68,6 +50,12 @@ const FACES = [
   { idx: [2, 3, 7, 6], n: [0, 1, 0] },
 ] as const;
 
+const SQUARE = [
+  [-1, -1],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+] as const;
 const GROUND_Y = -1.6;
 const TAU = Math.PI * 2;
 const DEPTH = 18;
@@ -78,25 +66,17 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const easeOutCubic = (v: number) => 1 - Math.pow(1 - v, 3);
 const easeOutBack = (v: number) => 1 + 2.2 * Math.pow(v - 1, 3) + 1.2 * Math.pow(v - 1, 2);
 
-function circleTable(steps: number) {
-  const cos = new Float64Array(steps + 1);
-  const sin = new Float64Array(steps + 1);
-  for (let i = 0; i <= steps; i++) {
-    const a = (i / steps) * TAU;
-    cos[i] = Math.cos(a);
-    sin[i] = Math.sin(a);
-  }
-  return { cos, sin };
-}
-const RING_96 = circleTable(96);
-const RING_72 = circleTable(72);
+const RING = Array.from({ length: 97 }, (_, i) => [
+  Math.cos((i / 96) * TAU),
+  Math.sin((i / 96) * TAU),
+]);
 
-const HeroCanvas = memo(function HeroCanvas() {
+export default function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d', { desynchronized: true });
+    const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
     const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -179,11 +159,10 @@ const HeroCanvas = memo(function HeroCanvas() {
       sY = cy - rY * s;
     };
 
-    const ringPath = (r: number, table: { cos: Float64Array; sin: Float64Array }) => {
-      const n = table.cos.length;
+    const path = (points: readonly (readonly number[])[], r: number, y: number) => {
       ctx.beginPath();
-      for (let i = 0; i < n; i++) {
-        project(table.cos[i] * r, GROUND_Y, table.sin[i] * r);
+      for (let i = 0; i < points.length; i++) {
+        project(points[i][0] * r, y, points[i][1] * r);
         if (i) ctx.lineTo(sX, sY);
         else ctx.moveTo(sX, sY);
       }
@@ -394,7 +373,7 @@ const HeroCanvas = memo(function HeroCanvas() {
       ctx.setLineDash([4, 7]);
       ctx.lineDashOffset = -t * 12;
       ctx.globalAlpha = 0.4 * groundIn;
-      ringPath(5.8 * groundIn, RING_96);
+      path(RING, 5.8 * groundIn, GROUND_Y);
       ctx.stroke();
       ctx.setLineDash([]);
 
@@ -402,7 +381,7 @@ const HeroCanvas = memo(function HeroCanvas() {
         const rk = (t * 0.28) % 1;
         ctx.lineWidth = 1.1;
         ctx.globalAlpha = (1 - rk) * (1 - rk) * 0.5;
-        ringPath(rk * 5.8, RING_72);
+        path(RING, rk * 5.8, GROUND_Y);
         ctx.stroke();
       }
 
@@ -507,16 +486,7 @@ const HeroCanvas = memo(function HeroCanvas() {
       }
 
       // Scan plane
-      const y = scanY + GROUND_Y;
-      ctx.beginPath();
-      project(-5.2, y, -5.2);
-      ctx.moveTo(sX, sY);
-      project(5.2, y, -5.2);
-      ctx.lineTo(sX, sY);
-      project(5.2, y, 5.2);
-      ctx.lineTo(sX, sY);
-      project(-5.2, y, 5.2);
-      ctx.lineTo(sX, sY);
+      path(SQUARE, 5.2, scanY + GROUND_Y);
       ctx.closePath();
       ctx.strokeStyle = gold;
       ctx.lineWidth = 1;
@@ -608,7 +578,8 @@ const HeroCanvas = memo(function HeroCanvas() {
       draw(time, dt);
       const cost = performance.now() - t0;
 
-      // Adaptive quality: lower resolution first, then drop to 30fps
+      // Adaptive quality: lower resolution first, then 30fps. Skips page-load jank.
+      if (time < 2) return;
       costEma = costEma ? costEma * 0.92 + cost * 0.08 : cost;
       gapEma = gapEma ? gapEma * 0.92 + gap * 0.08 : gap;
       sampled++;
@@ -655,8 +626,7 @@ const HeroCanvas = memo(function HeroCanvas() {
       if (inView) start();
       else {
         stop();
-        mouse.active = false;
-        pointer.moved = false;
+        onLeave();
       }
     });
     intersectionObserver.observe(canvas);
@@ -669,11 +639,6 @@ const HeroCanvas = memo(function HeroCanvas() {
     const boot = () => {
       ready = true;
       resize();
-
-      if (!animate) {
-        draw(0, 0.016);
-      }
-
       start();
     };
 
@@ -707,6 +672,4 @@ const HeroCanvas = memo(function HeroCanvas() {
       className="text-brand-gold pointer-events-none absolute inset-0 h-full w-full opacity-50 md:opacity-100"
     />
   );
-});
-
-export default HeroCanvas;
+}
