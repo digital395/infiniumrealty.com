@@ -1,9 +1,5 @@
-// import type { Metadata } from "next";
-import EnquirySection from '@/components/commons/EnquirySection';
-import LeadForm from '@/components/commons/LeadForm';
-import BlogsSection from '@/components/section/blogs/BlogsSection';
+import BlogsSection from '@/components/section/blogs/main';
 import { blogCategories, blogsPageContent as c, getBlogCards } from '@/data/blogs';
-// import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';

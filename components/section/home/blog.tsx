@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { type ReactNode } from 'react';
 import { ArrowUpRight, CalendarDays } from 'lucide-react';
-import { octoberBlogDetails } from '@/data/blogs/octoberBlogDetails';
+import { getAllPosts } from '@/data/blogs';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -81,9 +81,8 @@ function GlassText({
 export default function BlogSection() {
   const shouldReduceMotion = useReducedMotion();
 
-  const latestPosts = [...octoberBlogDetails]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 3);
+  // getAllPosts() is already sorted newest first
+  const latestPosts = getAllPosts().slice(0, 3);
 
   return (
     <section className="relative w-full overflow-hidden px-4 py-10 sm:px-6 sm:py-12 lg:px-10 lg:py-16">
@@ -197,29 +196,34 @@ export default function BlogSection() {
                 aria-label={`Read ${post.title}`}
                 className="relative block aspect-[1.35/1] w-full outline-none focus-visible:ring-2 focus-visible:ring-[#bd8b55] focus-visible:ring-inset"
               >
-                <Image
-                  src={post.heroImage}
-                  alt={post.heroAlt || post.title}
-                  fill
-                  priority={index === 0}
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+                {post.heroImage.src && (
+                  <Image
+                    src={post.heroImage.src}
+                    alt={post.heroImage.alt}
+                    fill
+                    priority={index === 0}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
 
                 {/* soft shade so the badges stay readable on any image */}
                 <div className="absolute inset-0 bg-linear-to-t from-[#211811]/50 via-transparent to-[#211811]/20 opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
                 {/* Date badge */}
                 <time
-                  dateTime={post.date}
+                  dateTime={post.isoDate}
                   className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/45 px-3 py-1 text-[11px] font-medium tracking-wide text-[#49382d] shadow-md shadow-black/15 backdrop-blur-sm sm:top-4 sm:left-4 sm:text-[12px]"
                 >
                   <CalendarDays size={13} strokeWidth={1.8} className="text-[#bd8b55]" />
-                  {new Date(post.date).toLocaleDateString('en-IN', {
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric',
-                  })}
+                  {post.isoDate
+                    ? new Date(post.isoDate).toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        timeZone: 'UTC',
+                      })
+                    : post.date}
                 </time>
 
                 {/* Arrow */}

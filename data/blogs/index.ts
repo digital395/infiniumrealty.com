@@ -1,15 +1,7 @@
 import { blogListingContent, type BlogListItem } from '../blog';
 import { classifyTitle } from './categories';
-import { augustBlogs } from './augustBlogDetails';
-import { julyBlogDetails } from './julyBlogDetails';
-import { octoberBlogDetails } from './octoberBlogDetails';
-import { septemberBlogDetails } from './septemberBlogDetails';
-import { juneBlogDetails } from './juneBlogDetails';
-import { mayBlogDetails } from './mayBlogDetails';
+import { blogDetails } from './blogDetails';
 import { blogCategories, type BlogCardData, type BlogCategory, type BlogPost } from './types';
-import { oldBlogDetails } from './oldBlogDetails';
-import { novBlogDetails } from './novBlogDetails';
-import { decBlogDetails } from './decBlogDetail';
 
 export { blogCategories };
 export type { BlogCardData, BlogCategory, BlogPost };
@@ -111,71 +103,19 @@ export const blogsPageContent = {
   },
 };
 
-// My assignment, please review. Keys are the slugs from your listing URLs.
 
-// Listing slug -> slug used inside the detail files, where the two differ
-const detailSlugAlias: Record<string, string> = {
-  'premium-homes-in-coimbatore-guide': 'our-luxury-apartments-in-coimbatore',
-  'luxury-apartments-in-coimbatore-guide': 'our-luxury-apartments-in-coimbatore-july-10',
-  'buying-a-home-in-coimbatore-guide': 'buying-a-home-in-coimbatore-ultimate-buyers-guide',
-  'natural-ventilation-in-modern-homes-guide': 'natural-ventilation-in-modern-homes',
-  'real-estate-investment-in-coimbatore-guide': 'real-estate-investment-in-coimbatore',
-  'smart-home-energy-efficient-blueprint': 'smart-home-energy-efficient-blueprint-2026',
-};
+const details = new Map(blogDetails.map((d) => [d.slug, d]));
 
-type RawDetail = {
-  slug: string;
-  heroImage: string;
-  heroAlt: string;
-  sections: { heading?: string; paragraphs: string[] }[];
-  introduction?: string;
-  intro?: string[];
-  seo?: { title: string; description: string; ogImage: string };
-  ogTitle?: string;
-  ogDescription?: string;
-};
-
-const details = new Map<string, { raw: RawDetail; ignoreSeo: boolean }>();
-const addDetails = (list: RawDetail[], ignoreSeo = false) =>
-  list.forEach((raw) => details.set(raw.slug, { raw, ignoreSeo }));
-
-addDetails(augustBlogs);
-addDetails(julyBlogDetails, true); // July's seo blocks carry titles from other articles, so they are ignored
-addDetails(octoberBlogDetails);
-addDetails(septemberBlogDetails);
-addDetails(juneBlogDetails);
-addDetails(mayBlogDetails);
-addDetails(oldBlogDetails);
-addDetails(novBlogDetails);
-addDetails(decBlogDetails);
-
-const MONTHS = [
-  'january',
-  'february',
-  'march',
-  'april',
-  'may',
-  'june',
-  'july',
-  'august',
-  'september',
-  'october',
-  'november',
-  'december',
-];
 
 function toIsoDate(display: string): string | undefined {
   const m = display.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$/);
   if (!m) return undefined;
-  const month = MONTHS.indexOf(m[2].toLowerCase());
-  if (month < 0) return undefined;
-  return `${m[3]}-${String(month + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
 }
 
 const slugFromUrl = (url: string) => url.split('/').filter(Boolean).pop() ?? url;
 
 function categoryFor(item: BlogListItem): BlogCategory {
-  if (item.category) return item.category; // an explicit category always wins
+  if (item.category) return item.category; 
 
   const result = classifyTitle(item.title);
   if (process.env.NODE_ENV === 'development' && result.reason !== 'keyword') {
@@ -191,9 +131,8 @@ function categoryFor(item: BlogListItem): BlogCategory {
 const posts: BlogPost[] = blogListingContent
   .map((item): BlogPost => {
     const slug = slugFromUrl(item.url);
-    const entry = details.get(detailSlugAlias[slug] ?? slug);
-    const raw = entry?.raw;
-    const seo = entry && !entry.ignoreSeo ? raw?.seo : undefined;
+    const raw = details.get(slug);
+    const seo = raw?.ignoreSeo ? undefined : raw?.seo;
 
     return {
       slug,

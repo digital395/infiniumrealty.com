@@ -29,18 +29,34 @@ export type BlogPost = BlogCardData & {
   seo: { title: string; description: string };
 };
 
-export type RawDetail = {
+/** One article as stored in blogDetails.ts */
+export type BlogDetail = {
   slug: string;
   heroImage: string;
   heroAlt: string;
-  sections: { heading?: string; paragraphs: string[] }[];
+  sections: BlogSection[];
   introduction?: string;
   intro?: string[];
   seo?: {
     title: string;
     description: string;
     ogImage: string;
+    keywords?: string[];
+    ogTitle?: string;
+    ogDescription?: string;
   };
+  ignoreSeo?: boolean; // true = build the SEO tags from the listing instead
   ogTitle?: string;
   ogDescription?: string;
+  ogImage?: string;
+
+  // Present on some entries only
+  title?: string;
+  date?: string;
+  author?: string;
+  description?: string;
+  cardImage?: string;
+  cardAlt?: string;
+  cardDescription?: string;
+  listingHref?: string;
 };

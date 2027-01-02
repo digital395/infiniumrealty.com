@@ -2,8 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import ArticleBody from '@/components/section/blogs/ArticleBody';
-import RelatedPosts from '@/components/section/blogs/RelatedPosts';
+import { ArticleBody, RelatedPosts } from '@/components/section/blogs/details';
 import Hero from '@/components/common/InnerHero/hero';
 import ContactSection from '@/components/common/cta';
 
